@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<Spase xmlns="http://www.spase-group.org/data/schema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://www.spase-group.org/data/schema https://www.spase-group.org/data/schema/spase-2.7.2.xsd">
-  <Version>2.7.2</Version>
+<Spase xmlns="http://www.spase-group.org/data/schema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://www.spase-group.org/data/schema https://www.spase-group.org/data/schema/spase-2.8.0.xsd">
+  <Version>2.8.0</Version>
   <MetadataRightsList>
     <Rights>
       <SchemeURI>https://spdx.org/licenses/</SchemeURI>
@@ -18,7 +18,7 @@
     <ResourceHeader>
       <ResourceName>TRACERS 2 Analyzer of Cusp Electrons (ACE) Differential Energy Flux and Counts, Level 2 (L2), Data</ResourceName>
       <DOI>https://doi.org/10.48322/vfwx-4a76</DOI>
-      <ReleaseDate>2026-10-23T12:55:00Z</ReleaseDate>
+      <ReleaseDate>2026-12-17T15:24:44Z</ReleaseDate>
       <RevisionHistory>
         <RevisionEvent>
           <ReleaseDate>2026-04-28T12:34:56.789Z</ReleaseDate>
@@ -40,10 +40,14 @@
           <ReleaseDate>2026-10-23T12:55:00Z</ReleaseDate>
           <Note>Added HelioCloud S3 AccessURL. Updated to 2.7.2. ZCB</Note>
         </RevisionEvent>
-         <RevisionEvent>
-           <ReleaseDate>2026-10-30T15:16:27.767Z</ReleaseDate>
-           <Note>Updated InstrumentID. SAB</Note>
-         </RevisionEvent>
+        <RevisionEvent>
+          <ReleaseDate>2026-10-30T15:16:27.767Z</ReleaseDate>
+          <Note>Updated InstrumentID. SAB</Note>
+        </RevisionEvent>
+        <RevisionEvent>
+          <ReleaseDate>2026-12-17T15:24:44Z</ReleaseDate>
+          <Note>Removed placeholder Parameter:Cadence. Updated to 2.8.0. ZCB</Note>
+        </RevisionEvent>
       </RevisionHistory>
       <Description>The ACE L2 data consist of raw measured counts and calibrated differential energy fluxes as a function of anode angle and calibrated energy. Counts are accumulated in 21 discrete anodes with different viewing angles for each of 49 energy steps, with a basic measurement cadence of 50 ms. Counts are converted to differential energy flux by subtracting an estimate of the background and then dividing by the instrument calibration matrix. The estimated background count rates and calibration matrix are included in the L2 data files, enabling application of alternative background subtraction methods or calibrations.  Background estimates include two sources: 1) Instrumental background due to electronics crosstalk, which is constant across all anodes but varies with energy. 2) Natural background due to penetrating energetic particles and natural radioactivity in the microchannel plate detectors, which is constant across all anodes and energies. Subtraction of background can lead to negative differential energy fluxes, especially for low count rate data. Depending on the use case, these negative values can either be retained or replaced with zeroes.  The calibration matrix incorporates instrument sensitivity and relative sensitivity factors for each anode, both estimated based upon a combination of pre-flight laboratory calibrations and inflight data. Energy values for each energy step and anode are computed utilizing the known sweep voltage table and pre-flight laboratory calibrations.  The ACE instrument was intended to be operated in a particular spacecraft orientation, with the TSCS +Z axis aligned with the magnetic field. In this orientation, incoming electron trajectories are not occluded by the spacecraft. However, for a portion of the TRACERS mission, the spacecraft are oriented in the opposite sense, which leads to an occlusion of a portion of the instrument field of view by the spacecraft body for low-energy (&lt;~200 eV) electrons. Low-energy ACE data should not be utilized for quantitative purposes when the spacecraft are in this orientation.</Description>
       <Acknowledgement>Jasper Halekas See the rules of use available at https://tracers.physics.uiowa.edu/rules-use.</Acknowledgement>
@@ -173,7 +177,6 @@
         <StartDate>2025-08-13T20:59:59.000Z</StartDate>
         <RelativeStopDate>-P6M</RelativeStopDate>
       </TimeSpan>
-      <Cadence>PT99999.999S</Cadence>
     </TemporalDescription>
     <ObservedRegion>Earth.Magnetosphere</ObservedRegion>
     <ObservedRegion>Earth.NearSurface.Ionosphere</ObservedRegion>
@@ -306,7 +309,6 @@
 
 * Column 1 Labels from TS2_L2_ACE_ENERGY: ["E1","E2","E3","E4","E5","E6","E7","E8","E9","E10","E11","E12","E13","E14","E15","E16","E17","E18","E19","E20","E21","E22","E23","E24","E25","E26","E27","E28","E29","E30","E31","E32","E33","E34","E35","E36","E37","E38","E39","E40","E41","E42","E43","E44","E45","E46","E47","E48","E49"].
 * Column 2 Labels from TS2_L2_ACE_TSCS_ANODE_ANGLE: ["Anode -10.0","Anode 0.0","Anode 10.0","Anode 20.0","Anode 30.0","Anode 40.0","Anode 50.0","Anode 60.0","Anode 70.0","Anode 80.0","Anode 90.0","Anode 100.0","Anode 110.0","Anode 120.0","Anode 130.0","Anode 140.0","Anode 150.0","Anode 160.0","Anode 170.0","Anode 180.0","Anode 190.0"].</Description>
-      <Cadence>PT99999.999S</Cadence>
       <Units>eV eV!E-1!Ncm!E-2!Nsr!E-1!Ns!E-1!N</Units>
       <RenderingHints>
         <DisplayType>Spectrogram</DisplayType>
@@ -332,7 +334,6 @@
 
 * Column 1 Labels from TS2_L2_ACE_ENERGY: ["E1","E2","E3","E4","E5","E6","E7","E8","E9","E10","E11","E12","E13","E14","E15","E16","E17","E18","E19","E20","E21","E22","E23","E24","E25","E26","E27","E28","E29","E30","E31","E32","E33","E34","E35","E36","E37","E38","E39","E40","E41","E42","E43","E44","E45","E46","E47","E48","E49"].
 * Column 2 Labels from TS2_L2_ACE_TSCS_ANODE_ANGLE: ["Anode -10.0","Anode 0.0","Anode 10.0","Anode 20.0","Anode 30.0","Anode 40.0","Anode 50.0","Anode 60.0","Anode 70.0","Anode 80.0","Anode 90.0","Anode 100.0","Anode 110.0","Anode 120.0","Anode 130.0","Anode 140.0","Anode 150.0","Anode 160.0","Anode 170.0","Anode 180.0","Anode 190.0"].</Description>
-      <Cadence>PT99999.999S</Cadence>
       <Units>raw counts</Units>
       <RenderingHints>
         <DisplayType>Spectrogram</DisplayType>
@@ -356,7 +357,6 @@
 
 * Column 1 Labels from TS2_L2_ACE_ENERGY: ["E1","E2","E3","E4","E5","E6","E7","E8","E9","E10","E11","E12","E13","E14","E15","E16","E17","E18","E19","E20","E21","E22","E23","E24","E25","E26","E27","E28","E29","E30","E31","E32","E33","E34","E35","E36","E37","E38","E39","E40","E41","E42","E43","E44","E45","E46","E47","E48","E49"].
 * Column 2 Labels from TS2_L2_ACE_TSCS_ANODE_ANGLE: ["Anode -10.0","Anode 0.0","Anode 10.0","Anode 20.0","Anode 30.0","Anode 40.0","Anode 50.0","Anode 60.0","Anode 70.0","Anode 80.0","Anode 90.0","Anode 100.0","Anode 110.0","Anode 120.0","Anode 130.0","Anode 140.0","Anode 150.0","Anode 160.0","Anode 170.0","Anode 180.0","Anode 190.0"].</Description>
-      <Cadence>PT99999.999S</Cadence>
       <Units>background counts</Units>
       <RenderingHints>
         <DisplayType>Spectrogram</DisplayType>
@@ -380,7 +380,6 @@
 
 * Column 1 Labels from TS2_L2_ACE_ENERGY: ["E1","E2","E3","E4","E5","E6","E7","E8","E9","E10","E11","E12","E13","E14","E15","E16","E17","E18","E19","E20","E21","E22","E23","E24","E25","E26","E27","E28","E29","E30","E31","E32","E33","E34","E35","E36","E37","E38","E39","E40","E41","E42","E43","E44","E45","E46","E47","E48","E49"].
 * Column 2 Labels from TS2_L2_ACE_TSCS_ANODE_ANGLE: ["Anode -10.0","Anode 0.0","Anode 10.0","Anode 20.0","Anode 30.0","Anode 40.0","Anode 50.0","Anode 60.0","Anode 70.0","Anode 80.0","Anode 90.0","Anode 100.0","Anode 110.0","Anode 120.0","Anode 130.0","Anode 140.0","Anode 150.0","Anode 160.0","Anode 170.0","Anode 180.0","Anode 190.0"].</Description>
-      <Cadence>PT99999.999S</Cadence>
       <Units>TBD</Units>
       <RenderingHints>
         <DisplayType>Spectrogram</DisplayType>
