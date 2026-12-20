@@ -1,280 +1,303 @@
-<html xmlns="http://www.w3.org/1999/xhtml" xmlns:xs="http://www.w3.org/2001/XMLSchema"><head><meta charset="utf-8"/><title>SPASE Resource Description</title><script type="application/ld+json">{
-		"@context": "https://schema.org/",
-		"@type" :"Dataset",
-		"name": "IBEX High Energy Neutral Atom Imager (ENA-Hi) Data Release 10, not Compton-Getting corrected, Survival Probability corrected, Omnidirectional, West Longitude Ecliptic Maps, 6 month averaged data, Level H3",
-     
- 		"description": "This IBEX-Hi data set is from Release 10 of all-sky map data for the first seven years, 2009-2015, in the form of omni direction Hydrogen, H, energetic neutral atom fluxes with no Compton-Getting corrections for spacecraft motion and with corrections for ENA survival probability between 1 and 100 AU. All-sky maps have been compiled for each consecutive 6 month time interval.\n\nThe Interstellar Boundary Explorer, IBEX, has operated in space since 2008 updating our knowledge of the outer heliosphere and its interaction with the local interstellar medium. Start-time: 2008-12-25. There are currently 14 releases of IBEX-Hi and/or IBEX-Lo data covering 2009-2017. The data consist of all-sky maps in Solar Ecliptic Longitude, east and west, and Latitude angles for Energetic Neutral Atom, ENA, Hydrogen fluxes from IBEX-Hi from energy band 2 through energy band 6, see the first table below, in numerical data form. This particular data set is from IBEX Release 10 which includes observation from the first seven years, 2009-2015, of the IBEX mission. Details of the data and enabled science from Release 10 are given in the following journal publication:\n\nMcComas, D.J., et al. (2017), Seven Years of Imaging the Global Heliosphere with IBEX, Astrophys. J. Supp. Ser., 229(2), 41 (32 pp.), http://doi.org/10.3847/1538-4365/aa66d8\n\nThe IBEX-Hi band/channel center energies and full width half maximum, FWHM, energy ranges are listed in a table below:\n\n+-----------------------------------------------------+\n| Energy Band | Center Energy | Energy Range          |\n|-----------------------------------------------------|\n|  Channel 2  |   ~0.71 keV   |  0.52 keV to 0.95 keV |\n|  Channel 3  |   ~1.11 keV   |  0.84 keV to 1.55 keV |\n|  Channel 4  |   ~1.74 keV   |  1.36 keV to 2.50 keV |\n|  Channel 5  |   ~2.73 keV   |  1.99 keV to 3.75 keV |\n|  Channel 6  |   ~4.29 keV   |  3.13 keV to 6.00 keV |\n+-----------------------------------------------------+\n\nThis particular IBEX-Hi CDF data product was constructed from the original ascii files named using the pattern hvset_tabular_mapN for N=1,14, includes pixel map data from the omni direction, with no corrections, nocg, for the Compton-Getting effect corrections, sp, for ENA survival probability between 1 AU and 100 AU, and a map compilation cadence equal to 6 months.\n\nIn all, there are 12 IBEX-Hi Release 10 CDF data products resulting from the multiplication of options for two Compton-Getting correction settings by two survival probability settings by three directional settings: antiram, ram, omni. The table below defines how the file naming pattern is constructed for each data product. Note that $quot;ibex_h3_ena_hi_r10\"\" is the file naming pattern root for all twelve of these IBEX-Hi CDF data products. The asterisk symbols in the last column of the table shows the line corresponding to this CDF data product within the expanded file naming pattern schema.\n\n+-----------------------------------------------------------------------------------------------------+\n| C-G Corr. | SP Corr. | Dir. Acronym  | Map Cadence | File Naming Pattern for 1 yr Skymaps     |     |\n|-----------------------------------------------------------------------------------------------------|\n|   cg      |   nosp   |    antiram    |   1 year    | ibex_h3_ena_hi_r10_cg_nosp_antiram_1yr   |     |\n|   cg      |   sp     |    antiram    |   1 year    | ibex_h3_ena_hi_r10_cg_sp_antiram_1yr     |     |\n|   nocg    |   nosp   |    antiram    |   1 year    | ibex_h3_ena_hi_r10_nocg_nosp_antiram_1yr |     |\n|   nocg    |   sp     |    antiram    |   1 year    | ibex_h3_ena_hi_r10_nocg_sp_antiram_1yr   |     |\n|-----------------------------------------------------------------------------------------------------|\n|   cg      |   nosp   |    ram        |   1 year    | ibex_h3_ena_hi_r10_cg_nosp_ram_1yr       |     |\n|   cg      |   sp     |    ram        |   1 year    | ibex_h3_ena_hi_r10_cg_sp_ram_1yr         |     |\n|   nocg    |   nosp   |    ram        |   1 year    | ibex_h3_ena_hi_r10_nocg_nosp_ram_1yr     |     |\n|   nocg    |   sp     |    ram        |   1 year    | ibex_h3_ena_hi_r10_nocg_sp_ram_1yr       |     |\n|-----------------------------------------------------------------------------------------------------|\n|   cg      |   nosp   |    omni       |   6 months  | ibex_h3_ena_hi_r10_cg_nosp_omni_6mo      |     |\n|   cg      |   sp     |    omni       |   6 months  | ibex_h3_ena_hi_r10_cg_sp_omni_6mo        |     |\n|   nocg    |   nosp   |    omni       |   6 months  | ibex_h3_ena_hi_r10_nocg_nosp_omni_6mo    |     |\n|   nocg    |   sp     |    omni       |   6 months  | ibex_h3_ena_hi_r10_nocg_sp_omni_6mo      | *** |\n+-----------------------------------------------------------------------------------------------------+\n\nThe first column in the above table shows whether Compton-Getting, C-G, corrections have been applied to the data. C-G corrections account for how ENA measurements are affected by the the orientation of the IBEX spacecraft velocity vector relative to the arrival direction of the ENAs.\n\ncg: Compton-Getting corrections applied\nnocg: Compton-Getting corrections not applied\n\nThe second column in the above table shows whether Survival Probability, SP, corrections have been applied to the data. SP corrections account for the loss of ENAs due to radiation pressure, photoionization and ionization via charge exchange with solar wind protons as they stream through the heliosphere. This correction scales the data out from IBEX at 1 AU to ~100 AU. In the original data this mode is denoted as Tabular.\n\nsp: Survival Probability corrections applied\nnosp: Survival Probability corrections not applied\n\nThe third column in the above table shows the constraint placed on the ENA arrival direction relative to spacecraft motion used in the construction of each of the various IBEX-Hi Skymaps.\n\nomni: All data, no Constraint on the IBEX velocity vector relative to the ram direction of incoming ENAs\nram: Data constrained to times when the IBEX velocity vector pointed into the ram direction of the incoming ENAs\nantiram: Data constrained to times when the IBEX velocity vector pointed away from the ram direction of the incoming ENAs\n\nThe data in IBEX Release 10 are separated into 6 month and 1 year segments. The following table shows the association betwwen Release 10 map numbers from 1 to 14 with mission year from 1 to 7, orbits from 11 to 310b, and dates from 2008-12-25 to 2015-12-23.\n\n+-------------------------------------------------------------------------+\n| Skymap # | Year | Start-End of Orbit or Arcs | Start Date to Stop Date  |\n|-------------------------------------------------------------------------|\n| 1        | 1    |  11-34                     | 2008-12-25 to 2009-06-25 |\n| 2        | 1    |  35-58                     | 2009-06-25 to 2009-12-25 |\n| 3        | 2    |  59-82                     | 2009-12-25 to 2010-06-26 |\n| 4        | 2    |  83-106                    | 2010-06-26 to 2010-12-26 |\n| 5        | 3    |  107-130a                  | 2010-12-26 to 2011-06-25 |\n| 6        | 3    |  130b-150a                 | 2011-06-25 to 2011-12-24 |\n| 7        | 4    |  150b-170a                 | 2011-12-24 to 2012-06-22 |\n| 8        | 4    |  170b-190b                 | 2012-06-22 to 2012-12-26 |\n| 9        | 5    |  191a-210b                 | 2012-12-26 to 2013-06-26 |\n| 10       | 5    |  211a-230b                 | 2013-06-26 to 2013-12-26 |\n| 11       | 6    |  231a-250b                 | 2013-12-26 to 2014-06-26 |\n| 12       | 6    |  251a-270b                 | 2014-06-26 to 2014-12-24 |\n| 13       | 7    |  271a-290b                 | 2014-12-24 to 2015-06-24 |\n| 14       | 7    |  291a-310b                 | 2015-06-24 to 2015-12-23 |\n+-------------------------------------------------------------------------+",
-		"abstract": "This IBEX-Hi data set is from Release 10 of all-sky map data for the first seven years, 2009-2015, in the form of omni direction Hydrogen, H, energetic neutral atom fluxes with no Compton-Getting corrections for spacecraft motion and with corrections for ENA survival probability between 1 and 100 AU. All-sky maps have been compiled for each consecutive 6 month time interval.\n\nThe Interstellar Boundary Explorer, IBEX, has operated in space since 2008 updating our knowledge of the outer heliosphere and its interaction with the local interstellar medium. Start-time: 2008-12-25. There are currently 14 releases of IBEX-Hi and/or IBEX-Lo data covering 2009-2017. The data consist of all-sky maps in Solar Ecliptic Longitude, east and west, and Latitude angles for Energetic Neutral Atom, ENA, Hydrogen fluxes from IBEX-Hi from energy band 2 through energy band 6, see the first table below, in numerical data form. This particular data set is from IBEX Release 10 which includes observation from the first seven years, 2009-2015, of the IBEX mission. Details of the data and enabled science from Release 10 are given in the following journal publication:\n\nMcComas, D.J., et al. (2017), Seven Years of Imaging the Global Heliosphere with IBEX, Astrophys. J. Supp. Ser., 229(2), 41 (32 pp.), http://doi.org/10.3847/1538-4365/aa66d8\n\nThe IBEX-Hi band/channel center energies and full width half maximum, FWHM, energy ranges are listed in a table below:\n\n+-----------------------------------------------------+\n| Energy Band | Center Energy | Energy Range          |\n|-----------------------------------------------------|\n|  Channel 2  |   ~0.71 keV   |  0.52 keV to 0.95 keV |\n|  Channel 3  |   ~1.11 keV   |  0.84 keV to 1.55 keV |\n|  Channel 4  |   ~1.74 keV   |  1.36 keV to 2.50 keV |\n|  Channel 5  |   ~2.73 keV   |  1.99 keV to 3.75 keV |\n|  Channel 6  |   ~4.29 keV   |  3.13 keV to 6.00 keV |\n+-----------------------------------------------------+\n\nThis particular IBEX-Hi CDF data product was constructed from the original ascii files named using the pattern hvset_tabular_mapN for N=1,14, includes pixel map data from the omni direction, with no corrections, nocg, for the Compton-Getting effect corrections, sp, for ENA survival probability between 1 AU and 100 AU, and a map compilation cadence equal to 6 months.\n\nIn all, there are 12 IBEX-Hi Release 10 CDF data products resulting from the multiplication of options for two Compton-Getting correction settings by two survival probability settings by three directional settings: antiram, ram, omni. The table below defines how the file naming pattern is constructed for each data product. Note that $quot;ibex_h3_ena_hi_r10\"\" is the file naming pattern root for all twelve of these IBEX-Hi CDF data products. The asterisk symbols in the last column of the table shows the line corresponding to this CDF data product within the expanded file naming pattern schema.\n\n+-----------------------------------------------------------------------------------------------------+\n| C-G Corr. | SP Corr. | Dir. Acronym  | Map Cadence | File Naming Pattern for 1 yr Skymaps     |     |\n|-----------------------------------------------------------------------------------------------------|\n|   cg      |   nosp   |    antiram    |   1 year    | ibex_h3_ena_hi_r10_cg_nosp_antiram_1yr   |     |\n|   cg      |   sp     |    antiram    |   1 year    | ibex_h3_ena_hi_r10_cg_sp_antiram_1yr     |     |\n|   nocg    |   nosp   |    antiram    |   1 year    | ibex_h3_ena_hi_r10_nocg_nosp_antiram_1yr |     |\n|   nocg    |   sp     |    antiram    |   1 year    | ibex_h3_ena_hi_r10_nocg_sp_antiram_1yr   |     |\n|-----------------------------------------------------------------------------------------------------|\n|   cg      |   nosp   |    ram        |   1 year    | ibex_h3_ena_hi_r10_cg_nosp_ram_1yr       |     |\n|   cg      |   sp     |    ram        |   1 year    | ibex_h3_ena_hi_r10_cg_sp_ram_1yr         |     |\n|   nocg    |   nosp   |    ram        |   1 year    | ibex_h3_ena_hi_r10_nocg_nosp_ram_1yr     |     |\n|   nocg    |   sp     |    ram        |   1 year    | ibex_h3_ena_hi_r10_nocg_sp_ram_1yr       |     |\n|-----------------------------------------------------------------------------------------------------|\n|   cg      |   nosp   |    omni       |   6 months  | ibex_h3_ena_hi_r10_cg_nosp_omni_6mo      |     |\n|   cg      |   sp     |    omni       |   6 months  | ibex_h3_ena_hi_r10_cg_sp_omni_6mo        |     |\n|   nocg    |   nosp   |    omni       |   6 months  | ibex_h3_ena_hi_r10_nocg_nosp_omni_6mo    |     |\n|   nocg    |   sp     |    omni       |   6 months  | ibex_h3_ena_hi_r10_nocg_sp_omni_6mo      | *** |\n+-----------------------------------------------------------------------------------------------------+\n\nThe first column in the above table shows whether Compton-Getting, C-G, corrections have been applied to the data. C-G corrections account for how ENA measurements are affected by the the orientation of the IBEX spacecraft velocity vector relative to the arrival direction of the ENAs.\n\ncg: Compton-Getting corrections applied\nnocg: Compton-Getting corrections not applied\n\nThe second column in the above table shows whether Survival Probability, SP, corrections have been applied to the data. SP corrections account for the loss of ENAs due to radiation pressure, photoionization and ionization via charge exchange with solar wind protons as they stream through the heliosphere. This correction scales the data out from IBEX at 1 AU to ~100 AU. In the original data this mode is denoted as Tabular.\n\nsp: Survival Probability corrections applied\nnosp: Survival Probability corrections not applied\n\nThe third column in the above table shows the constraint placed on the ENA arrival direction relative to spacecraft motion used in the construction of each of the various IBEX-Hi Skymaps.\n\nomni: All data, no Constraint on the IBEX velocity vector relative to the ram direction of incoming ENAs\nram: Data constrained to times when the IBEX velocity vector pointed into the ram direction of the incoming ENAs\nantiram: Data constrained to times when the IBEX velocity vector pointed away from the ram direction of the incoming ENAs\n\nThe data in IBEX Release 10 are separated into 6 month and 1 year segments. The following table shows the association betwwen Release 10 map numbers from 1 to 14 with mission year from 1 to 7, orbits from 11 to 310b, and dates from 2008-12-25 to 2015-12-23.\n\n+-------------------------------------------------------------------------+\n| Skymap # | Year | Start-End of Orbit or Arcs | Start Date to Stop Date  |\n|-------------------------------------------------------------------------|\n| 1        | 1    |  11-34                     | 2008-12-25 to 2009-06-25 |\n| 2        | 1    |  35-58                     | 2009-06-25 to 2009-12-25 |\n| 3        | 2    |  59-82                     | 2009-12-25 to 2010-06-26 |\n| 4        | 2    |  83-106                    | 2010-06-26 to 2010-12-26 |\n| 5        | 3    |  107-130a                  | 2010-12-26 to 2011-06-25 |\n| 6        | 3    |  130b-150a                 | 2011-06-25 to 2011-12-24 |\n| 7        | 4    |  150b-170a                 | 2011-12-24 to 2012-06-22 |\n| 8        | 4    |  170b-190b                 | 2012-06-22 to 2012-12-26 |\n| 9        | 5    |  191a-210b                 | 2012-12-26 to 2013-06-26 |\n| 10       | 5    |  211a-230b                 | 2013-06-26 to 2013-12-26 |\n| 11       | 6    |  231a-250b                 | 2013-12-26 to 2014-06-26 |\n| 12       | 6    |  251a-270b                 | 2014-06-26 to 2014-12-24 |\n| 13       | 7    |  271a-290b                 | 2014-12-24 to 2015-06-24 |\n| 14       | 7    |  291a-310b                 | 2015-06-24 to 2015-12-23 |\n+-------------------------------------------------------------------------+",
-		"temporalCoverage": "1990.10.06  2009.30.06",
-		"keywords": [  ],
-		"license": "https://cdla.io/permissive-1-0/",
-        "audience":{
-            "@type": "Audience",
-            "audienceType": ["Space Physicist", "Space Community", "Data Scientists", "Machine Learning Users"]
-        }
-	  };
-	  </script><style>
-/* http://spase-group.org/tools/xmlviewer */
-/* v1.0 | 20160908 */
+<!DOCTYPE html>
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>SPASE Resource Description</title><script type="application/ld+json">{
+					"@context": "https://schema.org/",
+					"@type" :"Dataset",
+					"name": "IBEX High Energy Neutral Atom Imager (ENA-Hi) Data Release 10, not Compton-Getting corrected, Survival Probability corrected, Omnidirectional, West Longitude Ecliptic Maps, 6 month averaged data, Level H3",
+					
+						"dateModified": "2020-07-03",
+					
+						"identifier": "spase://VSPO/NumericalData/IBEX/Hi/H3/Release10/NOCG/SP/Omni/P6M",
+					
+						"creditText": "Please acknowledge the IBEX Mission Principal Investigator, David J. McComas, Princeton University. The IBEX Release 10 data are archived as fully citable data. Please consult the IBEX Science Team personnel and publications for further details on production, processing, and usage of these data.",
+							"description": "This IBEX-Hi data set is from Release 10 of all-sky map data for the first seven years, 2009-2015, in the form of omni direction Hydrogen, H, energetic neutral atom fluxes with no Compton-Getting corrections for spacecraft motion and with corrections for ENA survival probability between 1 and 100 AU. All-sky maps have been compiled for each consecutive 6 month time interval.\n\nThe Interstellar Boundary Explorer, IBEX, has operated in space since 2008 updating our knowledge of the outer heliosphere and its interaction with the local interstellar medium. Start-time: 2008-12-25. There are currently 14 releases of IBEX-Hi and/or IBEX-Lo data covering 2009-2017. The data consist of all-sky maps in Solar Ecliptic Longitude, east and west, and Latitude angles for Energetic Neutral Atom, ENA, Hydrogen fluxes from IBEX-Hi from energy band 2 through energy band 6, see the first table below, in numerical data form. This particular data set is from IBEX Release 10 which includes observation from the first seven years, 2009-2015, of the IBEX mission. Details of the data and enabled science from Release 10 are given in the following journal publication:\n\nMcComas, D.J., et al. (2017), Seven Years of Imaging the Global Heliosphere with IBEX, Astrophys. J. Supp. Ser., 229(2), 41 (32 pp.), http://doi.org/10.3847/1538-4365/aa66d8\n\nThe IBEX-Hi band/channel center energies and full width half maximum, FWHM, energy ranges are listed in a table below:\n\n+-----------------------------------------------------+\n| Energy Band | Center Energy | Energy Range          |\n|-----------------------------------------------------|\n|  Channel 2  |   ~0.71 keV   |  0.52 keV to 0.95 keV |\n|  Channel 3  |   ~1.11 keV   |  0.84 keV to 1.55 keV |\n|  Channel 4  |   ~1.74 keV   |  1.36 keV to 2.50 keV |\n|  Channel 5  |   ~2.73 keV   |  1.99 keV to 3.75 keV |\n|  Channel 6  |   ~4.29 keV   |  3.13 keV to 6.00 keV |\n+-----------------------------------------------------+\n\nThis particular IBEX-Hi CDF data product was constructed from the original ascii files named using the pattern hvset_tabular_mapN for N=1,14, includes pixel map data from the omni direction, with no corrections, nocg, for the Compton-Getting effect corrections, sp, for ENA survival probability between 1 AU and 100 AU, and a map compilation cadence equal to 6 months.\n\nIn all, there are 12 IBEX-Hi Release 10 CDF data products resulting from the multiplication of options for two Compton-Getting correction settings by two survival probability settings by three directional settings: antiram, ram, omni. The table below defines how the file naming pattern is constructed for each data product. Note that $quot;ibex_h3_ena_hi_r10\"\" is the file naming pattern root for all twelve of these IBEX-Hi CDF data products. The asterisk symbols in the last column of the table shows the line corresponding to this CDF data product within the expanded file naming pattern schema.\n\n+-----------------------------------------------------------------------------------------------------+\n| C-G Corr. | SP Corr. | Dir. Acronym  | Map Cadence | File Naming Pattern for 1 yr Skymaps     |     |\n|-----------------------------------------------------------------------------------------------------|\n|   cg      |   nosp   |    antiram    |   1 year    | ibex_h3_ena_hi_r10_cg_nosp_antiram_1yr   |     |\n|   cg      |   sp     |    antiram    |   1 year    | ibex_h3_ena_hi_r10_cg_sp_antiram_1yr     |     |\n|   nocg    |   nosp   |    antiram    |   1 year    | ibex_h3_ena_hi_r10_nocg_nosp_antiram_1yr |     |\n|   nocg    |   sp     |    antiram    |   1 year    | ibex_h3_ena_hi_r10_nocg_sp_antiram_1yr   |     |\n|-----------------------------------------------------------------------------------------------------|\n|   cg      |   nosp   |    ram        |   1 year    | ibex_h3_ena_hi_r10_cg_nosp_ram_1yr       |     |\n|   cg      |   sp     |    ram        |   1 year    | ibex_h3_ena_hi_r10_cg_sp_ram_1yr         |     |\n|   nocg    |   nosp   |    ram        |   1 year    | ibex_h3_ena_hi_r10_nocg_nosp_ram_1yr     |     |\n|   nocg    |   sp     |    ram        |   1 year    | ibex_h3_ena_hi_r10_nocg_sp_ram_1yr       |     |\n|-----------------------------------------------------------------------------------------------------|\n|   cg      |   nosp   |    omni       |   6 months  | ibex_h3_ena_hi_r10_cg_nosp_omni_6mo      |     |\n|   cg      |   sp     |    omni       |   6 months  | ibex_h3_ena_hi_r10_cg_sp_omni_6mo        |     |\n|   nocg    |   nosp   |    omni       |   6 months  | ibex_h3_ena_hi_r10_nocg_nosp_omni_6mo    |     |\n|   nocg    |   sp     |    omni       |   6 months  | ibex_h3_ena_hi_r10_nocg_sp_omni_6mo      | *** |\n+-----------------------------------------------------------------------------------------------------+\n\nThe first column in the above table shows whether Compton-Getting, C-G, corrections have been applied to the data. C-G corrections account for how ENA measurements are affected by the the orientation of the IBEX spacecraft velocity vector relative to the arrival direction of the ENAs.\n\ncg: Compton-Getting corrections applied\nnocg: Compton-Getting corrections not applied\n\nThe second column in the above table shows whether Survival Probability, SP, corrections have been applied to the data. SP corrections account for the loss of ENAs due to radiation pressure, photoionization and ionization via charge exchange with solar wind protons as they stream through the heliosphere. This correction scales the data out from IBEX at 1 AU to ~100 AU. In the original data this mode is denoted as Tabular.\n\nsp: Survival Probability corrections applied\nnosp: Survival Probability corrections not applied\n\nThe third column in the above table shows the constraint placed on the ENA arrival direction relative to spacecraft motion used in the construction of each of the various IBEX-Hi Skymaps.\n\nomni: All data, no Constraint on the IBEX velocity vector relative to the ram direction of incoming ENAs\nram: Data constrained to times when the IBEX velocity vector pointed into the ram direction of the incoming ENAs\nantiram: Data constrained to times when the IBEX velocity vector pointed away from the ram direction of the incoming ENAs\n\nThe data in IBEX Release 10 are separated into 6 month and 1 year segments. The following table shows the association betwwen Release 10 map numbers from 1 to 14 with mission year from 1 to 7, orbits from 11 to 310b, and dates from 2008-12-25 to 2015-12-23.\n\n+-------------------------------------------------------------------------+\n| Skymap # | Year | Start-End of Orbit or Arcs | Start Date to Stop Date  |\n|-------------------------------------------------------------------------|\n| 1        | 1    |  11-34                     | 2008-12-25 to 2009-06-25 |\n| 2        | 1    |  35-58                     | 2009-06-25 to 2009-12-25 |\n| 3        | 2    |  59-82                     | 2009-12-25 to 2010-06-26 |\n| 4        | 2    |  83-106                    | 2010-06-26 to 2010-12-26 |\n| 5        | 3    |  107-130a                  | 2010-12-26 to 2011-06-25 |\n| 6        | 3    |  130b-150a                 | 2011-06-25 to 2011-12-24 |\n| 7        | 4    |  150b-170a                 | 2011-12-24 to 2012-06-22 |\n| 8        | 4    |  170b-190b                 | 2012-06-22 to 2012-12-26 |\n| 9        | 5    |  191a-210b                 | 2012-12-26 to 2013-06-26 |\n| 10       | 5    |  211a-230b                 | 2013-06-26 to 2013-12-26 |\n| 11       | 6    |  231a-250b                 | 2013-12-26 to 2014-06-26 |\n| 12       | 6    |  251a-270b                 | 2014-06-26 to 2014-12-24 |\n| 13       | 7    |  271a-290b                 | 2014-12-24 to 2015-06-24 |\n| 14       | 7    |  291a-310b                 | 2015-06-24 to 2015-12-23 |\n+-------------------------------------------------------------------------+",
+							"abstract": "This IBEX-Hi data set is from Release 10 of all-sky map data for the first seven years, 2009-2015, in the form of omni direction Hydrogen, H, energetic neutral atom fluxes with no Compton-Getting corrections for spacecraft motion and with corrections for ENA survival probability between 1 and 100 AU. All-sky maps have been compiled for each consecutive 6 month time interval.\n\nThe Interstellar Boundary Explorer, IBEX, has operated in space since 2008 updating our knowledge of the outer heliosphere and its interaction with the local interstellar medium. Start-time: 2008-12-25. There are currently 14 releases of IBEX-Hi and/or IBEX-Lo data covering 2009-2017. The data consist of all-sky maps in Solar Ecliptic Longitude, east and west, and Latitude angles for Energetic Neutral Atom, ENA, Hydrogen fluxes from IBEX-Hi from energy band 2 through energy band 6, see the first table below, in numerical data form. This particular data set is from IBEX Release 10 which includes observation from the first seven years, 2009-2015, of the IBEX mission. Details of the data and enabled science from Release 10 are given in the following journal publication:\n\nMcComas, D.J., et al. (2017), Seven Years of Imaging the Global Heliosphere with IBEX, Astrophys. J. Supp. Ser., 229(2), 41 (32 pp.), http://doi.org/10.3847/1538-4365/aa66d8\n\nThe IBEX-Hi band/channel center energies and full width half maximum, FWHM, energy ranges are listed in a table below:\n\n+-----------------------------------------------------+\n| Energy Band | Center Energy | Energy Range          |\n|-----------------------------------------------------|\n|  Channel 2  |   ~0.71 keV   |  0.52 keV to 0.95 keV |\n|  Channel 3  |   ~1.11 keV   |  0.84 keV to 1.55 keV |\n|  Channel 4  |   ~1.74 keV   |  1.36 keV to 2.50 keV |\n|  Channel 5  |   ~2.73 keV   |  1.99 keV to 3.75 keV |\n|  Channel 6  |   ~4.29 keV   |  3.13 keV to 6.00 keV |\n+-----------------------------------------------------+\n\nThis particular IBEX-Hi CDF data product was constructed from the original ascii files named using the pattern hvset_tabular_mapN for N=1,14, includes pixel map data from the omni direction, with no corrections, nocg, for the Compton-Getting effect corrections, sp, for ENA survival probability between 1 AU and 100 AU, and a map compilation cadence equal to 6 months.\n\nIn all, there are 12 IBEX-Hi Release 10 CDF data products resulting from the multiplication of options for two Compton-Getting correction settings by two survival probability settings by three directional settings: antiram, ram, omni. The table below defines how the file naming pattern is constructed for each data product. Note that $quot;ibex_h3_ena_hi_r10\"\" is the file naming pattern root for all twelve of these IBEX-Hi CDF data products. The asterisk symbols in the last column of the table shows the line corresponding to this CDF data product within the expanded file naming pattern schema.\n\n+-----------------------------------------------------------------------------------------------------+\n| C-G Corr. | SP Corr. | Dir. Acronym  | Map Cadence | File Naming Pattern for 1 yr Skymaps     |     |\n|-----------------------------------------------------------------------------------------------------|\n|   cg      |   nosp   |    antiram    |   1 year    | ibex_h3_ena_hi_r10_cg_nosp_antiram_1yr   |     |\n|   cg      |   sp     |    antiram    |   1 year    | ibex_h3_ena_hi_r10_cg_sp_antiram_1yr     |     |\n|   nocg    |   nosp   |    antiram    |   1 year    | ibex_h3_ena_hi_r10_nocg_nosp_antiram_1yr |     |\n|   nocg    |   sp     |    antiram    |   1 year    | ibex_h3_ena_hi_r10_nocg_sp_antiram_1yr   |     |\n|-----------------------------------------------------------------------------------------------------|\n|   cg      |   nosp   |    ram        |   1 year    | ibex_h3_ena_hi_r10_cg_nosp_ram_1yr       |     |\n|   cg      |   sp     |    ram        |   1 year    | ibex_h3_ena_hi_r10_cg_sp_ram_1yr         |     |\n|   nocg    |   nosp   |    ram        |   1 year    | ibex_h3_ena_hi_r10_nocg_nosp_ram_1yr     |     |\n|   nocg    |   sp     |    ram        |   1 year    | ibex_h3_ena_hi_r10_nocg_sp_ram_1yr       |     |\n|-----------------------------------------------------------------------------------------------------|\n|   cg      |   nosp   |    omni       |   6 months  | ibex_h3_ena_hi_r10_cg_nosp_omni_6mo      |     |\n|   cg      |   sp     |    omni       |   6 months  | ibex_h3_ena_hi_r10_cg_sp_omni_6mo        |     |\n|   nocg    |   nosp   |    omni       |   6 months  | ibex_h3_ena_hi_r10_nocg_nosp_omni_6mo    |     |\n|   nocg    |   sp     |    omni       |   6 months  | ibex_h3_ena_hi_r10_nocg_sp_omni_6mo      | *** |\n+-----------------------------------------------------------------------------------------------------+\n\nThe first column in the above table shows whether Compton-Getting, C-G, corrections have been applied to the data. C-G corrections account for how ENA measurements are affected by the the orientation of the IBEX spacecraft velocity vector relative to the arrival direction of the ENAs.\n\ncg: Compton-Getting corrections applied\nnocg: Compton-Getting corrections not applied\n\nThe second column in the above table shows whether Survival Probability, SP, corrections have been applied to the data. SP corrections account for the loss of ENAs due to radiation pressure, photoionization and ionization via charge exchange with solar wind protons as they stream through the heliosphere. This correction scales the data out from IBEX at 1 AU to ~100 AU. In the original data this mode is denoted as Tabular.\n\nsp: Survival Probability corrections applied\nnosp: Survival Probability corrections not applied\n\nThe third column in the above table shows the constraint placed on the ENA arrival direction relative to spacecraft motion used in the construction of each of the various IBEX-Hi Skymaps.\n\nomni: All data, no Constraint on the IBEX velocity vector relative to the ram direction of incoming ENAs\nram: Data constrained to times when the IBEX velocity vector pointed into the ram direction of the incoming ENAs\nantiram: Data constrained to times when the IBEX velocity vector pointed away from the ram direction of the incoming ENAs\n\nThe data in IBEX Release 10 are separated into 6 month and 1 year segments. The following table shows the association betwwen Release 10 map numbers from 1 to 14 with mission year from 1 to 7, orbits from 11 to 310b, and dates from 2008-12-25 to 2015-12-23.\n\n+-------------------------------------------------------------------------+\n| Skymap # | Year | Start-End of Orbit or Arcs | Start Date to Stop Date  |\n|-------------------------------------------------------------------------|\n| 1        | 1    |  11-34                     | 2008-12-25 to 2009-06-25 |\n| 2        | 1    |  35-58                     | 2009-06-25 to 2009-12-25 |\n| 3        | 2    |  59-82                     | 2009-12-25 to 2010-06-26 |\n| 4        | 2    |  83-106                    | 2010-06-26 to 2010-12-26 |\n| 5        | 3    |  107-130a                  | 2010-12-26 to 2011-06-25 |\n| 6        | 3    |  130b-150a                 | 2011-06-25 to 2011-12-24 |\n| 7        | 4    |  150b-170a                 | 2011-12-24 to 2012-06-22 |\n| 8        | 4    |  170b-190b                 | 2012-06-22 to 2012-12-26 |\n| 9        | 5    |  191a-210b                 | 2012-12-26 to 2013-06-26 |\n| 10       | 5    |  211a-230b                 | 2013-06-26 to 2013-12-26 |\n| 11       | 6    |  231a-250b                 | 2013-12-26 to 2014-06-26 |\n| 12       | 6    |  251a-270b                 | 2014-06-26 to 2014-12-24 |\n| 13       | 7    |  271a-290b                 | 2014-12-24 to 2015-06-24 |\n| 14       | 7    |  291a-310b                 | 2015-06-24 to 2015-12-23 |\n+-------------------------------------------------------------------------+",
+							
+							"temporalCoverage": "2008-12-25T00:00:00.000/2015-06-23T23:59:59.999",
+					
+						"genre": "EnergeticParticles",
+							"keywords": [  ],
+							"license": "https://cdla.io/permissive-1-0/",
+							
+						"audience":{
+							"@type": "Audience",
+							"audienceType": ["Space Physicist", "Space Community", "Data Scientists", "Machine Learning Users"]
+						}
+					}
+				</script><style>
+					/* http://spase-group.org/tools/xmlviewer */
+					/* v1.0 | 20160908 */
 
-* {
-   margin: 0;
-   padding: 0;
-   border: 0;
-   outline: 0;
-   font-size: 100%;
-   vertical-align: baseline;
-   background: transparent;
-}
+					*  {
+						margin: 0;
+						padding: 0;
+						border: 0;
+						outline: 0;
+						font-size: 100%;
+						vertical-align: baseline;
+						background: transparent;
+					}
 
-body {
-	background-color: #f0f0f0; // #eaf5e9; #277bc0; #d3d3f9;
-	color: black;
-	font-family: Verdana, Arial, sans-serif; 
-	font-size:12px; 
-	line-height: 1.2;
-}
- 
-h1,h2,h3,h4,h5,h6 {
-	margin-top: 10px;
-	margin-bottom: 10px;
-	font-weight:bold;
-}
+					body  {
+						background-color: #f0f0f0;
+						/* #eaf5e9; #277bc0; #d3d3f9;*/
+						color: black;
+						font-family: Verdana, Arial, sans-serif;
+						font-size:12px;
+						line-height: 1.2;
+					}
 
-h1 {
-	font-size: 140%;
-}
+					h1,h2,h3,h4,h5,h6  {
+						margin-top: 10px;
+						margin-bottom: 10px;
+						font-weight:bold;
+					}
 
-h2 {
-	font-size: 120%;
-}
+					h1  {
+						font-size: 140%;
+					}
 
-h3 {
-	font-size: 110%;
-	font-style: oblique;
-}
+					h2  {
+						font-size: 120%;
+					}
 
-p {
-	margin-bottom: 0.75ex;
-}
+					h3  {
+						font-size: 110%;
+						font-style: oblique;
+					}
 
-a:link,
-a:visited {
-   color: #277bc0;/* #339;*/
-   font-weight:bolder; 
-   text-decoration:none; 
-}
+					p  {
+						margin-bottom: 0.75ex;
+					}
 
-a:hover {
-   color: blue;
-   font-weight:bolder; 
-   text-decoration:underline; 
-}
+					a:link, a:visited  {
+						color: #277bc0;
+						/* #339
+						*/ font-weight:bolder;
+						text-decoration:none;
+					}
 
-ul {
-	list-style: square inside ;
-	margin-bottom: 0.75ex;
-}
+					a:hover  {
+						color: blue;
+						font-weight:bolder;
+						text-decoration:underline;
+					}
 
-table {
-   border: thin solid #666;
-	margin-top: 5px;
-	margin-bottom: 10px;
-}
+					ul  {
+						list-style: square inside ;
+						margin-bottom: 0.75ex;
+					}
 
-table.nested {
-	margin-left: 2em;
-}
+					table  {
+						border: thin solid #666;
+						margin-top: 5px;
+						margin-bottom: 10px;
+					}
 
-thead,tbody {
-   border: thin solid #666;
-}
+					table.nested  {
+						margin-left: 2em;
+					}
 
-td, th {
-   margin: 0;
-	padding: 2px 2px 2px 2px;
-}
+					thead,tbody  {
+						border: thin solid #666;
+					}
 
-th {
-	font-style: oblique;
-}
+					td, th  {
+						margin: 0;
+						padding: 2px 2px 2px 2px;
+					}
 
-h1.detail {
-}
+					th  {
+						font-style: oblique;
+					}
 
-.header {
-	width:100%;
-	padding: 1em 10px 1em 10px;
-	color: #fff;
-	background: #5e87b0;
-	font-weight: bold;
-	text-shadow: 0 /*{b-bar-shadow-x}*/ 1px /*{b-bar-shadow-y}*/ 1px /*{b-bar-shadow-radius}*/ #3e6790 /*{b-bar-shadow-color}*/;
-	text-align: center;
-	font-size: 16px;
-	display: block;
-	text-overflow: ellipsis;
-	overflow: hidden;
-	white-space: nowrap;
-	outline: 0 !important;
-}
+					h1.detail  {
+					}
 
-.highlight {
-            color: #FF0000; /* Red color */
-		}
+					.header  {
+						width:100%;
+						padding: 1em 10px 1em 10px;
+						color: #fff;
+						background: #5e87b0;
+						font-weight: bold;
+						text-shadow: 0 /* {
+						b-bar-shadow-x}
 
-.inset {
-	margin-left: 22%;
-}
+						*/ 1px /* {
+						b-bar-shadow-y}
 
-.page {
-	padding: 10px 3% 10px 3%;
-}
+						*/ 1px /* {
+						b-bar-shadow-radius}
 
-div.indent {
-    margin-left: 2em;
-}
+						*/ #3e6790 /* {
+						b-bar-shadow-color}
 
-div.term {
-	margin-top: 5px;
-	padding-left: 5px;
-	border-top: 1px solid #DDD;
-	font-weight: bold;
-}
+						*/;
+						text-align: center;
+						font-size: 16px;
+						display: block;
+						text-overflow: ellipsis;
+						overflow: hidden;
+						white-space: nowrap;
+						outline: 0 !important;
+					}
 
-div.definition {
-	margin-left: 5ex;
-}
+					.highlight  {
+						color: #FF0000;
+					/* Red color */ }
 
-div.value {
-	margin-left: 5ex;
-}
+					.inset  {
+						margin-left: 22%;
+					}
 
-div.product {
-	background-color: white;
-	border: thin solid #333;
-	padding: 10px 15px 10px 15px;
-	margin-top: 10px;
-}
+					.page  {
+						padding: 10px 3% 10px 3%;
+					}
 
-div.parameter {
-	margin-top: 10px;
-	padding: 5px 10px 10px 10px;
-	border: thin dotted #333;
-	background-color: #ebebeb;
-}
+					div.indent  {
+						margin-left: 2em;
+					}
 
-#toc {
-   border: thin solid #333;
-   background-color: #F5F5F5; 
-   padding: 10px 15px 10px 15px;
-   margin-left: 5%;
-   margin-right: 5%;
-   margin-bottom: 30px;
-}
+					div.term  {
+						margin-top: 5px;
+						padding-left: 5px;
+						border-top: 1px solid #DDD;
+						font-weight: bold;
+					}
 
-#toc ol, ul, li {
-	padding-left: 5ex;
-}
+					div.definition  {
+						margin-left: 5ex;
+					}
 
-#toc ol {
-	list-style-type: decimal;
-	list-style-position: inside; 
-}
+					div.value  {
+						margin-left: 5ex;
+					}
 
-#toc ul {
-	list-style-type: square;
-	list-style-position: inside; 
-}
+					div.product  {
+						background-color: white;
+						border: thin solid #333;
+						padding: 10px 15px 10px 15px;
+						margin-top: 10px;
+					}
 
-p.version {
-  float: right;
-  width: 100%;
-  margin-top: 5px;
-  text-align: right;
-  font-size: x-small;
-}
+					div.parameter  {
+						margin-top: 10px;
+						padding: 5px 10px 10px 10px;
+						border: thin dotted #333;
+						background-color: #ebebeb;
+					}
 
-p.right {
-  float: right;
-  text-align: right;
-}
+					#toc  {
+						border: thin solid #333;
+						background-color: #F5F5F5;
+						padding: 10px 15px 10px 15px;
+						margin-left: 5%;
+						margin-right: 5%;
+						margin-bottom: 30px;
+					}
 
-p.status {
-  float: right;
-  width: 100%;
-  margin-top: 5px;
-  text-align: right;
-  font-size: x-small;
-}
+					#toc ol, ul, li  {
+						padding-left: 5ex;
+					}
 
-.box-title {
-	font-size: 120%;
-	font-weight:bold;
-	text-align: center;
-	border-bottom: 1px solid #DDD;
-}
+					#toc ol  {
+						list-style-type: decimal;
+						list-style-position: inside;
+					}
 
-ul.list {
-	list-style-position: outside;
-	padding-left: 1.5em;
-}
+					#toc ul  {
+						list-style-type: square;
+						list-style-position: inside;
+					}
 
-li.list {
-	text-align: left;
-	padding-left: 0px;
-}
+					p.version  {
+						float: right;
+						width: 100%;
+						margin-top: 5px;
+						text-align: right;
+						font-size: x-small;
+					}
 
-.no-break {
-	white-space: nowrap;
-}
+					p.right  {
+						float: right;
+						text-align: right;
+					}
 
-p.author {
-	font-size: 120%;
-}
+					p.status  {
+						float: right;
+						width: 100%;
+						margin-top: 5px;
+						text-align: right;
+						font-size: x-small;
+					}
 
-p.unavailability {
-	font-size: 120%;
-}
+					.box-title  {
+						font-size: 120%;
+						font-weight:bold;
+						text-align: center;
+						border-bottom: 1px solid #DDD;
+					}
 
-div.brand {
-	width: 100%;
-	text-align: right;
-}
+					ul.list  {
+						list-style-position: outside;
+						padding-left: 1.5em;
+					}
 
-div.abstract {
-	display: table;
-	position: relative;
-	width: 100%;
-}
+					li.list  {
+						text-align: left;
+						padding-left: 0px;
+					}
 
-div.citation {
-}
+					.no-break  {
+						white-space: nowrap;
+					}
 
-div.access {
-	float: left;
-	width: 20%;
-	background-color: white;
-	border: thin solid #333;
-	padding: 5px 5px 5px 5px;
-	margin-right: 1em;
-}
+					p.author  {
+						font-size: 120%;
+					}
 
-a.xml-logo:link,
-a.xml-logo:visited {
-   background: #ff6600;
-   color: #ffffff;
-   font-weight:bolder; 
-   text-decoration:none; 
-   padding-left:2px;
-   padding-right:2px;
-}
-a.xml-logo:hover {
-   text-decoration:underline; 
-}
+					p.unavailability  {
+						font-size: 120%;
+					}
 
-	  </style></head><body><div><a id="top"/></div><div class="header"><div class="middle">spase-metadata.org</div></div><div class="page"><div class="spase"><div class="abstract"><div class="access"><p class="box-title">Data Access</p><ul class="list"><li class="list"><a target="_blank" href="ftps://spdf.gsfc.nasa.gov/pub/data/ibex/cdf/h3/release10/ena_hi_nocg_sp_omni_6mo/">FTPS from SPDF (not with most browsers)</a></li><li class="list"><a target="_blank" href="https://spdf.gsfc.nasa.gov/pub/data/ibex/cdf/h3/release10/ena_hi_nocg_sp_omni_6mo/">HTTPS from SPDF</a></li><li class="list"><a target="_blank" href="https://cdaweb.sci.gsfc.nasa.gov/cgi-bin/eval2.cgi?dataset=IBEX_H3_ENA_HI_R10_NOCG_SP_OMNI_6MO&amp;index=sp_phys">CDAWeb</a></li></ul></div><div class="citation inset"><h1><a name="spase://VSPO/NumericalData/IBEX/Hi/H3/Release10/NOCG/SP/Omni/P6M">IBEX High Energy Neutral Atom Imager (ENA-Hi) Data Release 10, not Compton-Getting corrected, Survival Probability corrected, Omnidirectional, West Longitude Ecliptic Maps, 6 month averaged data, Level H3</a></h1><p><div class="term">ResourceID</div><div class="definition">spase://VSPO/NumericalData/IBEX/Hi/H3/Release10/NOCG/SP/Omni/P6M</div></p><p><div class="term">Description</div><div class="definition markdown"><p>This IBEX-Hi data set is from Release 10 of all-sky map data for the first seven years, 2009-2015, in the form of omni direction Hydrogen, H, energetic neutral atom fluxes with no Compton-Getting corrections for spacecraft motion and with corrections for ENA survival probability between 1 and 100 AU. All-sky maps have been compiled for each consecutive 6 month time interval.</p>
+					div.brand  {
+						width: 100%;
+						text-align: right;
+					}
+
+					div.abstract  {
+						display: table;
+						position: relative;
+						width: 100%;
+					}
+
+					div.citation  {
+					}
+
+					div.access  {
+						float: left;
+						width: 20%;
+						background-color: white;
+						border: thin solid #333;
+						padding: 5px 5px 5px 5px;
+						margin-right: 1em;
+					}
+
+					a.xml-logo:link, a.xml-logo:visited  {
+						background: #ff6600;
+						color: #ffffff;
+						font-weight:bolder;
+						text-decoration:none;
+						padding-left:2px;
+						padding-right:2px;
+					}
+
+					a.xml-logo:hover  {
+						text-decoration:underline;
+					}
+
+				</style></head><body><div><a id="top"></a></div><div class="header"><div class="middle">spase-metadata.org</div></div><div class="page"><div class="spase"><div class="abstract"><div class="access"><p class="box-title">Data Access</p><ul class="list"><li class="list"><a target="_blank" href="ftps://spdf.gsfc.nasa.gov/pub/data/ibex/cdf/h3/release10/ena_hi_nocg_sp_omni_6mo/">FTPS from SPDF (not with most browsers)</a></li><li class="list"><a target="_blank" href="https://spdf.gsfc.nasa.gov/pub/data/ibex/cdf/h3/release10/ena_hi_nocg_sp_omni_6mo/">HTTPS from SPDF</a></li><li class="list"><a target="_blank" href="https://cdaweb.sci.gsfc.nasa.gov/cgi-bin/eval2.cgi?dataset=IBEX_H3_ENA_HI_R10_NOCG_SP_OMNI_6MO&amp;index=sp_phys">CDAWeb</a></li></ul></div><div class="citation inset"><h1><a name="spase://VSPO/NumericalData/IBEX/Hi/H3/Release10/NOCG/SP/Omni/P6M">IBEX High Energy Neutral Atom Imager (ENA-Hi) Data Release 10, not Compton-Getting corrected, Survival Probability corrected, Omnidirectional, West Longitude Ecliptic Maps, 6 month averaged data, Level H3</a></h1><p><div class="term">ResourceID</div><div class="definition">spase://VSPO/NumericalData/IBEX/Hi/H3/Release10/NOCG/SP/Omni/P6M</div></p><p><div class="term">Description</div><div class="definition markdown"><p>This IBEX-Hi data set is from Release 10 of all-sky map data for the first seven years, 2009-2015, in the form of omni direction Hydrogen, H, energetic neutral atom fluxes with no Compton-Getting corrections for spacecraft motion and with corrections for ENA survival probability between 1 and 100 AU. All-sky maps have been compiled for each consecutive 6 month time interval.</p>
 <p>The Interstellar Boundary Explorer, IBEX, has operated in space since 2008 updating our knowledge of the outer heliosphere and its interaction with the local interstellar medium. Start-time: 2008-12-25. There are currently 14 releases of IBEX-Hi and/or IBEX-Lo data covering 2009-2017. The data consist of all-sky maps in Solar Ecliptic Longitude, east and west, and Latitude angles for Energetic Neutral Atom, ENA, Hydrogen fluxes from IBEX-Hi from energy band 2 through energy band 6, see the first table below, in numerical data form. This particular data set is from IBEX Release 10 which includes observation from the first seven years, 2009-2015, of the IBEX mission. Details of the data and enabled science from Release 10 are given in the following journal publication:</p>
-<p>McComas, D.J., et al. (2017), Seven Years of Imaging the Global Heliosphere with IBEX, Astrophys. J. Supp. Ser., 229(2), 41 (32 pp.), <a href="http://doi.org/10.3847/1538-4365/aa66d8&#10;&#10;The">http://doi.org/10.3847/1538-4365/aa66d8</p>
+<p>McComas, D.J., et al. (2017), Seven Years of Imaging the Global Heliosphere with IBEX, Astrophys. J. Supp. Ser., 229(2), 41 (32 pp.), <a href="http://doi.org/10.3847/1538-4365/aa66d8%0A%0AThe">http://doi.org/10.3847/1538-4365/aa66d8</p>
 <p>The</a> IBEX-Hi band/channel center energies and full width half maximum, FWHM, energy ranges are listed in a table below:</p>
 <p>+-----------------------------------------------------+<br>
 | Energy Band | Center Energy | Energy Range          |<br>
@@ -335,10 +358,10 @@ antiram: Data constrained to times when the IBEX velocity vector pointed away fr
 | 14       | 7    |  291a-310b                 | 2015-06-24 to 2015-12-23 |<br>
 +-------------------------------------------------------------------------+</p>
 </div></p></div></div><div><p class="right"><a target="_blank" href="P6M.xml">View XML</a>
-				| <a target="_blank" href="P6M.json">View JSON</a>
-                | <a target="_blank" href="https://spase-editor.heliocloud.org/?edit=https://spase-metadata.org/VSPO/NumericalData/IBEX/Hi/H3/Release10/NOCG/SP/Omni/P6M.xml">Edit</a></p><h1 class="detail">Details</h1></div><div><div class="product"><p class="version">Version:2.3.0</p><h1>NumericalData</h1><div class="term">ResourceID</div><div class="definition">spase://VSPO/NumericalData/IBEX/Hi/H3/Release10/NOCG/SP/Omni/P6M</div><div class="term">ResourceHeader</div><div class="definition"><div class="term">ResourceName</div><div class="definition">IBEX High Energy Neutral Atom Imager (ENA-Hi) Data Release 10, not Compton-Getting corrected, Survival Probability corrected, Omnidirectional, West Longitude Ecliptic Maps, 6 month averaged data, Level H3</div><div class="term">ReleaseDate</div><div class="definition">2020-07-03 23:28:58Z</div><div class="term">Description</div><div class="definition markdown"><p>This IBEX-Hi data set is from Release 10 of all-sky map data for the first seven years, 2009-2015, in the form of omni direction Hydrogen, H, energetic neutral atom fluxes with no Compton-Getting corrections for spacecraft motion and with corrections for ENA survival probability between 1 and 100 AU. All-sky maps have been compiled for each consecutive 6 month time interval.</p>
+					| <a target="_blank" href="P6M.json">View JSON</a>
+					| <a target="_blank" href="https://spase-editor.heliocloud.org/?edit=https://spase-metadata.org/VSPO/NumericalData/IBEX/Hi/H3/Release10/NOCG/SP/Omni/P6M.xml">Edit</a></p><h1 class="detail">Details</h1></div><div><div class="product"><p class="version">Version:2.3.0</p><h1>NumericalData</h1><div class="term">ResourceID</div><div class="definition">spase://VSPO/NumericalData/IBEX/Hi/H3/Release10/NOCG/SP/Omni/P6M</div><div class="term">ResourceHeader</div><div class="definition"><div class="term">ResourceName</div><div class="definition">IBEX High Energy Neutral Atom Imager (ENA-Hi) Data Release 10, not Compton-Getting corrected, Survival Probability corrected, Omnidirectional, West Longitude Ecliptic Maps, 6 month averaged data, Level H3</div><div class="term">ReleaseDate</div><div class="definition">2020-07-03 23:28:58Z</div><div class="term">Description</div><div class="definition markdown"><p>This IBEX-Hi data set is from Release 10 of all-sky map data for the first seven years, 2009-2015, in the form of omni direction Hydrogen, H, energetic neutral atom fluxes with no Compton-Getting corrections for spacecraft motion and with corrections for ENA survival probability between 1 and 100 AU. All-sky maps have been compiled for each consecutive 6 month time interval.</p>
 <p>The Interstellar Boundary Explorer, IBEX, has operated in space since 2008 updating our knowledge of the outer heliosphere and its interaction with the local interstellar medium. Start-time: 2008-12-25. There are currently 14 releases of IBEX-Hi and/or IBEX-Lo data covering 2009-2017. The data consist of all-sky maps in Solar Ecliptic Longitude, east and west, and Latitude angles for Energetic Neutral Atom, ENA, Hydrogen fluxes from IBEX-Hi from energy band 2 through energy band 6, see the first table below, in numerical data form. This particular data set is from IBEX Release 10 which includes observation from the first seven years, 2009-2015, of the IBEX mission. Details of the data and enabled science from Release 10 are given in the following journal publication:</p>
-<p>McComas, D.J., et al. (2017), Seven Years of Imaging the Global Heliosphere with IBEX, Astrophys. J. Supp. Ser., 229(2), 41 (32 pp.), <a href="http://doi.org/10.3847/1538-4365/aa66d8&#10;&#10;The">http://doi.org/10.3847/1538-4365/aa66d8</p>
+<p>McComas, D.J., et al. (2017), Seven Years of Imaging the Global Heliosphere with IBEX, Astrophys. J. Supp. Ser., 229(2), 41 (32 pp.), <a href="http://doi.org/10.3847/1538-4365/aa66d8%0A%0AThe">http://doi.org/10.3847/1538-4365/aa66d8</p>
 <p>The</a> IBEX-Hi band/channel center energies and full width half maximum, FWHM, energy ranges are listed in a table below:</p>
 <p>+-----------------------------------------------------+<br>
 | Energy Band | Center Energy | Energy Range          |<br>
@@ -398,7 +421,7 @@ antiram: Data constrained to times when the IBEX velocity vector pointed away fr
 | 13       | 7    |  271a-290b                 | 2014-12-24 to 2015-06-24 |<br>
 | 14       | 7    |  291a-310b                 | 2015-06-24 to 2015-12-23 |<br>
 +-------------------------------------------------------------------------+</p>
-</div><div class="term">Acknowledgement</div><div class="definition">Please acknowledge the IBEX Mission Principal Investigator, David J. McComas, Princeton University. The IBEX Release 10 data are archived as fully citable data. Please consult the IBEX Science Team personnel and publications for further details on production, processing, and usage of these data.</div><div class="term">Contacts</div><dd><table class="nested" cellspacing="0"><thead><tr><th/><th class="center">Role</th><th class="center">Person</th><th class="center">StartDate</th><th class="center">StopDate</th><th class="center">Note</th></tr></thead><tbody><tr><td>1.</td><td>PrincipalInvestigator</td><td><a target="_blank" href="https://spase-metadata.org/SMWG/Person/David.J.McComas">spase://SMWG/Person/David.J.McComas</a></td><td/><td/><td/></tr><tr><td>2.</td><td>MetadataContact</td><td><a target="_blank" href="https://spase-metadata.org/SMWG/Person/Robert.M.Candey">spase://SMWG/Person/Robert.M.Candey</a></td><td/><td/><td/></tr><tr><td>3.</td><td>MetadataContact</td><td><a target="_blank" href="https://spase-metadata.org/SMWG/Person/Lee.Frost.Bargatze">spase://SMWG/Person/Lee.Frost.Bargatze</a></td><td/><td/><td/></tr></tbody></table></dd><div class="term">InformationURL</div><div class="definition"><div class="term">Name</div><div class="definition">IBEX Mission, Instrument, and Data Release Description, SwRI</div><div class="term">URL</div><div class="definition"><a target="_blank" href="http://ibex.swri.edu/">http://ibex.swri.edu/</a></div><div class="term">Description</div><div class="definition markdown"><p>Interstellar Boundary Explorer, IBEX, Mission, Instrument, and Data Release Description, hosted by the Southwest Research Institute, SwRI</p>
+</div><div class="term">Acknowledgement</div><div class="definition">Please acknowledge the IBEX Mission Principal Investigator, David J. McComas, Princeton University. The IBEX Release 10 data are archived as fully citable data. Please consult the IBEX Science Team personnel and publications for further details on production, processing, and usage of these data.</div><div class="term">Contacts</div><dd><table class="nested" cellspacing="0"><thead><tr><th></th><th class="center">Role</th><th class="center">Person</th><th class="center">StartDate</th><th class="center">StopDate</th><th class="center">Note</th></tr></thead><tbody><tr><td>1.</td><td>PrincipalInvestigator</td><td><a target="_blank" href="https://spase-metadata.org/SMWG/Person/David.J.McComas">spase://SMWG/Person/David.J.McComas</a></td><td></td><td></td><td></td></tr><tr><td>2.</td><td>MetadataContact</td><td><a target="_blank" href="https://spase-metadata.org/SMWG/Person/Robert.M.Candey">spase://SMWG/Person/Robert.M.Candey</a></td><td></td><td></td><td></td></tr><tr><td>3.</td><td>MetadataContact</td><td><a target="_blank" href="https://spase-metadata.org/SMWG/Person/Lee.Frost.Bargatze">spase://SMWG/Person/Lee.Frost.Bargatze</a></td><td></td><td></td><td></td></tr></tbody></table></dd><div class="term">InformationURL</div><div class="definition"><div class="term">Name</div><div class="definition">IBEX Mission, Instrument, and Data Release Description, SwRI</div><div class="term">URL</div><div class="definition"><a target="_blank" href="http://ibex.swri.edu/">http://ibex.swri.edu/</a></div><div class="term">Description</div><div class="definition markdown"><p>Interstellar Boundary Explorer, IBEX, Mission, Instrument, and Data Release Description, hosted by the Southwest Research Institute, SwRI</p>
 </div></div><div class="term">InformationURL</div><div class="definition"><div class="term">Name</div><div class="definition">IBEX Data Release 10, IBEX-Hi Maps Overview Listing, SwRI</div><div class="term">URL</div><div class="definition"><a target="_blank" href="http://ibex.swri.edu/ibexpublicdata/Data_Release_10/">http://ibex.swri.edu/ibexpublicdata/Data_Release_10/</a></div><div class="term">Description</div><div class="definition markdown"><p>Interstellar Boundary Explorer, IBEX, Mission, Data Release 10, IBEX-Hi Maps in ASCII List Format and Image Format, hosted by the Southwest Research Institute, SwRI</p>
 </div></div><div class="term">InformationURL</div><div class="definition"><div class="term">Name</div><div class="definition">IBEX Data Release 10, IBEX-Hi Maps Overview Listing, SPDF, NASA</div><div class="term">URL</div><div class="definition"><a target="_blank" href="https://spdf.sci.gsfc.nasa.gov/pub/data/ibex/release10/IBEX-Data-Release-10_Seven-Years-of-Imaging-the-Global-Heliosphere-with-IBEX.pdf">https://spdf.sci.gsfc.nasa.gov/pub/data/ibex/release10/IBEX-Data-Release-10_Seven-Years-of-Imaging-the-Global-Heliosphere-with-IBEX.pdf</a></div><div class="term">Description</div><div class="definition markdown"><p>Interstellar Boundary Explorer, IBEX, Mission, Data Release 10, IBEX-Hi Maps in ASCII List Format and Image Format, hosted by the Space Physics Data Facility, SPDF, NASA</p>
 </div></div><div class="term">InformationURL</div><div class="definition"><div class="term">Name</div><div class="definition">IBEX Data Release 10 Description, Astrophys. J. Suppl. Ser. Publication</div><div class="term">URL</div><div class="definition"><a target="_blank" href="https://iopscience.iop.org/article/10.3847/1538-4365/aa66d8">https://iopscience.iop.org/article/10.3847/1538-4365/aa66d8</a></div><div class="term">Description</div><div class="definition markdown"><p>McComas, D.J., Zirnstein, E.J., Bzowski, M., Dayeh, M.A., Funsten, H.O., Fuselier, S.A., Janzen, P.H., Kubiak, M.A., Kucharek, H., Mobius, E., Reisenfeld, D.B., Schwadron, N.A., Sokol, J.M., Szalay, J.R., and M. Tokumaru, Astrophysical Journal Supplement Series, 229:41, DOI:10.3847/1538-4365/aa66d8, 2017</p>

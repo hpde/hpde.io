@@ -1,278 +1,301 @@
-<html xmlns="http://www.w3.org/1999/xhtml" xmlns:xs="http://www.w3.org/2001/XMLSchema"><head><meta charset="utf-8"/><title>SPASE Resource Description</title><script type="application/ld+json">{
-		"@context": "https://schema.org/",
-		"@type" :"Dataset",
-		"name": "GOES 12 high-resolution magnetometer data",
-     
- 		"description": "GOES 12 magnetic field data at 0.512 second time resolution. The vector magnetic field is given in the spacecraft (s/c) earth-referenced coordinate system:  Hp, He, Hn, and Ht, where  Hp is perpendicular to the satellite orbital plane, or parallel to Earth's spin axis in the case of a zero degree inclination orbit; He is perpendicular to Hp and directed earthwards; Hn is perpendicular to both Hp and He and directed eastwards; and Ht is the total field.\n      \n      This data product also provides GOES 12 satellite positions and velocities derived from SSCWEB GEI ephemeris, interpolated to one minute time resolution.\n      \nThe magnetometer data are downlinked from the spacecraft in real-time to the NOAA Space Weather Prediction Center (SWPC) in Boulder, CO. The data from the raw Command and Data Acquisition (CDA) telemetry stream are processed by pre-processors at SWPC and from there 1-minute averages are distributed to SWPC Space Weather Operations, as well a archived at NOAA’s National Geophysical Data Center (NGDC) and NASA’s Coordinated Data Analysis Web (http://cdaweb.gsfc.nasa.gov/). The raw high-resolution data are corrected and processed at NOAA’s SWPC, and later archived at NGDC. \n\nThe major issue for processing the high-resolution data is correction for the magnetic signature of spacecraft torquer currents as briefly discussed in the magnetometer instrument descriptions. In normal operation, the magnetometer samples its three axes every 0.512 seconds, synchronized with the telemetry frames.  The magnetometer has an anti-aliasing low-pass filter on each axis.  As part of the attitude control on the spacecraft, there are two magnetic torquers.  At the magnetometers, these torquers can generate magnetic fields larger than the ambient fields to be measured.  Therefore signals from these torquer currents need to be removed. The torquer currents are measured at the same rate as the magnetometer rate, and the currents are used to correct the magnetometer measurements.  \n\nHowever, the torquer currents were not low-pass filtered.  As a result, large instantaneous steps in the torquer currents show up in the magnetometer data as a delayed, slowly rising wave with some ringing, just what one would expect from the magnetometer low-pass filters. The so-called “Farthing coefficients” simulate, from a short past history of the torquer measurements, the effects of the magnetometer filters.  The torquer current changes are asynchronous with the telemetry frames and the timing between these events must be measured to a eighth of a telemetry frame interval for good performance. The transient responses in changes in torquer currents are reduced, but not eliminated for large changes in torquer currents.      \n      \n      There exists one opportunity at the beginning of each mission to perform a spacecraft rotation maneuver to determine magnetometer offsets. These offsets are used through the duration of each satellite's lifetime. \n        \nApproximate coefficients are:\n  * 0.8 milliampere per torquer current count                \n  * 4 counts per torquer current command step (3.2 milliampere per command step)                                \n  * 410 milliamperes full scale current                      \n  * 32 magnetometer counts per nT (approximate)\n  * 8 torquer step counts can be up to approximately 0.5 nT (depends on axis, which torquer, which satellite, etc.)",
-		"abstract": "GOES 12 magnetic field data at 0.512 second time resolution. The vector magnetic field is given in the spacecraft (s/c) earth-referenced coordinate system:  Hp, He, Hn, and Ht, where  Hp is perpendicular to the satellite orbital plane, or parallel to Earth's spin axis in the case of a zero degree inclination orbit; He is perpendicular to Hp and directed earthwards; Hn is perpendicular to both Hp and He and directed eastwards; and Ht is the total field.\n      \n      This data product also provides GOES 12 satellite positions and velocities derived from SSCWEB GEI ephemeris, interpolated to one minute time resolution.\n      \nThe magnetometer data are downlinked from the spacecraft in real-time to the NOAA Space Weather Prediction Center (SWPC) in Boulder, CO. The data from the raw Command and Data Acquisition (CDA) telemetry stream are processed by pre-processors at SWPC and from there 1-minute averages are distributed to SWPC Space Weather Operations, as well a archived at NOAA’s National Geophysical Data Center (NGDC) and NASA’s Coordinated Data Analysis Web (http://cdaweb.gsfc.nasa.gov/). The raw high-resolution data are corrected and processed at NOAA’s SWPC, and later archived at NGDC. \n\nThe major issue for processing the high-resolution data is correction for the magnetic signature of spacecraft torquer currents as briefly discussed in the magnetometer instrument descriptions. In normal operation, the magnetometer samples its three axes every 0.512 seconds, synchronized with the telemetry frames.  The magnetometer has an anti-aliasing low-pass filter on each axis.  As part of the attitude control on the spacecraft, there are two magnetic torquers.  At the magnetometers, these torquers can generate magnetic fields larger than the ambient fields to be measured.  Therefore signals from these torquer currents need to be removed. The torquer currents are measured at the same rate as the magnetometer rate, and the currents are used to correct the magnetometer measurements.  \n\nHowever, the torquer currents were not low-pass filtered.  As a result, large instantaneous steps in the torquer currents show up in the magnetometer data as a delayed, slowly rising wave with some ringing, just what one would expect from the magnetometer low-pass filters. The so-called “Farthing coefficients” simulate, from a short past history of the torquer measurements, the effects of the magnetometer filters.  The torquer current changes are asynchronous with the telemetry frames and the timing between these events must be measured to a eighth of a telemetry frame interval for good performance. The transient responses in changes in torquer currents are reduced, but not eliminated for large changes in torquer currents.      \n      \n      There exists one opportunity at the beginning of each mission to perform a spacecraft rotation maneuver to determine magnetometer offsets. These offsets are used through the duration of each satellite's lifetime. \n        \nApproximate coefficients are:\n  * 0.8 milliampere per torquer current count                \n  * 4 counts per torquer current command step (3.2 milliampere per command step)                                \n  * 410 milliamperes full scale current                      \n  * 32 magnetometer counts per nT (approximate)\n  * 8 torquer step counts can be up to approximately 0.5 nT (depends on axis, which torquer, which satellite, etc.)",
-		"temporalCoverage": "1990.10.06  2009.30.06",
-		"keywords": [  ],
-		"license": "https://cdla.io/permissive-1-0/",
-        "audience":{
-            "@type": "Audience",
-            "audienceType": ["Space Physicist", "Space Community", "Data Scientists", "Machine Learning Users"]
-        }
-	  };
-	  </script><style>
-/* http://spase-group.org/tools/xmlviewer */
-/* v1.0 | 20160908 */
+<!DOCTYPE html>
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>SPASE Resource Description</title><script type="application/ld+json">{
+					"@context": "https://schema.org/",
+					"@type" :"Dataset",
+					"name": "GOES 12 high-resolution magnetometer data",
+					
+						"dateModified": "2017-01-26",
+					
+						"identifier": "spase://VMO/NumericalData/GOES/12/MAG/PT0.512S",
+					
+						"creditText": "NASA Contract NAS5-02099",
+							"description": "GOES 12 magnetic field data at 0.512 second time resolution. The vector magnetic field is given in the spacecraft (s/c) earth-referenced coordinate system:  Hp, He, Hn, and Ht, where  Hp is perpendicular to the satellite orbital plane, or parallel to Earth's spin axis in the case of a zero degree inclination orbit; He is perpendicular to Hp and directed earthwards; Hn is perpendicular to both Hp and He and directed eastwards; and Ht is the total field.\n      \n      This data product also provides GOES 12 satellite positions and velocities derived from SSCWEB GEI ephemeris, interpolated to one minute time resolution.\n      \nThe magnetometer data are downlinked from the spacecraft in real-time to the NOAA Space Weather Prediction Center (SWPC) in Boulder, CO. The data from the raw Command and Data Acquisition (CDA) telemetry stream are processed by pre-processors at SWPC and from there 1-minute averages are distributed to SWPC Space Weather Operations, as well a archived at NOAA’s National Geophysical Data Center (NGDC) and NASA’s Coordinated Data Analysis Web (http://cdaweb.gsfc.nasa.gov/). The raw high-resolution data are corrected and processed at NOAA’s SWPC, and later archived at NGDC. \n\nThe major issue for processing the high-resolution data is correction for the magnetic signature of spacecraft torquer currents as briefly discussed in the magnetometer instrument descriptions. In normal operation, the magnetometer samples its three axes every 0.512 seconds, synchronized with the telemetry frames.  The magnetometer has an anti-aliasing low-pass filter on each axis.  As part of the attitude control on the spacecraft, there are two magnetic torquers.  At the magnetometers, these torquers can generate magnetic fields larger than the ambient fields to be measured.  Therefore signals from these torquer currents need to be removed. The torquer currents are measured at the same rate as the magnetometer rate, and the currents are used to correct the magnetometer measurements.  \n\nHowever, the torquer currents were not low-pass filtered.  As a result, large instantaneous steps in the torquer currents show up in the magnetometer data as a delayed, slowly rising wave with some ringing, just what one would expect from the magnetometer low-pass filters. The so-called “Farthing coefficients” simulate, from a short past history of the torquer measurements, the effects of the magnetometer filters.  The torquer current changes are asynchronous with the telemetry frames and the timing between these events must be measured to a eighth of a telemetry frame interval for good performance. The transient responses in changes in torquer currents are reduced, but not eliminated for large changes in torquer currents.      \n      \n      There exists one opportunity at the beginning of each mission to perform a spacecraft rotation maneuver to determine magnetometer offsets. These offsets are used through the duration of each satellite's lifetime. \n        \nApproximate coefficients are:\n  * 0.8 milliampere per torquer current count                \n  * 4 counts per torquer current command step (3.2 milliampere per command step)                                \n  * 410 milliamperes full scale current                      \n  * 32 magnetometer counts per nT (approximate)\n  * 8 torquer step counts can be up to approximately 0.5 nT (depends on axis, which torquer, which satellite, etc.)",
+							"abstract": "GOES 12 magnetic field data at 0.512 second time resolution. The vector magnetic field is given in the spacecraft (s/c) earth-referenced coordinate system:  Hp, He, Hn, and Ht, where  Hp is perpendicular to the satellite orbital plane, or parallel to Earth's spin axis in the case of a zero degree inclination orbit; He is perpendicular to Hp and directed earthwards; Hn is perpendicular to both Hp and He and directed eastwards; and Ht is the total field.\n      \n      This data product also provides GOES 12 satellite positions and velocities derived from SSCWEB GEI ephemeris, interpolated to one minute time resolution.\n      \nThe magnetometer data are downlinked from the spacecraft in real-time to the NOAA Space Weather Prediction Center (SWPC) in Boulder, CO. The data from the raw Command and Data Acquisition (CDA) telemetry stream are processed by pre-processors at SWPC and from there 1-minute averages are distributed to SWPC Space Weather Operations, as well a archived at NOAA’s National Geophysical Data Center (NGDC) and NASA’s Coordinated Data Analysis Web (http://cdaweb.gsfc.nasa.gov/). The raw high-resolution data are corrected and processed at NOAA’s SWPC, and later archived at NGDC. \n\nThe major issue for processing the high-resolution data is correction for the magnetic signature of spacecraft torquer currents as briefly discussed in the magnetometer instrument descriptions. In normal operation, the magnetometer samples its three axes every 0.512 seconds, synchronized with the telemetry frames.  The magnetometer has an anti-aliasing low-pass filter on each axis.  As part of the attitude control on the spacecraft, there are two magnetic torquers.  At the magnetometers, these torquers can generate magnetic fields larger than the ambient fields to be measured.  Therefore signals from these torquer currents need to be removed. The torquer currents are measured at the same rate as the magnetometer rate, and the currents are used to correct the magnetometer measurements.  \n\nHowever, the torquer currents were not low-pass filtered.  As a result, large instantaneous steps in the torquer currents show up in the magnetometer data as a delayed, slowly rising wave with some ringing, just what one would expect from the magnetometer low-pass filters. The so-called “Farthing coefficients” simulate, from a short past history of the torquer measurements, the effects of the magnetometer filters.  The torquer current changes are asynchronous with the telemetry frames and the timing between these events must be measured to a eighth of a telemetry frame interval for good performance. The transient responses in changes in torquer currents are reduced, but not eliminated for large changes in torquer currents.      \n      \n      There exists one opportunity at the beginning of each mission to perform a spacecraft rotation maneuver to determine magnetometer offsets. These offsets are used through the duration of each satellite's lifetime. \n        \nApproximate coefficients are:\n  * 0.8 milliampere per torquer current count                \n  * 4 counts per torquer current command step (3.2 milliampere per command step)                                \n  * 410 milliamperes full scale current                      \n  * 32 magnetometer counts per nT (approximate)\n  * 8 torquer step counts can be up to approximately 0.5 nT (depends on axis, which torquer, which satellite, etc.)",
+							
+							"temporalCoverage": "2007-09-15T23:59:58/2008-06-30T23:59:58",
+					
+						"genre": "MagneticField",
+							"keywords": [  ],
+							"license": "https://cdla.io/permissive-1-0/",
+							
+						"audience":{
+							"@type": "Audience",
+							"audienceType": ["Space Physicist", "Space Community", "Data Scientists", "Machine Learning Users"]
+						}
+					}
+				</script><style>
+					/* http://spase-group.org/tools/xmlviewer */
+					/* v1.0 | 20160908 */
 
-* {
-   margin: 0;
-   padding: 0;
-   border: 0;
-   outline: 0;
-   font-size: 100%;
-   vertical-align: baseline;
-   background: transparent;
-}
+					*  {
+						margin: 0;
+						padding: 0;
+						border: 0;
+						outline: 0;
+						font-size: 100%;
+						vertical-align: baseline;
+						background: transparent;
+					}
 
-body {
-	background-color: #f0f0f0; // #eaf5e9; #277bc0; #d3d3f9;
-	color: black;
-	font-family: Verdana, Arial, sans-serif; 
-	font-size:12px; 
-	line-height: 1.2;
-}
- 
-h1,h2,h3,h4,h5,h6 {
-	margin-top: 10px;
-	margin-bottom: 10px;
-	font-weight:bold;
-}
+					body  {
+						background-color: #f0f0f0;
+						/* #eaf5e9; #277bc0; #d3d3f9;*/
+						color: black;
+						font-family: Verdana, Arial, sans-serif;
+						font-size:12px;
+						line-height: 1.2;
+					}
 
-h1 {
-	font-size: 140%;
-}
+					h1,h2,h3,h4,h5,h6  {
+						margin-top: 10px;
+						margin-bottom: 10px;
+						font-weight:bold;
+					}
 
-h2 {
-	font-size: 120%;
-}
+					h1  {
+						font-size: 140%;
+					}
 
-h3 {
-	font-size: 110%;
-	font-style: oblique;
-}
+					h2  {
+						font-size: 120%;
+					}
 
-p {
-	margin-bottom: 0.75ex;
-}
+					h3  {
+						font-size: 110%;
+						font-style: oblique;
+					}
 
-a:link,
-a:visited {
-   color: #277bc0;/* #339;*/
-   font-weight:bolder; 
-   text-decoration:none; 
-}
+					p  {
+						margin-bottom: 0.75ex;
+					}
 
-a:hover {
-   color: blue;
-   font-weight:bolder; 
-   text-decoration:underline; 
-}
+					a:link, a:visited  {
+						color: #277bc0;
+						/* #339
+						*/ font-weight:bolder;
+						text-decoration:none;
+					}
 
-ul {
-	list-style: square inside ;
-	margin-bottom: 0.75ex;
-}
+					a:hover  {
+						color: blue;
+						font-weight:bolder;
+						text-decoration:underline;
+					}
 
-table {
-   border: thin solid #666;
-	margin-top: 5px;
-	margin-bottom: 10px;
-}
+					ul  {
+						list-style: square inside ;
+						margin-bottom: 0.75ex;
+					}
 
-table.nested {
-	margin-left: 2em;
-}
+					table  {
+						border: thin solid #666;
+						margin-top: 5px;
+						margin-bottom: 10px;
+					}
 
-thead,tbody {
-   border: thin solid #666;
-}
+					table.nested  {
+						margin-left: 2em;
+					}
 
-td, th {
-   margin: 0;
-	padding: 2px 2px 2px 2px;
-}
+					thead,tbody  {
+						border: thin solid #666;
+					}
 
-th {
-	font-style: oblique;
-}
+					td, th  {
+						margin: 0;
+						padding: 2px 2px 2px 2px;
+					}
 
-h1.detail {
-}
+					th  {
+						font-style: oblique;
+					}
 
-.header {
-	width:100%;
-	padding: 1em 10px 1em 10px;
-	color: #fff;
-	background: #5e87b0;
-	font-weight: bold;
-	text-shadow: 0 /*{b-bar-shadow-x}*/ 1px /*{b-bar-shadow-y}*/ 1px /*{b-bar-shadow-radius}*/ #3e6790 /*{b-bar-shadow-color}*/;
-	text-align: center;
-	font-size: 16px;
-	display: block;
-	text-overflow: ellipsis;
-	overflow: hidden;
-	white-space: nowrap;
-	outline: 0 !important;
-}
+					h1.detail  {
+					}
 
-.highlight {
-            color: #FF0000; /* Red color */
-		}
+					.header  {
+						width:100%;
+						padding: 1em 10px 1em 10px;
+						color: #fff;
+						background: #5e87b0;
+						font-weight: bold;
+						text-shadow: 0 /* {
+						b-bar-shadow-x}
 
-.inset {
-	margin-left: 22%;
-}
+						*/ 1px /* {
+						b-bar-shadow-y}
 
-.page {
-	padding: 10px 3% 10px 3%;
-}
+						*/ 1px /* {
+						b-bar-shadow-radius}
 
-div.indent {
-    margin-left: 2em;
-}
+						*/ #3e6790 /* {
+						b-bar-shadow-color}
 
-div.term {
-	margin-top: 5px;
-	padding-left: 5px;
-	border-top: 1px solid #DDD;
-	font-weight: bold;
-}
+						*/;
+						text-align: center;
+						font-size: 16px;
+						display: block;
+						text-overflow: ellipsis;
+						overflow: hidden;
+						white-space: nowrap;
+						outline: 0 !important;
+					}
 
-div.definition {
-	margin-left: 5ex;
-}
+					.highlight  {
+						color: #FF0000;
+					/* Red color */ }
 
-div.value {
-	margin-left: 5ex;
-}
+					.inset  {
+						margin-left: 22%;
+					}
 
-div.product {
-	background-color: white;
-	border: thin solid #333;
-	padding: 10px 15px 10px 15px;
-	margin-top: 10px;
-}
+					.page  {
+						padding: 10px 3% 10px 3%;
+					}
 
-div.parameter {
-	margin-top: 10px;
-	padding: 5px 10px 10px 10px;
-	border: thin dotted #333;
-	background-color: #ebebeb;
-}
+					div.indent  {
+						margin-left: 2em;
+					}
 
-#toc {
-   border: thin solid #333;
-   background-color: #F5F5F5; 
-   padding: 10px 15px 10px 15px;
-   margin-left: 5%;
-   margin-right: 5%;
-   margin-bottom: 30px;
-}
+					div.term  {
+						margin-top: 5px;
+						padding-left: 5px;
+						border-top: 1px solid #DDD;
+						font-weight: bold;
+					}
 
-#toc ol, ul, li {
-	padding-left: 5ex;
-}
+					div.definition  {
+						margin-left: 5ex;
+					}
 
-#toc ol {
-	list-style-type: decimal;
-	list-style-position: inside; 
-}
+					div.value  {
+						margin-left: 5ex;
+					}
 
-#toc ul {
-	list-style-type: square;
-	list-style-position: inside; 
-}
+					div.product  {
+						background-color: white;
+						border: thin solid #333;
+						padding: 10px 15px 10px 15px;
+						margin-top: 10px;
+					}
 
-p.version {
-  float: right;
-  width: 100%;
-  margin-top: 5px;
-  text-align: right;
-  font-size: x-small;
-}
+					div.parameter  {
+						margin-top: 10px;
+						padding: 5px 10px 10px 10px;
+						border: thin dotted #333;
+						background-color: #ebebeb;
+					}
 
-p.right {
-  float: right;
-  text-align: right;
-}
+					#toc  {
+						border: thin solid #333;
+						background-color: #F5F5F5;
+						padding: 10px 15px 10px 15px;
+						margin-left: 5%;
+						margin-right: 5%;
+						margin-bottom: 30px;
+					}
 
-p.status {
-  float: right;
-  width: 100%;
-  margin-top: 5px;
-  text-align: right;
-  font-size: x-small;
-}
+					#toc ol, ul, li  {
+						padding-left: 5ex;
+					}
 
-.box-title {
-	font-size: 120%;
-	font-weight:bold;
-	text-align: center;
-	border-bottom: 1px solid #DDD;
-}
+					#toc ol  {
+						list-style-type: decimal;
+						list-style-position: inside;
+					}
 
-ul.list {
-	list-style-position: outside;
-	padding-left: 1.5em;
-}
+					#toc ul  {
+						list-style-type: square;
+						list-style-position: inside;
+					}
 
-li.list {
-	text-align: left;
-	padding-left: 0px;
-}
+					p.version  {
+						float: right;
+						width: 100%;
+						margin-top: 5px;
+						text-align: right;
+						font-size: x-small;
+					}
 
-.no-break {
-	white-space: nowrap;
-}
+					p.right  {
+						float: right;
+						text-align: right;
+					}
 
-p.author {
-	font-size: 120%;
-}
+					p.status  {
+						float: right;
+						width: 100%;
+						margin-top: 5px;
+						text-align: right;
+						font-size: x-small;
+					}
 
-p.unavailability {
-	font-size: 120%;
-}
+					.box-title  {
+						font-size: 120%;
+						font-weight:bold;
+						text-align: center;
+						border-bottom: 1px solid #DDD;
+					}
 
-div.brand {
-	width: 100%;
-	text-align: right;
-}
+					ul.list  {
+						list-style-position: outside;
+						padding-left: 1.5em;
+					}
 
-div.abstract {
-	display: table;
-	position: relative;
-	width: 100%;
-}
+					li.list  {
+						text-align: left;
+						padding-left: 0px;
+					}
 
-div.citation {
-}
+					.no-break  {
+						white-space: nowrap;
+					}
 
-div.access {
-	float: left;
-	width: 20%;
-	background-color: white;
-	border: thin solid #333;
-	padding: 5px 5px 5px 5px;
-	margin-right: 1em;
-}
+					p.author  {
+						font-size: 120%;
+					}
 
-a.xml-logo:link,
-a.xml-logo:visited {
-   background: #ff6600;
-   color: #ffffff;
-   font-weight:bolder; 
-   text-decoration:none; 
-   padding-left:2px;
-   padding-right:2px;
-}
-a.xml-logo:hover {
-   text-decoration:underline; 
-}
+					p.unavailability  {
+						font-size: 120%;
+					}
 
-	  </style></head><body><div><a id="top"/></div><div class="header"><div class="middle">spase-metadata.org</div></div><div class="page"><div class="spase"><div class="abstract"><div class="access"><p class="box-title">Data Access</p><ul class="list"><li class="list"><a target="_blank" href="http://themis.ssl.berkeley.edu/data/goes/mag/g12/l2/">GOES 12 Level2 0.512S Magnetic Field Data</a></li><li class="list"><a target="_blank" href="https://cdaweb.gsfc.nasa.gov/">CDAWeb</a></li></ul></div><div class="citation inset"><h1><a name="spase://VMO/NumericalData/GOES/12/MAG/PT0.512S">GOES 12 high-resolution magnetometer data</a></h1><p><div class="term">ResourceID</div><div class="definition">spase://VMO/NumericalData/GOES/12/MAG/PT0.512S</div></p><p><div class="term">Description</div><div class="definition markdown"><p>GOES 12 magnetic field data at 0.512 second time resolution. The vector magnetic field is given in the spacecraft (s/c) earth-referenced coordinate system:  Hp, He, Hn, and Ht, where  Hp is perpendicular to the satellite orbital plane, or parallel to Earth's spin axis in the case of a zero degree inclination orbit; He is perpendicular to Hp and directed earthwards; Hn is perpendicular to both Hp and He and directed eastwards; and Ht is the total field.</p>
+					div.brand  {
+						width: 100%;
+						text-align: right;
+					}
+
+					div.abstract  {
+						display: table;
+						position: relative;
+						width: 100%;
+					}
+
+					div.citation  {
+					}
+
+					div.access  {
+						float: left;
+						width: 20%;
+						background-color: white;
+						border: thin solid #333;
+						padding: 5px 5px 5px 5px;
+						margin-right: 1em;
+					}
+
+					a.xml-logo:link, a.xml-logo:visited  {
+						background: #ff6600;
+						color: #ffffff;
+						font-weight:bolder;
+						text-decoration:none;
+						padding-left:2px;
+						padding-right:2px;
+					}
+
+					a.xml-logo:hover  {
+						text-decoration:underline;
+					}
+
+				</style></head><body><div><a id="top"></a></div><div class="header"><div class="middle">spase-metadata.org</div></div><div class="page"><div class="spase"><div class="abstract"><div class="access"><p class="box-title">Data Access</p><ul class="list"><li class="list"><a target="_blank" href="http://themis.ssl.berkeley.edu/data/goes/mag/g12/l2/">GOES 12 Level2 0.512S Magnetic Field Data</a></li><li class="list"><a target="_blank" href="https://cdaweb.gsfc.nasa.gov/">CDAWeb</a></li></ul></div><div class="citation inset"><h1><a name="spase://VMO/NumericalData/GOES/12/MAG/PT0.512S">GOES 12 high-resolution magnetometer data</a></h1><p><div class="term">ResourceID</div><div class="definition">spase://VMO/NumericalData/GOES/12/MAG/PT0.512S</div></p><p><div class="term">Description</div><div class="definition markdown"><p>GOES 12 magnetic field data at 0.512 second time resolution. The vector magnetic field is given in the spacecraft (s/c) earth-referenced coordinate system:  Hp, He, Hn, and Ht, where  Hp is perpendicular to the satellite orbital plane, or parallel to Earth's spin axis in the case of a zero degree inclination orbit; He is perpendicular to Hp and directed earthwards; Hn is perpendicular to both Hp and He and directed eastwards; and Ht is the total field.</p>
 <pre><code>  This data product also provides GOES 12 satellite positions and velocities derived from SSCWEB GEI ephemeris, interpolated to one minute time resolution.
 </code></pre>
 <p>The magnetometer data are downlinked from the spacecraft in real-time to the NOAA Space Weather Prediction Center (SWPC) in Boulder, CO. The data from the raw Command and Data Acquisition (CDA) telemetry stream are processed by pre-processors at SWPC and from there 1-minute averages are distributed to SWPC Space Weather Operations, as well a archived at NOAA’s National Geophysical Data Center (NGDC) and NASA’s Coordinated Data Analysis Web (<a href="http://cdaweb.gsfc.nasa.gov/">http://cdaweb.gsfc.nasa.gov/</a>). The raw high-resolution data are corrected and processed at NOAA’s SWPC, and later archived at NGDC.</p>
@@ -289,8 +312,8 @@ a.xml-logo:hover {
 <li>8 torquer step counts can be up to approximately 0.5 nT (depends on axis, which torquer, which satellite, etc.)</li>
 </ul>
 </div></p></div></div><div><p class="right"><a target="_blank" href="PT0.512S.xml">View XML</a>
-				| <a target="_blank" href="PT0.512S.json">View JSON</a>
-                | <a target="_blank" href="https://spase-editor.heliocloud.org/?edit=https://spase-metadata.org/VMO/NumericalData/GOES/12/MAG/PT0.512S.xml">Edit</a></p><h1 class="detail">Details</h1></div><div><div class="product"><p class="version">Version:2.2.4</p><h1>NumericalData</h1><div class="term">ResourceID</div><div class="definition">spase://VMO/NumericalData/GOES/12/MAG/PT0.512S</div><div class="term">ResourceHeader</div><div class="definition"><div class="term">ResourceName</div><div class="definition">GOES 12 high-resolution magnetometer data</div><div class="term">ReleaseDate</div><div class="definition">2017-01-26 00:00:00</div><div class="term">Description</div><div class="definition markdown"><p>GOES 12 magnetic field data at 0.512 second time resolution. The vector magnetic field is given in the spacecraft (s/c) earth-referenced coordinate system:  Hp, He, Hn, and Ht, where  Hp is perpendicular to the satellite orbital plane, or parallel to Earth's spin axis in the case of a zero degree inclination orbit; He is perpendicular to Hp and directed earthwards; Hn is perpendicular to both Hp and He and directed eastwards; and Ht is the total field.</p>
+					| <a target="_blank" href="PT0.512S.json">View JSON</a>
+					| <a target="_blank" href="https://spase-editor.heliocloud.org/?edit=https://spase-metadata.org/VMO/NumericalData/GOES/12/MAG/PT0.512S.xml">Edit</a></p><h1 class="detail">Details</h1></div><div><div class="product"><p class="version">Version:2.2.4</p><h1>NumericalData</h1><div class="term">ResourceID</div><div class="definition">spase://VMO/NumericalData/GOES/12/MAG/PT0.512S</div><div class="term">ResourceHeader</div><div class="definition"><div class="term">ResourceName</div><div class="definition">GOES 12 high-resolution magnetometer data</div><div class="term">ReleaseDate</div><div class="definition">2017-01-26 00:00:00</div><div class="term">Description</div><div class="definition markdown"><p>GOES 12 magnetic field data at 0.512 second time resolution. The vector magnetic field is given in the spacecraft (s/c) earth-referenced coordinate system:  Hp, He, Hn, and Ht, where  Hp is perpendicular to the satellite orbital plane, or parallel to Earth's spin axis in the case of a zero degree inclination orbit; He is perpendicular to Hp and directed earthwards; Hn is perpendicular to both Hp and He and directed eastwards; and Ht is the total field.</p>
 <pre><code>  This data product also provides GOES 12 satellite positions and velocities derived from SSCWEB GEI ephemeris, interpolated to one minute time resolution.
 </code></pre>
 <p>The magnetometer data are downlinked from the spacecraft in real-time to the NOAA Space Weather Prediction Center (SWPC) in Boulder, CO. The data from the raw Command and Data Acquisition (CDA) telemetry stream are processed by pre-processors at SWPC and from there 1-minute averages are distributed to SWPC Space Weather Operations, as well a archived at NOAA’s National Geophysical Data Center (NGDC) and NASA’s Coordinated Data Analysis Web (<a href="http://cdaweb.gsfc.nasa.gov/">http://cdaweb.gsfc.nasa.gov/</a>). The raw high-resolution data are corrected and processed at NOAA’s SWPC, and later archived at NGDC.</p>
@@ -306,7 +329,7 @@ a.xml-logo:hover {
 <li>32 magnetometer counts per nT (approximate)</li>
 <li>8 torquer step counts can be up to approximately 0.5 nT (depends on axis, which torquer, which satellite, etc.)</li>
 </ul>
-</div><div class="term">Acknowledgement</div><div class="definition">NASA Contract NAS5-02099</div><div class="term">Contacts</div><dd><table class="nested" cellspacing="0"><thead><tr><th/><th class="center">Role</th><th class="center">Person</th><th class="center">StartDate</th><th class="center">StopDate</th><th class="center">Note</th></tr></thead><tbody><tr><td>1.</td><td>PrincipalInvestigator<br/>DataProducer</td><td><a target="_blank" href="https://spase-metadata.org/SMWG/Person/Howard.J.Singer">spase://SMWG/Person/Howard.J.Singer</a></td><td/><td/><td/></tr><tr><td>2.</td><td>DataProducer</td><td><a target="_blank" href="https://spase-metadata.org/SMWG/Person/Ann.Newman">spase://SMWG/Person/Ann.Newman</a></td><td/><td/><td/></tr><tr><td>3.</td><td>DataProducer</td><td><a target="_blank" href="https://spase-metadata.org/SMWG/Person/Lorne.Matheson">spase://SMWG/Person/Lorne.Matheson</a></td><td/><td/><td/></tr><tr><td>4.</td><td>MetadataContact</td><td><a target="_blank" href="https://spase-metadata.org/SMWG/Person/Jan.Merka">spase://SMWG/Person/Jan.Merka</a></td><td/><td/><td/></tr></tbody></table></dd><div class="term">InformationURL</div><div class="definition"><div class="term">Name</div><div class="definition">README document</div><div class="term">URL</div><div class="definition"><a target="_blank" href="http://themis.ssl.berkeley.edu/data/goes/GOES8-12_readme_draft090108.doc">http://themis.ssl.berkeley.edu/data/goes/GOES8-12_readme_draft090108.doc</a></div><div class="term">Description</div><div class="definition markdown"><p>Notes on GOES 8-12 magnetometer data by Howard J. Singer.</p>
+</div><div class="term">Acknowledgement</div><div class="definition">NASA Contract NAS5-02099</div><div class="term">Contacts</div><dd><table class="nested" cellspacing="0"><thead><tr><th></th><th class="center">Role</th><th class="center">Person</th><th class="center">StartDate</th><th class="center">StopDate</th><th class="center">Note</th></tr></thead><tbody><tr><td>1.</td><td>PrincipalInvestigator<br>DataProducer</td><td><a target="_blank" href="https://spase-metadata.org/SMWG/Person/Howard.J.Singer">spase://SMWG/Person/Howard.J.Singer</a></td><td></td><td></td><td></td></tr><tr><td>2.</td><td>DataProducer</td><td><a target="_blank" href="https://spase-metadata.org/SMWG/Person/Ann.Newman">spase://SMWG/Person/Ann.Newman</a></td><td></td><td></td><td></td></tr><tr><td>3.</td><td>DataProducer</td><td><a target="_blank" href="https://spase-metadata.org/SMWG/Person/Lorne.Matheson">spase://SMWG/Person/Lorne.Matheson</a></td><td></td><td></td><td></td></tr><tr><td>4.</td><td>MetadataContact</td><td><a target="_blank" href="https://spase-metadata.org/SMWG/Person/Jan.Merka">spase://SMWG/Person/Jan.Merka</a></td><td></td><td></td><td></td></tr></tbody></table></dd><div class="term">InformationURL</div><div class="definition"><div class="term">Name</div><div class="definition">README document</div><div class="term">URL</div><div class="definition"><a target="_blank" href="http://themis.ssl.berkeley.edu/data/goes/GOES8-12_readme_draft090108.doc">http://themis.ssl.berkeley.edu/data/goes/GOES8-12_readme_draft090108.doc</a></div><div class="term">Description</div><div class="definition markdown"><p>Notes on GOES 8-12 magnetometer data by Howard J. Singer.</p>
 </div></div><div class="term">PriorIDs</div><div class="definition">spase://VMO/NumericalData/GOES12/MAG/PT0.512S</div></div><div class="term">AccessInformation</div><div class="definition"><div class="term">RepositoryID</div><div class="definition"><a href="https://spase-metadata.org/SMWG/Repository/UCB/THEMIS.html">spase://SMWG/Repository/UCB/THEMIS</a></div><div class="term">AccessURL</div><div class="definition"><div class="term">Name</div><div class="definition">GOES 12 Level2 0.512S Magnetic Field Data</div><div class="term">URL</div><div class="definition"><a target="_blank" href="http://themis.ssl.berkeley.edu/data/goes/mag/g12/l2/">http://themis.ssl.berkeley.edu/data/goes/mag/g12/l2/</a></div></div><div class="term">AccessURL</div><div class="definition"><div class="term">Name</div><div class="definition">CDAWeb</div><div class="term">URL</div><div class="definition"><a target="_blank" href="https://cdaweb.gsfc.nasa.gov/">https://cdaweb.gsfc.nasa.gov/</a></div><div class="term">ProductKey</div><div class="definition">G12_L2_MAG</div><div class="term">Description</div><div class="definition markdown"><p>For CDAWeb subset, plot and list capabilities</p>
 </div></div><div class="term">Format</div><div class="definition">CDF</div><div class="term">Encoding</div><div class="definition">None</div></div><div class="term">InstrumentIDs</div><div class="definition"><a target="_blank" href="https://spase-metadata.org/SMWG/Instrument/GOES/12/MAG.html">spase://SMWG/Instrument/GOES/12/MAG</a></div><div class="term">MeasurementType</div><div class="definition">MagneticField</div><div class="term">MeasurementType</div><div class="definition">Ephemeris</div><div class="term">TemporalDescription</div><div class="definition"><div class="term">TimeSpan</div><div class="definition"><div class="term">StartDate</div><div class="definition">2007-09-15 23:59:58</div><div class="term">StopDate</div><div class="definition">2008-06-30 23:59:58</div></div><div class="term">Cadence</div><div class="definition">PT0.512S</div></div><div class="term">ObservedRegion</div><div class="definition">Earth.Magnetosphere.Main</div><div class="term">Caveats</div><div class="definition">Note that magnetic field values have been replaced with missing data values during calibration periods. Also, note that there can be small jumps in the data (typically &lt; 1 nT) when the torquer counts go through 0. The magnitude of the effect can be different for different spacecraft.    
 

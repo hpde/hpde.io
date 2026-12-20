@@ -1,278 +1,301 @@
-<html xmlns="http://www.w3.org/1999/xhtml" xmlns:xs="http://www.w3.org/2001/XMLSchema"><head><meta charset="utf-8"/><title>SPASE Resource Description</title><script type="application/ld+json">{
-		"@context": "https://schema.org/",
-		"@type" :"Dataset",
-		"name": "PSP FIELDS Digital Fields Board (DFB) DC-coupled Searchcoil Magnetometer, SCM, Spectra, Low Frequency, High Gain, v-component, Sensor coordinates, Level 2 (L2), 6.99054 s Data",
-     
- 		"description": "PSP FIELDS Digital Fields Board, DFB, SCMvlfhg data:\n\nThe DFB is the low frequency, less than 75 kHz, component of the FIELDS experiment on the Parker Solar Probe spacecraft, see reference [1] below. For a full description of the FIELDS experiment, see reference [2]. For a description of the DFB, see reference [3].\n\nDFB DC spectra data consist of power spectral densities as a function of frequency and time. These spectra are averaged over both frequency and time as described in [3]. The spectra have pseudo-logarithmically spaced frequency bins with the bin central frequencies reported in the metadata.\n\nThe Level 2 data products contained in this data file have been calibrated for:\n\n* 1) The Hanning window used in the spectral calculation\n* 2) DFB in-band gain\n* 3) DFB analog filter gain response\n* 4) DFB digital filter gain response\n* 5) The search coil preamplifier response, when applicable\n* 6) The bandwidth of each spectral bin\n\nNote that compensation for the DFB digital filters will introduce a non-physical positively sloped power trend at high frequencies when the non-corrected signal is dominated by noise. This effect should be examined carefully when determining spectral slopes and features at the highest frequencies. Calibrations for the FIELDS preamplifiers have not been implemented as the preamplifier response is flat and equal to one through the DFB frequency range. Corrections for plasma sheath impedance gain and antenna effective length have not been applied to voltage sensor signals. These corrections will be applied in the Level 3 DFB data products. Therefore, all voltage sensor quantities when present in these Level 2 data products are expressed by using units of Volts squared per Hertz. Likewise, all magnetic field quantities when present in these Level 2 data product are expressed by using units of nanoTesla squared per Hertz.\n\nThe Level 2 data products contained in this data file are expressed in sensor coordinates: e.g. dV12, dV34 for voltage measurements. For solar orbits 1 and 2, the search coil magnetometer spectral data are rotated into a non-intuitive coordinate system with components [d,e,f]. For solar orbits 3 and beyond, the magnetic field spectral data are in expressed in search coil magnetometer sensor coordinates with components [u,v,w].\n\nTo rotate from [d,e,f] coordinates into [u,v,w] search coil sensor coordinates, use the following matrix, written in IDL notation, and the following equation: spectra_uvw_vector = R ## spectra_def_vector.\n\nR = [[  0.46834856, -0.81336422 ,  0.34509170]\n     [ -0.66921924, -0.071546954,  0.73961249]\n     [ -0.57688408, -0.57733845 , -0.57782790]]\n\nThe time resolution of the DFB DC spectral data can vary by multiples of 2^N. During encounter when PSP is within 0.25 AU of the Sun, the DFB DC spectra data cadence is typically 30 NYseconds NYsecond [2]. Timestamps correspond to the center time of each window.\n\nReferences:\n\n1) Fox, N.J., Velli, M.C., Bale, S.D. et al., Space Sci Rev (2016) 204:7. https://doi.org/10.1007/s1121401502116\n2) Bale, S.D., Goetz, K., Harvey, P.R. et al., Space Sci Rev (2016) 204:49. https://doi.org/10.1007/s1121401602445\n3) Malaspina, D.M., Ergun, R.E., Bolton, M. et al., JGR Space Physics (2016), 121, 5088-5096. https://doi.org/10.1002/2016JA022344",
-		"abstract": "PSP FIELDS Digital Fields Board, DFB, SCMvlfhg data:\n\nThe DFB is the low frequency, less than 75 kHz, component of the FIELDS experiment on the Parker Solar Probe spacecraft, see reference [1] below. For a full description of the FIELDS experiment, see reference [2]. For a description of the DFB, see reference [3].\n\nDFB DC spectra data consist of power spectral densities as a function of frequency and time. These spectra are averaged over both frequency and time as described in [3]. The spectra have pseudo-logarithmically spaced frequency bins with the bin central frequencies reported in the metadata.\n\nThe Level 2 data products contained in this data file have been calibrated for:\n\n* 1) The Hanning window used in the spectral calculation\n* 2) DFB in-band gain\n* 3) DFB analog filter gain response\n* 4) DFB digital filter gain response\n* 5) The search coil preamplifier response, when applicable\n* 6) The bandwidth of each spectral bin\n\nNote that compensation for the DFB digital filters will introduce a non-physical positively sloped power trend at high frequencies when the non-corrected signal is dominated by noise. This effect should be examined carefully when determining spectral slopes and features at the highest frequencies. Calibrations for the FIELDS preamplifiers have not been implemented as the preamplifier response is flat and equal to one through the DFB frequency range. Corrections for plasma sheath impedance gain and antenna effective length have not been applied to voltage sensor signals. These corrections will be applied in the Level 3 DFB data products. Therefore, all voltage sensor quantities when present in these Level 2 data products are expressed by using units of Volts squared per Hertz. Likewise, all magnetic field quantities when present in these Level 2 data product are expressed by using units of nanoTesla squared per Hertz.\n\nThe Level 2 data products contained in this data file are expressed in sensor coordinates: e.g. dV12, dV34 for voltage measurements. For solar orbits 1 and 2, the search coil magnetometer spectral data are rotated into a non-intuitive coordinate system with components [d,e,f]. For solar orbits 3 and beyond, the magnetic field spectral data are in expressed in search coil magnetometer sensor coordinates with components [u,v,w].\n\nTo rotate from [d,e,f] coordinates into [u,v,w] search coil sensor coordinates, use the following matrix, written in IDL notation, and the following equation: spectra_uvw_vector = R ## spectra_def_vector.\n\nR = [[  0.46834856, -0.81336422 ,  0.34509170]\n     [ -0.66921924, -0.071546954,  0.73961249]\n     [ -0.57688408, -0.57733845 , -0.57782790]]\n\nThe time resolution of the DFB DC spectral data can vary by multiples of 2^N. During encounter when PSP is within 0.25 AU of the Sun, the DFB DC spectra data cadence is typically 30 NYseconds NYsecond [2]. Timestamps correspond to the center time of each window.\n\nReferences:\n\n1) Fox, N.J., Velli, M.C., Bale, S.D. et al., Space Sci Rev (2016) 204:7. https://doi.org/10.1007/s1121401502116\n2) Bale, S.D., Goetz, K., Harvey, P.R. et al., Space Sci Rev (2016) 204:49. https://doi.org/10.1007/s1121401602445\n3) Malaspina, D.M., Ergun, R.E., Bolton, M. et al., JGR Space Physics (2016), 121, 5088-5096. https://doi.org/10.1002/2016JA022344",
-		"temporalCoverage": "1990.10.06  2009.30.06",
-		"keywords": [  ],
-		"license": "https://cdla.io/permissive-1-0/",
-        "audience":{
-            "@type": "Audience",
-            "audienceType": ["Space Physicist", "Space Community", "Data Scientists", "Machine Learning Users"]
-        }
-	  };
-	  </script><style>
-/* http://spase-group.org/tools/xmlviewer */
-/* v1.0 | 20160908 */
+<!DOCTYPE html>
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>SPASE Resource Description</title><script type="application/ld+json">{
+					"@context": "https://schema.org/",
+					"@type" :"Dataset",
+					"name": "PSP FIELDS Digital Fields Board (DFB) DC-coupled Searchcoil Magnetometer, SCM, Spectra, Low Frequency, High Gain, v-component, Sensor coordinates, Level 2 (L2), 6.99054 s Data",
+					
+						"dateModified": "2020-07-03",
+					
+						"identifier": "spase://VSPO/NumericalData/ParkerSolarProbe/FIELDS/DFB/Level2/DC/Spectra/SCM/V/LowFrequency/HighGain/PT6.99054S",
+					
+						"creditText": "Please acknowledge the Principal Investigator S.D. Bale for use of the Data",
+							"description": "PSP FIELDS Digital Fields Board, DFB, SCMvlfhg data:\n\nThe DFB is the low frequency, less than 75 kHz, component of the FIELDS experiment on the Parker Solar Probe spacecraft, see reference [1] below. For a full description of the FIELDS experiment, see reference [2]. For a description of the DFB, see reference [3].\n\nDFB DC spectra data consist of power spectral densities as a function of frequency and time. These spectra are averaged over both frequency and time as described in [3]. The spectra have pseudo-logarithmically spaced frequency bins with the bin central frequencies reported in the metadata.\n\nThe Level 2 data products contained in this data file have been calibrated for:\n\n* 1) The Hanning window used in the spectral calculation\n* 2) DFB in-band gain\n* 3) DFB analog filter gain response\n* 4) DFB digital filter gain response\n* 5) The search coil preamplifier response, when applicable\n* 6) The bandwidth of each spectral bin\n\nNote that compensation for the DFB digital filters will introduce a non-physical positively sloped power trend at high frequencies when the non-corrected signal is dominated by noise. This effect should be examined carefully when determining spectral slopes and features at the highest frequencies. Calibrations for the FIELDS preamplifiers have not been implemented as the preamplifier response is flat and equal to one through the DFB frequency range. Corrections for plasma sheath impedance gain and antenna effective length have not been applied to voltage sensor signals. These corrections will be applied in the Level 3 DFB data products. Therefore, all voltage sensor quantities when present in these Level 2 data products are expressed by using units of Volts squared per Hertz. Likewise, all magnetic field quantities when present in these Level 2 data product are expressed by using units of nanoTesla squared per Hertz.\n\nThe Level 2 data products contained in this data file are expressed in sensor coordinates: e.g. dV12, dV34 for voltage measurements. For solar orbits 1 and 2, the search coil magnetometer spectral data are rotated into a non-intuitive coordinate system with components [d,e,f]. For solar orbits 3 and beyond, the magnetic field spectral data are in expressed in search coil magnetometer sensor coordinates with components [u,v,w].\n\nTo rotate from [d,e,f] coordinates into [u,v,w] search coil sensor coordinates, use the following matrix, written in IDL notation, and the following equation: spectra_uvw_vector = R ## spectra_def_vector.\n\nR = [[  0.46834856, -0.81336422 ,  0.34509170]\n     [ -0.66921924, -0.071546954,  0.73961249]\n     [ -0.57688408, -0.57733845 , -0.57782790]]\n\nThe time resolution of the DFB DC spectral data can vary by multiples of 2^N. During encounter when PSP is within 0.25 AU of the Sun, the DFB DC spectra data cadence is typically 30 NYseconds NYsecond [2]. Timestamps correspond to the center time of each window.\n\nReferences:\n\n1) Fox, N.J., Velli, M.C., Bale, S.D. et al., Space Sci Rev (2016) 204:7. https://doi.org/10.1007/s1121401502116\n2) Bale, S.D., Goetz, K., Harvey, P.R. et al., Space Sci Rev (2016) 204:49. https://doi.org/10.1007/s1121401602445\n3) Malaspina, D.M., Ergun, R.E., Bolton, M. et al., JGR Space Physics (2016), 121, 5088-5096. https://doi.org/10.1002/2016JA022344",
+							"abstract": "PSP FIELDS Digital Fields Board, DFB, SCMvlfhg data:\n\nThe DFB is the low frequency, less than 75 kHz, component of the FIELDS experiment on the Parker Solar Probe spacecraft, see reference [1] below. For a full description of the FIELDS experiment, see reference [2]. For a description of the DFB, see reference [3].\n\nDFB DC spectra data consist of power spectral densities as a function of frequency and time. These spectra are averaged over both frequency and time as described in [3]. The spectra have pseudo-logarithmically spaced frequency bins with the bin central frequencies reported in the metadata.\n\nThe Level 2 data products contained in this data file have been calibrated for:\n\n* 1) The Hanning window used in the spectral calculation\n* 2) DFB in-band gain\n* 3) DFB analog filter gain response\n* 4) DFB digital filter gain response\n* 5) The search coil preamplifier response, when applicable\n* 6) The bandwidth of each spectral bin\n\nNote that compensation for the DFB digital filters will introduce a non-physical positively sloped power trend at high frequencies when the non-corrected signal is dominated by noise. This effect should be examined carefully when determining spectral slopes and features at the highest frequencies. Calibrations for the FIELDS preamplifiers have not been implemented as the preamplifier response is flat and equal to one through the DFB frequency range. Corrections for plasma sheath impedance gain and antenna effective length have not been applied to voltage sensor signals. These corrections will be applied in the Level 3 DFB data products. Therefore, all voltage sensor quantities when present in these Level 2 data products are expressed by using units of Volts squared per Hertz. Likewise, all magnetic field quantities when present in these Level 2 data product are expressed by using units of nanoTesla squared per Hertz.\n\nThe Level 2 data products contained in this data file are expressed in sensor coordinates: e.g. dV12, dV34 for voltage measurements. For solar orbits 1 and 2, the search coil magnetometer spectral data are rotated into a non-intuitive coordinate system with components [d,e,f]. For solar orbits 3 and beyond, the magnetic field spectral data are in expressed in search coil magnetometer sensor coordinates with components [u,v,w].\n\nTo rotate from [d,e,f] coordinates into [u,v,w] search coil sensor coordinates, use the following matrix, written in IDL notation, and the following equation: spectra_uvw_vector = R ## spectra_def_vector.\n\nR = [[  0.46834856, -0.81336422 ,  0.34509170]\n     [ -0.66921924, -0.071546954,  0.73961249]\n     [ -0.57688408, -0.57733845 , -0.57782790]]\n\nThe time resolution of the DFB DC spectral data can vary by multiples of 2^N. During encounter when PSP is within 0.25 AU of the Sun, the DFB DC spectra data cadence is typically 30 NYseconds NYsecond [2]. Timestamps correspond to the center time of each window.\n\nReferences:\n\n1) Fox, N.J., Velli, M.C., Bale, S.D. et al., Space Sci Rev (2016) 204:7. https://doi.org/10.1007/s1121401502116\n2) Bale, S.D., Goetz, K., Harvey, P.R. et al., Space Sci Rev (2016) 204:49. https://doi.org/10.1007/s1121401602445\n3) Malaspina, D.M., Ergun, R.E., Bolton, M. et al., JGR Space Physics (2016), 121, 5088-5096. https://doi.org/10.1002/2016JA022344",
+							
+							"temporalCoverage": "2019-08-17T00:00:00.000/...",
+					
+						"genre": "InstrumentStatus",
+							"keywords": [  ],
+							"license": "https://cdla.io/permissive-1-0/",
+							
+						"audience":{
+							"@type": "Audience",
+							"audienceType": ["Space Physicist", "Space Community", "Data Scientists", "Machine Learning Users"]
+						}
+					}
+				</script><style>
+					/* http://spase-group.org/tools/xmlviewer */
+					/* v1.0 | 20160908 */
 
-* {
-   margin: 0;
-   padding: 0;
-   border: 0;
-   outline: 0;
-   font-size: 100%;
-   vertical-align: baseline;
-   background: transparent;
-}
+					*  {
+						margin: 0;
+						padding: 0;
+						border: 0;
+						outline: 0;
+						font-size: 100%;
+						vertical-align: baseline;
+						background: transparent;
+					}
 
-body {
-	background-color: #f0f0f0; // #eaf5e9; #277bc0; #d3d3f9;
-	color: black;
-	font-family: Verdana, Arial, sans-serif; 
-	font-size:12px; 
-	line-height: 1.2;
-}
- 
-h1,h2,h3,h4,h5,h6 {
-	margin-top: 10px;
-	margin-bottom: 10px;
-	font-weight:bold;
-}
+					body  {
+						background-color: #f0f0f0;
+						/* #eaf5e9; #277bc0; #d3d3f9;*/
+						color: black;
+						font-family: Verdana, Arial, sans-serif;
+						font-size:12px;
+						line-height: 1.2;
+					}
 
-h1 {
-	font-size: 140%;
-}
+					h1,h2,h3,h4,h5,h6  {
+						margin-top: 10px;
+						margin-bottom: 10px;
+						font-weight:bold;
+					}
 
-h2 {
-	font-size: 120%;
-}
+					h1  {
+						font-size: 140%;
+					}
 
-h3 {
-	font-size: 110%;
-	font-style: oblique;
-}
+					h2  {
+						font-size: 120%;
+					}
 
-p {
-	margin-bottom: 0.75ex;
-}
+					h3  {
+						font-size: 110%;
+						font-style: oblique;
+					}
 
-a:link,
-a:visited {
-   color: #277bc0;/* #339;*/
-   font-weight:bolder; 
-   text-decoration:none; 
-}
+					p  {
+						margin-bottom: 0.75ex;
+					}
 
-a:hover {
-   color: blue;
-   font-weight:bolder; 
-   text-decoration:underline; 
-}
+					a:link, a:visited  {
+						color: #277bc0;
+						/* #339
+						*/ font-weight:bolder;
+						text-decoration:none;
+					}
 
-ul {
-	list-style: square inside ;
-	margin-bottom: 0.75ex;
-}
+					a:hover  {
+						color: blue;
+						font-weight:bolder;
+						text-decoration:underline;
+					}
 
-table {
-   border: thin solid #666;
-	margin-top: 5px;
-	margin-bottom: 10px;
-}
+					ul  {
+						list-style: square inside ;
+						margin-bottom: 0.75ex;
+					}
 
-table.nested {
-	margin-left: 2em;
-}
+					table  {
+						border: thin solid #666;
+						margin-top: 5px;
+						margin-bottom: 10px;
+					}
 
-thead,tbody {
-   border: thin solid #666;
-}
+					table.nested  {
+						margin-left: 2em;
+					}
 
-td, th {
-   margin: 0;
-	padding: 2px 2px 2px 2px;
-}
+					thead,tbody  {
+						border: thin solid #666;
+					}
 
-th {
-	font-style: oblique;
-}
+					td, th  {
+						margin: 0;
+						padding: 2px 2px 2px 2px;
+					}
 
-h1.detail {
-}
+					th  {
+						font-style: oblique;
+					}
 
-.header {
-	width:100%;
-	padding: 1em 10px 1em 10px;
-	color: #fff;
-	background: #5e87b0;
-	font-weight: bold;
-	text-shadow: 0 /*{b-bar-shadow-x}*/ 1px /*{b-bar-shadow-y}*/ 1px /*{b-bar-shadow-radius}*/ #3e6790 /*{b-bar-shadow-color}*/;
-	text-align: center;
-	font-size: 16px;
-	display: block;
-	text-overflow: ellipsis;
-	overflow: hidden;
-	white-space: nowrap;
-	outline: 0 !important;
-}
+					h1.detail  {
+					}
 
-.highlight {
-            color: #FF0000; /* Red color */
-		}
+					.header  {
+						width:100%;
+						padding: 1em 10px 1em 10px;
+						color: #fff;
+						background: #5e87b0;
+						font-weight: bold;
+						text-shadow: 0 /* {
+						b-bar-shadow-x}
 
-.inset {
-	margin-left: 22%;
-}
+						*/ 1px /* {
+						b-bar-shadow-y}
 
-.page {
-	padding: 10px 3% 10px 3%;
-}
+						*/ 1px /* {
+						b-bar-shadow-radius}
 
-div.indent {
-    margin-left: 2em;
-}
+						*/ #3e6790 /* {
+						b-bar-shadow-color}
 
-div.term {
-	margin-top: 5px;
-	padding-left: 5px;
-	border-top: 1px solid #DDD;
-	font-weight: bold;
-}
+						*/;
+						text-align: center;
+						font-size: 16px;
+						display: block;
+						text-overflow: ellipsis;
+						overflow: hidden;
+						white-space: nowrap;
+						outline: 0 !important;
+					}
 
-div.definition {
-	margin-left: 5ex;
-}
+					.highlight  {
+						color: #FF0000;
+					/* Red color */ }
 
-div.value {
-	margin-left: 5ex;
-}
+					.inset  {
+						margin-left: 22%;
+					}
 
-div.product {
-	background-color: white;
-	border: thin solid #333;
-	padding: 10px 15px 10px 15px;
-	margin-top: 10px;
-}
+					.page  {
+						padding: 10px 3% 10px 3%;
+					}
 
-div.parameter {
-	margin-top: 10px;
-	padding: 5px 10px 10px 10px;
-	border: thin dotted #333;
-	background-color: #ebebeb;
-}
+					div.indent  {
+						margin-left: 2em;
+					}
 
-#toc {
-   border: thin solid #333;
-   background-color: #F5F5F5; 
-   padding: 10px 15px 10px 15px;
-   margin-left: 5%;
-   margin-right: 5%;
-   margin-bottom: 30px;
-}
+					div.term  {
+						margin-top: 5px;
+						padding-left: 5px;
+						border-top: 1px solid #DDD;
+						font-weight: bold;
+					}
 
-#toc ol, ul, li {
-	padding-left: 5ex;
-}
+					div.definition  {
+						margin-left: 5ex;
+					}
 
-#toc ol {
-	list-style-type: decimal;
-	list-style-position: inside; 
-}
+					div.value  {
+						margin-left: 5ex;
+					}
 
-#toc ul {
-	list-style-type: square;
-	list-style-position: inside; 
-}
+					div.product  {
+						background-color: white;
+						border: thin solid #333;
+						padding: 10px 15px 10px 15px;
+						margin-top: 10px;
+					}
 
-p.version {
-  float: right;
-  width: 100%;
-  margin-top: 5px;
-  text-align: right;
-  font-size: x-small;
-}
+					div.parameter  {
+						margin-top: 10px;
+						padding: 5px 10px 10px 10px;
+						border: thin dotted #333;
+						background-color: #ebebeb;
+					}
 
-p.right {
-  float: right;
-  text-align: right;
-}
+					#toc  {
+						border: thin solid #333;
+						background-color: #F5F5F5;
+						padding: 10px 15px 10px 15px;
+						margin-left: 5%;
+						margin-right: 5%;
+						margin-bottom: 30px;
+					}
 
-p.status {
-  float: right;
-  width: 100%;
-  margin-top: 5px;
-  text-align: right;
-  font-size: x-small;
-}
+					#toc ol, ul, li  {
+						padding-left: 5ex;
+					}
 
-.box-title {
-	font-size: 120%;
-	font-weight:bold;
-	text-align: center;
-	border-bottom: 1px solid #DDD;
-}
+					#toc ol  {
+						list-style-type: decimal;
+						list-style-position: inside;
+					}
 
-ul.list {
-	list-style-position: outside;
-	padding-left: 1.5em;
-}
+					#toc ul  {
+						list-style-type: square;
+						list-style-position: inside;
+					}
 
-li.list {
-	text-align: left;
-	padding-left: 0px;
-}
+					p.version  {
+						float: right;
+						width: 100%;
+						margin-top: 5px;
+						text-align: right;
+						font-size: x-small;
+					}
 
-.no-break {
-	white-space: nowrap;
-}
+					p.right  {
+						float: right;
+						text-align: right;
+					}
 
-p.author {
-	font-size: 120%;
-}
+					p.status  {
+						float: right;
+						width: 100%;
+						margin-top: 5px;
+						text-align: right;
+						font-size: x-small;
+					}
 
-p.unavailability {
-	font-size: 120%;
-}
+					.box-title  {
+						font-size: 120%;
+						font-weight:bold;
+						text-align: center;
+						border-bottom: 1px solid #DDD;
+					}
 
-div.brand {
-	width: 100%;
-	text-align: right;
-}
+					ul.list  {
+						list-style-position: outside;
+						padding-left: 1.5em;
+					}
 
-div.abstract {
-	display: table;
-	position: relative;
-	width: 100%;
-}
+					li.list  {
+						text-align: left;
+						padding-left: 0px;
+					}
 
-div.citation {
-}
+					.no-break  {
+						white-space: nowrap;
+					}
 
-div.access {
-	float: left;
-	width: 20%;
-	background-color: white;
-	border: thin solid #333;
-	padding: 5px 5px 5px 5px;
-	margin-right: 1em;
-}
+					p.author  {
+						font-size: 120%;
+					}
 
-a.xml-logo:link,
-a.xml-logo:visited {
-   background: #ff6600;
-   color: #ffffff;
-   font-weight:bolder; 
-   text-decoration:none; 
-   padding-left:2px;
-   padding-right:2px;
-}
-a.xml-logo:hover {
-   text-decoration:underline; 
-}
+					p.unavailability  {
+						font-size: 120%;
+					}
 
-	  </style></head><body><div><a id="top"/></div><div class="header"><div class="middle">spase-metadata.org</div></div><div class="page"><div class="spase"><div class="abstract"><div class="access"><p class="box-title">Data Access</p><ul class="list"><li class="list"><a target="_blank" href="ftps://spdf.gsfc.nasa.gov/pub/data/psp/fields/l2/dfb_dc_spec/scmvlfhg">FTPS from SPDF (not with most browsers)</a></li><li class="list"><a target="_blank" href="https://spdf.gsfc.nasa.gov/pub/data/psp/fields/l2/dfb_dc_spec/scmvlfhg">HTTPS from SPDF</a></li><li class="list"><a target="_blank" href="https://cdaweb.sci.gsfc.nasa.gov/cgi-bin/eval2.cgi?dataset=PSP_FLD_L2_DFB_DC_SPEC_SCMVLFHG&amp;index=sp_phys">CDAWeb</a></li></ul></div><div class="citation inset"><h1><a name="spase://VSPO/NumericalData/ParkerSolarProbe/FIELDS/DFB/Level2/DC/Spectra/SCM/V/LowFrequency/HighGain/PT6.99054S">PSP FIELDS Digital Fields Board (DFB) DC-coupled Searchcoil Magnetometer, SCM, Spectra, Low Frequency, High Gain, v-component, Sensor coordinates, Level 2 (L2), 6.99054 s Data</a></h1><p><div class="term">ResourceID</div><div class="definition">spase://VSPO/NumericalData/ParkerSolarProbe/FIELDS/DFB/Level2/DC/Spectra/SCM/V/LowFrequency/HighGain/PT6.99054S</div></p><p><div class="term">Description</div><div class="definition markdown"><p>PSP FIELDS Digital Fields Board, DFB, SCMvlfhg data:</p>
+					div.brand  {
+						width: 100%;
+						text-align: right;
+					}
+
+					div.abstract  {
+						display: table;
+						position: relative;
+						width: 100%;
+					}
+
+					div.citation  {
+					}
+
+					div.access  {
+						float: left;
+						width: 20%;
+						background-color: white;
+						border: thin solid #333;
+						padding: 5px 5px 5px 5px;
+						margin-right: 1em;
+					}
+
+					a.xml-logo:link, a.xml-logo:visited  {
+						background: #ff6600;
+						color: #ffffff;
+						font-weight:bolder;
+						text-decoration:none;
+						padding-left:2px;
+						padding-right:2px;
+					}
+
+					a.xml-logo:hover  {
+						text-decoration:underline;
+					}
+
+				</style></head><body><div><a id="top"></a></div><div class="header"><div class="middle">spase-metadata.org</div></div><div class="page"><div class="spase"><div class="abstract"><div class="access"><p class="box-title">Data Access</p><ul class="list"><li class="list"><a target="_blank" href="ftps://spdf.gsfc.nasa.gov/pub/data/psp/fields/l2/dfb_dc_spec/scmvlfhg">FTPS from SPDF (not with most browsers)</a></li><li class="list"><a target="_blank" href="https://spdf.gsfc.nasa.gov/pub/data/psp/fields/l2/dfb_dc_spec/scmvlfhg">HTTPS from SPDF</a></li><li class="list"><a target="_blank" href="https://cdaweb.sci.gsfc.nasa.gov/cgi-bin/eval2.cgi?dataset=PSP_FLD_L2_DFB_DC_SPEC_SCMVLFHG&amp;index=sp_phys">CDAWeb</a></li></ul></div><div class="citation inset"><h1><a name="spase://VSPO/NumericalData/ParkerSolarProbe/FIELDS/DFB/Level2/DC/Spectra/SCM/V/LowFrequency/HighGain/PT6.99054S">PSP FIELDS Digital Fields Board (DFB) DC-coupled Searchcoil Magnetometer, SCM, Spectra, Low Frequency, High Gain, v-component, Sensor coordinates, Level 2 (L2), 6.99054 s Data</a></h1><p><div class="term">ResourceID</div><div class="definition">spase://VSPO/NumericalData/ParkerSolarProbe/FIELDS/DFB/Level2/DC/Spectra/SCM/V/LowFrequency/HighGain/PT6.99054S</div></p><p><div class="term">Description</div><div class="definition markdown"><p>PSP FIELDS Digital Fields Board, DFB, SCMvlfhg data:</p>
 <p>The DFB is the low frequency, less than 75 kHz, component of the FIELDS experiment on the Parker Solar Probe spacecraft, see reference [1] below. For a full description of the FIELDS experiment, see reference [2]. For a description of the DFB, see reference [3].</p>
 <p>DFB DC spectra data consist of power spectral densities as a function of frequency and time. These spectra are averaged over both frequency and time as described in [3]. The spectra have pseudo-logarithmically spaced frequency bins with the bin central frequencies reported in the metadata.</p>
 <p>The Level 2 data products contained in this data file have been calibrated for:</p>
@@ -305,13 +328,13 @@ a.xml-logo:hover {
 <p>The time resolution of the DFB DC spectral data can vary by multiples of 2^N. During encounter when PSP is within 0.25 AU of the Sun, the DFB DC spectra data cadence is typically 30 NYseconds NYsecond [2]. Timestamps correspond to the center time of each window.</p>
 <p>References:</p>
 <ol>
-<li>Fox, N.J., Velli, M.C., Bale, S.D. et al., Space Sci Rev (2016) 204:7. <a href="https://doi.org/10.1007/s1121401502116&#10;2">https://doi.org/10.1007/s1121401502116<br>
-2</a>) Bale, S.D., Goetz, K., Harvey, P.R. et al., Space Sci Rev (2016) 204:49. <a href="https://doi.org/10.1007/s1121401602445&#10;3">https://doi.org/10.1007/s1121401602445<br>
+<li>Fox, N.J., Velli, M.C., Bale, S.D. et al., Space Sci Rev (2016) 204:7. <a href="https://doi.org/10.1007/s1121401502116%0A2">https://doi.org/10.1007/s1121401502116<br>
+2</a>) Bale, S.D., Goetz, K., Harvey, P.R. et al., Space Sci Rev (2016) 204:49. <a href="https://doi.org/10.1007/s1121401602445%0A3">https://doi.org/10.1007/s1121401602445<br>
 3</a>) Malaspina, D.M., Ergun, R.E., Bolton, M. et al., JGR Space Physics (2016), 121, 5088-5096. <a href="https://doi.org/10.1002/2016JA022344">https://doi.org/10.1002/2016JA022344</a></li>
 </ol>
 </div></p></div></div><div><p class="right"><a target="_blank" href="PT6.99054S.xml">View XML</a>
-				| <a target="_blank" href="PT6.99054S.json">View JSON</a>
-                | <a target="_blank" href="https://spase-editor.heliocloud.org/?edit=https://spase-metadata.org/VSPO/NumericalData/ParkerSolarProbe/FIELDS/DFB/Level2/DC/Spectra/SCM/V/LowFrequency/HighGain/PT6.99054S.xml">Edit</a></p><h1 class="detail">Details</h1></div><div><div class="product"><p class="version">Version:2.3.1</p><h1>NumericalData</h1><div class="term">ResourceID</div><div class="definition">spase://VSPO/NumericalData/ParkerSolarProbe/FIELDS/DFB/Level2/DC/Spectra/SCM/V/LowFrequency/HighGain/PT6.99054S</div><div class="term">ResourceHeader</div><div class="definition"><div class="term">ResourceName</div><div class="definition">PSP FIELDS Digital Fields Board (DFB) DC-coupled Searchcoil Magnetometer, SCM, Spectra, Low Frequency, High Gain, v-component, Sensor coordinates, Level 2 (L2), 6.99054 s Data</div><div class="term">ReleaseDate</div><div class="definition">2020-07-03 23:28:58Z</div><div class="term">Description</div><div class="definition markdown"><p>PSP FIELDS Digital Fields Board, DFB, SCMvlfhg data:</p>
+					| <a target="_blank" href="PT6.99054S.json">View JSON</a>
+					| <a target="_blank" href="https://spase-editor.heliocloud.org/?edit=https://spase-metadata.org/VSPO/NumericalData/ParkerSolarProbe/FIELDS/DFB/Level2/DC/Spectra/SCM/V/LowFrequency/HighGain/PT6.99054S.xml">Edit</a></p><h1 class="detail">Details</h1></div><div><div class="product"><p class="version">Version:2.3.1</p><h1>NumericalData</h1><div class="term">ResourceID</div><div class="definition">spase://VSPO/NumericalData/ParkerSolarProbe/FIELDS/DFB/Level2/DC/Spectra/SCM/V/LowFrequency/HighGain/PT6.99054S</div><div class="term">ResourceHeader</div><div class="definition"><div class="term">ResourceName</div><div class="definition">PSP FIELDS Digital Fields Board (DFB) DC-coupled Searchcoil Magnetometer, SCM, Spectra, Low Frequency, High Gain, v-component, Sensor coordinates, Level 2 (L2), 6.99054 s Data</div><div class="term">ReleaseDate</div><div class="definition">2020-07-03 23:28:58Z</div><div class="term">Description</div><div class="definition markdown"><p>PSP FIELDS Digital Fields Board, DFB, SCMvlfhg data:</p>
 <p>The DFB is the low frequency, less than 75 kHz, component of the FIELDS experiment on the Parker Solar Probe spacecraft, see reference [1] below. For a full description of the FIELDS experiment, see reference [2]. For a description of the DFB, see reference [3].</p>
 <p>DFB DC spectra data consist of power spectral densities as a function of frequency and time. These spectra are averaged over both frequency and time as described in [3]. The spectra have pseudo-logarithmically spaced frequency bins with the bin central frequencies reported in the metadata.</p>
 <p>The Level 2 data products contained in this data file have been calibrated for:</p>
@@ -344,11 +367,11 @@ a.xml-logo:hover {
 <p>The time resolution of the DFB DC spectral data can vary by multiples of 2^N. During encounter when PSP is within 0.25 AU of the Sun, the DFB DC spectra data cadence is typically 30 NYseconds NYsecond [2]. Timestamps correspond to the center time of each window.</p>
 <p>References:</p>
 <ol>
-<li>Fox, N.J., Velli, M.C., Bale, S.D. et al., Space Sci Rev (2016) 204:7. <a href="https://doi.org/10.1007/s1121401502116&#10;2">https://doi.org/10.1007/s1121401502116<br>
-2</a>) Bale, S.D., Goetz, K., Harvey, P.R. et al., Space Sci Rev (2016) 204:49. <a href="https://doi.org/10.1007/s1121401602445&#10;3">https://doi.org/10.1007/s1121401602445<br>
+<li>Fox, N.J., Velli, M.C., Bale, S.D. et al., Space Sci Rev (2016) 204:7. <a href="https://doi.org/10.1007/s1121401502116%0A2">https://doi.org/10.1007/s1121401502116<br>
+2</a>) Bale, S.D., Goetz, K., Harvey, P.R. et al., Space Sci Rev (2016) 204:49. <a href="https://doi.org/10.1007/s1121401602445%0A3">https://doi.org/10.1007/s1121401602445<br>
 3</a>) Malaspina, D.M., Ergun, R.E., Bolton, M. et al., JGR Space Physics (2016), 121, 5088-5096. <a href="https://doi.org/10.1002/2016JA022344">https://doi.org/10.1002/2016JA022344</a></li>
 </ol>
-</div><div class="term">Acknowledgement</div><div class="definition">Please acknowledge the Principal Investigator S.D. Bale for use of the Data</div><div class="term">Contacts</div><dd><table class="nested" cellspacing="0"><thead><tr><th/><th class="center">Role</th><th class="center">Person</th><th class="center">StartDate</th><th class="center">StopDate</th><th class="center">Note</th></tr></thead><tbody><tr><td>1.</td><td>PrincipalInvestigator</td><td><a target="_blank" href="https://spase-metadata.org/SMWG/Person/Stuart.D.Bale">spase://SMWG/Person/Stuart.D.Bale</a></td><td/><td/><td/></tr><tr><td>2.</td><td>MetadataContact</td><td><a target="_blank" href="https://spase-metadata.org/SMWG/Person/Robert.M.Candey">spase://SMWG/Person/Robert.M.Candey</a></td><td/><td/><td/></tr><tr><td>3.</td><td>MetadataContact</td><td><a target="_blank" href="https://spase-metadata.org/SMWG/Person/Lee.Frost.Bargatze">spase://SMWG/Person/Lee.Frost.Bargatze</a></td><td/><td/><td/></tr></tbody></table></dd><div class="term">InformationURL</div><div class="definition"><div class="term">Name</div><div class="definition">PSP FIELDS Instrument Suite, Space Science Review Publication</div><div class="term">URL</div><div class="definition"><a target="_blank" href="https://doi.org/10.1007/s11214-016-0244-5">https://doi.org/10.1007/s11214-016-0244-5</a></div><div class="term">Description</div><div class="definition markdown"><p>Parker Solar Probe, PSP, FIELDS Instrument Suite Description: Bale, S.D., Goetz, K., Harvey, P.R. et al., The FIELDS Instrument Suite for Solar Probe Plus, Space Sci Rev 204, 49–82 (2016)</p>
+</div><div class="term">Acknowledgement</div><div class="definition">Please acknowledge the Principal Investigator S.D. Bale for use of the Data</div><div class="term">Contacts</div><dd><table class="nested" cellspacing="0"><thead><tr><th></th><th class="center">Role</th><th class="center">Person</th><th class="center">StartDate</th><th class="center">StopDate</th><th class="center">Note</th></tr></thead><tbody><tr><td>1.</td><td>PrincipalInvestigator</td><td><a target="_blank" href="https://spase-metadata.org/SMWG/Person/Stuart.D.Bale">spase://SMWG/Person/Stuart.D.Bale</a></td><td></td><td></td><td></td></tr><tr><td>2.</td><td>MetadataContact</td><td><a target="_blank" href="https://spase-metadata.org/SMWG/Person/Robert.M.Candey">spase://SMWG/Person/Robert.M.Candey</a></td><td></td><td></td><td></td></tr><tr><td>3.</td><td>MetadataContact</td><td><a target="_blank" href="https://spase-metadata.org/SMWG/Person/Lee.Frost.Bargatze">spase://SMWG/Person/Lee.Frost.Bargatze</a></td><td></td><td></td><td></td></tr></tbody></table></dd><div class="term">InformationURL</div><div class="definition"><div class="term">Name</div><div class="definition">PSP FIELDS Instrument Suite, Space Science Review Publication</div><div class="term">URL</div><div class="definition"><a target="_blank" href="https://doi.org/10.1007/s11214-016-0244-5">https://doi.org/10.1007/s11214-016-0244-5</a></div><div class="term">Description</div><div class="definition markdown"><p>Parker Solar Probe, PSP, FIELDS Instrument Suite Description: Bale, S.D., Goetz, K., Harvey, P.R. et al., The FIELDS Instrument Suite for Solar Probe Plus, Space Sci Rev 204, 49–82 (2016)</p>
 </div></div><div class="term">InformationURL</div><div class="definition"><div class="term">Name</div><div class="definition">PSP FIELDS Instrument Suite, Digital Fields Board, JGR Space Physics Publication</div><div class="term">URL</div><div class="definition"><a target="_blank" href="https://doi.org/10.1002/2016JA022344">https://doi.org/10.1002/2016JA022344</a></div><div class="term">Description</div><div class="definition markdown"><p>Parker Solar Probe, PSP, FIELDS Instrument Suite, Digital Fields Board, DFB, Description: Malaspina, D.M., Ergun, R.E., Bolton, M. et al., The Digital Fields Board for the FIELDS Instrument Suite on the Solar Probe Plus Mission: Analog and Digital signal Processing, JGR Space Physics, 121, 5088-5096 (2016)</p>
 </div></div><div class="term">InformationURL</div><div class="definition"><div class="term">Name</div><div class="definition">PSP FIELDS Instrument Suite, Data Description, SOC Web Site, UC Berkeley</div><div class="term">URL</div><div class="definition"><a target="_blank" href="http://fields.ssl.berkeley.edu/data/">http://fields.ssl.berkeley.edu/data/</a></div><div class="term">Description</div><div class="definition markdown"><p>Parker Solar Probe, PSP, FIELDS Instrument Suite, Data Description, Spacecraft Operations Center, SOC, Web Site, UC Berkeley</p>
 </div></div><div class="term">InformationURL</div><div class="definition"><div class="term">Name</div><div class="definition">PSP FIELDS Instrument Suite, Rules of the Road, SOC Web Site, UC Berkeley</div><div class="term">URL</div><div class="definition"><a target="_blank" href="http://fields.ssl.berkeley.edu/rules/">http://fields.ssl.berkeley.edu/rules/</a></div><div class="term">Description</div><div class="definition markdown"><p>Parker Solar Probe, PSP, FIELDS Instrument Suite, Rules of the Road, Spacecraft Operations Center, SOC, Web Site, UC Berkeley</p>

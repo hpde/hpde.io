@@ -1,278 +1,305 @@
-<html xmlns="http://www.w3.org/1999/xhtml" xmlns:xs="http://www.w3.org/2001/XMLSchema"><head><meta charset="utf-8"/><title>SPASE Resource Description</title><script type="application/ld+json">{
-		"@context": "https://schema.org/",
-		"@type" :"Dataset",
-		"name": "Cluster Tango Wideband (WBD) Data Plasma Wave Receiver/High Time Resolution Waveform Data",
-     
- 		"description": "The following description applies to the Wideband Data (WBD) Plasma \nWave Receivers on all four Cluster satellites, each satellite being uniquely identified \nby its number (1 through 4) or its given name (Rumba, Salsa, Samba, Tango, \nrespectively).  High time resolution calibrated waveform data sampled in one \nof 3 frequency bands in the range 0-577 kHz along one axis using either an \nelectric field antenna or a magnetic search coil sensor. The dataset also \nincludes instrument mode, data quality and the angles required to orient the \nmeasurement with respect to the magnetic field and to the GSE coordinate \nsystem. The AC electric field data are obtained by using one of the two 88m \nspin plane electric field antennas of the EFW (Electric Fields and Waves) \ninstrument as a sensor. The AC magnetic field data are obtained by using \none of the two search coil magnetometers (one in the spin plane, the other \nalong the spin axis) of the STAFF (Spatio-Temporal Analysis of Field \nFluctuations) instrument as a sensor. The WBD data are obtained in one of \nthree filter bandwidth modes: (1) 9.5 kHz, (2) 19 kHz, or (3) 77 kHz. The \nminimum frequency of each of these three frequency bands can be shifted \nup (converted) from the default 0 kHz base frequency by 125.454, 250.908 \nor 501.816 kHz. The time resolution of the data shown in the plots is \ndetermined from the WBD instrument mode. The highest time resolution \ndata (generally the 77 kHz bandwidth mode) are sampled at 4.6 \nmicroseconds in the time domain (~4.7 milliseconds in the frequency \ndomain using a standard 1024 point FFT). The lowest time resolution data \n(generally the 9.5 kHz bandwidth mode) are sampled at 36.5 microseconds \nin the time domain (~37.3 milliseconds in the frequency domain using a \nstandard 1024 point FFT). The availability of these files depends on times of \nDSN and Panska Ves ground station telemetry downlinks. A list of the status \nof the WBD instrument on each spacecraft, the telemetry time spans, \noperating modes and other details are available under Science Data \nAvailability on the University of Iowa Cluster WBD web site at http://www-\npw.physics.uiowa.edu/cluster/ and through the documentation section of \nthe Cluster Science Archive (CSA) (https://www.cosmos.esa.int/web/csa/documentation). Details on \nCluster WBD Interpretation Issues and Caveats can be found at http://www-\npw.physics.uiowa.edu/cluster/  by clicking on the links next to the Caution symbol \nin the listing on the left side of the web site.  These documents are also available \nfrom the Documentation section of the CSA website.   For further details on \nthe Cluster WBD data products see Pickett, J.S., et al., \"Cluster Wideband \nData Products in the Cluster Active Archive\" in _The Cluster Active Archive_, \n2010, Springer-Verlag, pp 169-183, and the Cluster WBD User Guide \narchived at the CSA website in the Documentation section. ... \n\nCALIBRATION: ... The procedure used in computing the calibrated Electric \nField and Magnetic Field values found in this file can be obtained from the \nCluster WBD Calibration Report archived at the CSA website in the \nDocumentation section. Because the calibration was applied in the time \ndomain using simple equations the raw counts actually measured by the \nWBD instrument can be obtained by using these equations and solving for \n'Raw Counts', keeping in mind that this number is an Integer ranging from 0 \nto 255. Since DC offset is a real number, the resultant when solving for raw \ncounts will need to be converted to the nearest whole number.  A sample \nIDL routine for reverse calibrating to obtain 'Raw Counts' is provided in the \nWBD Calibration Report archived at the CSA. ... \n\nCONVERSION TO FREQUENCY DOMAIN: ... In order to convert the WBD data to the frequency \ndomain via an FFT, the following steps need to be carried out: 1) If Electric \nField, first divide calibrated data values by 1000 to get V/m; 2) Apply \nwindow of preference, if any (such as Hann, etc.); 3) Divide data values by \nsqrt(2) to get back to the rms domain; 4) perform FFT (see Bandwidth \nvariable notes for non-continuous modes and/or the WBD User Guide \narchived at the CSA); 5) divide by the noise bandwidth, which is equal to \nthe sampling frequency divided by the FFT size (see table below for \nappropriate sampling frequency); 6) multiply by the appropriate constant \nfor the window used, if any. These steps are more fully explained in the \nWBD Calibration Report archived at the CSA.... \n\n+--------------------------+ \n| Bandwidth | Sample Rate | \n|-----------|--------------| \n| 9.5 kHz | 27.443 kHz | \n| 19 kHz | 54.886 kHz | \n| 77 kHz | 219.544 kHz | \n+--------------------------+ \n\n\nCOORDINATE SYSTEM USED: ... One axis measurements made in the \nAntenna Coordinate System, i.e., if electric field measurement, it will either \nbe Ey or Ez, both of which are in the spin plane of the spacecraft, and if \nmagnetic field measurement, it will either be Bx, along the spin axis, or By, \nin spin plane.  The user of WBD data should refer to the WBD User Guide, \narchived at the CSA, Section 5.4.1 and Figure 5.3 for a description of the \nthree orientation angles provided in these files.  Since WBD measurements \nare made along one axis only, these three angles provide the only means for \norienting the WBD measurements with respect to a geocentric coordinate \nsystem and to the magnetic field direction ...",
-		"abstract": "The following description applies to the Wideband Data (WBD) Plasma \nWave Receivers on all four Cluster satellites, each satellite being uniquely identified \nby its number (1 through 4) or its given name (Rumba, Salsa, Samba, Tango, \nrespectively).  High time resolution calibrated waveform data sampled in one \nof 3 frequency bands in the range 0-577 kHz along one axis using either an \nelectric field antenna or a magnetic search coil sensor. The dataset also \nincludes instrument mode, data quality and the angles required to orient the \nmeasurement with respect to the magnetic field and to the GSE coordinate \nsystem. The AC electric field data are obtained by using one of the two 88m \nspin plane electric field antennas of the EFW (Electric Fields and Waves) \ninstrument as a sensor. The AC magnetic field data are obtained by using \none of the two search coil magnetometers (one in the spin plane, the other \nalong the spin axis) of the STAFF (Spatio-Temporal Analysis of Field \nFluctuations) instrument as a sensor. The WBD data are obtained in one of \nthree filter bandwidth modes: (1) 9.5 kHz, (2) 19 kHz, or (3) 77 kHz. The \nminimum frequency of each of these three frequency bands can be shifted \nup (converted) from the default 0 kHz base frequency by 125.454, 250.908 \nor 501.816 kHz. The time resolution of the data shown in the plots is \ndetermined from the WBD instrument mode. The highest time resolution \ndata (generally the 77 kHz bandwidth mode) are sampled at 4.6 \nmicroseconds in the time domain (~4.7 milliseconds in the frequency \ndomain using a standard 1024 point FFT). The lowest time resolution data \n(generally the 9.5 kHz bandwidth mode) are sampled at 36.5 microseconds \nin the time domain (~37.3 milliseconds in the frequency domain using a \nstandard 1024 point FFT). The availability of these files depends on times of \nDSN and Panska Ves ground station telemetry downlinks. A list of the status \nof the WBD instrument on each spacecraft, the telemetry time spans, \noperating modes and other details are available under Science Data \nAvailability on the University of Iowa Cluster WBD web site at http://www-\npw.physics.uiowa.edu/cluster/ and through the documentation section of \nthe Cluster Science Archive (CSA) (https://www.cosmos.esa.int/web/csa/documentation). Details on \nCluster WBD Interpretation Issues and Caveats can be found at http://www-\npw.physics.uiowa.edu/cluster/  by clicking on the links next to the Caution symbol \nin the listing on the left side of the web site.  These documents are also available \nfrom the Documentation section of the CSA website.   For further details on \nthe Cluster WBD data products see Pickett, J.S., et al., \"Cluster Wideband \nData Products in the Cluster Active Archive\" in _The Cluster Active Archive_, \n2010, Springer-Verlag, pp 169-183, and the Cluster WBD User Guide \narchived at the CSA website in the Documentation section. ... \n\nCALIBRATION: ... The procedure used in computing the calibrated Electric \nField and Magnetic Field values found in this file can be obtained from the \nCluster WBD Calibration Report archived at the CSA website in the \nDocumentation section. Because the calibration was applied in the time \ndomain using simple equations the raw counts actually measured by the \nWBD instrument can be obtained by using these equations and solving for \n'Raw Counts', keeping in mind that this number is an Integer ranging from 0 \nto 255. Since DC offset is a real number, the resultant when solving for raw \ncounts will need to be converted to the nearest whole number.  A sample \nIDL routine for reverse calibrating to obtain 'Raw Counts' is provided in the \nWBD Calibration Report archived at the CSA. ... \n\nCONVERSION TO FREQUENCY DOMAIN: ... In order to convert the WBD data to the frequency \ndomain via an FFT, the following steps need to be carried out: 1) If Electric \nField, first divide calibrated data values by 1000 to get V/m; 2) Apply \nwindow of preference, if any (such as Hann, etc.); 3) Divide data values by \nsqrt(2) to get back to the rms domain; 4) perform FFT (see Bandwidth \nvariable notes for non-continuous modes and/or the WBD User Guide \narchived at the CSA); 5) divide by the noise bandwidth, which is equal to \nthe sampling frequency divided by the FFT size (see table below for \nappropriate sampling frequency); 6) multiply by the appropriate constant \nfor the window used, if any. These steps are more fully explained in the \nWBD Calibration Report archived at the CSA.... \n\n+--------------------------+ \n| Bandwidth | Sample Rate | \n|-----------|--------------| \n| 9.5 kHz | 27.443 kHz | \n| 19 kHz | 54.886 kHz | \n| 77 kHz | 219.544 kHz | \n+--------------------------+ \n\n\nCOORDINATE SYSTEM USED: ... One axis measurements made in the \nAntenna Coordinate System, i.e., if electric field measurement, it will either \nbe Ey or Ez, both of which are in the spin plane of the spacecraft, and if \nmagnetic field measurement, it will either be Bx, along the spin axis, or By, \nin spin plane.  The user of WBD data should refer to the WBD User Guide, \narchived at the CSA, Section 5.4.1 and Figure 5.3 for a description of the \nthree orientation angles provided in these files.  Since WBD measurements \nare made along one axis only, these three angles provide the only means for \norienting the WBD measurements with respect to a geocentric coordinate \nsystem and to the magnetic field direction ...",
-		"temporalCoverage": "1990.10.06  2009.30.06",
-		"keywords": [  "Time Series", "Waveform", "AKR", "Auroral hiss", "Auroral Kilometric Radiation", "Chorus", "Continuum radiation", "Equatorial Noise", "Kilometric Continuum radiation", "Plasmaspheric Hiss", "Terrestrial Kilometric Radiation", "TKR", "Very Long Baseline Interferometry", "VLBI", "Langmuir Waves", "Type III Solar Bursts", "Electostatic Solitary Waves", "ESW", "Whistlers", "Ion Acoustic Waves", "Bernstein Waves", "Upper Hybrid Waves", "Lower Hybrid Waves" ],
-		"license": "https://cdla.io/permissive-1-0/",
-        "audience":{
-            "@type": "Audience",
-            "audienceType": ["Space Physicist", "Space Community", "Data Scientists", "Machine Learning Users"]
-        }
-	  };
-	  </script><style>
-/* http://spase-group.org/tools/xmlviewer */
-/* v1.0 | 20160908 */
+<!DOCTYPE html>
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>SPASE Resource Description</title><script type="application/ld+json">{
+					"@context": "https://schema.org/",
+					"@type" :"Dataset",
+					"name": "Cluster Tango Wideband (WBD) Data Plasma Wave Receiver/High Time Resolution Waveform Data",
+					"alternateName": "Cluster 4 Wideband Data Plasma Wave Receiver/High Time Resolution Waveform Data",
+						"dateModified": "2017-09-13",
+					
+						"identifier": "spase://VWO/NumericalData/Cluster-Tango/WBD/PT0.0000046S",
+					
+						"creditText": "Users of the Cluster WBD data are encouraged to 
+acknowledge Jolene S. Pickett, PI and Donald A. Gurnett, Co-I University of 
+Iowa and the Coordinated Data Analysis Web (CDAWeb) at the NASA 
+Goddard Space Flight Center, or the Cluster Science Archive, as appropriate, 
+as the source of the data in any publication.",
+							"description": "The following description applies to the Wideband Data (WBD) Plasma \nWave Receivers on all four Cluster satellites, each satellite being uniquely identified \nby its number (1 through 4) or its given name (Rumba, Salsa, Samba, Tango, \nrespectively).  High time resolution calibrated waveform data sampled in one \nof 3 frequency bands in the range 0-577 kHz along one axis using either an \nelectric field antenna or a magnetic search coil sensor. The dataset also \nincludes instrument mode, data quality and the angles required to orient the \nmeasurement with respect to the magnetic field and to the GSE coordinate \nsystem. The AC electric field data are obtained by using one of the two 88m \nspin plane electric field antennas of the EFW (Electric Fields and Waves) \ninstrument as a sensor. The AC magnetic field data are obtained by using \none of the two search coil magnetometers (one in the spin plane, the other \nalong the spin axis) of the STAFF (Spatio-Temporal Analysis of Field \nFluctuations) instrument as a sensor. The WBD data are obtained in one of \nthree filter bandwidth modes: (1) 9.5 kHz, (2) 19 kHz, or (3) 77 kHz. The \nminimum frequency of each of these three frequency bands can be shifted \nup (converted) from the default 0 kHz base frequency by 125.454, 250.908 \nor 501.816 kHz. The time resolution of the data shown in the plots is \ndetermined from the WBD instrument mode. The highest time resolution \ndata (generally the 77 kHz bandwidth mode) are sampled at 4.6 \nmicroseconds in the time domain (~4.7 milliseconds in the frequency \ndomain using a standard 1024 point FFT). The lowest time resolution data \n(generally the 9.5 kHz bandwidth mode) are sampled at 36.5 microseconds \nin the time domain (~37.3 milliseconds in the frequency domain using a \nstandard 1024 point FFT). The availability of these files depends on times of \nDSN and Panska Ves ground station telemetry downlinks. A list of the status \nof the WBD instrument on each spacecraft, the telemetry time spans, \noperating modes and other details are available under Science Data \nAvailability on the University of Iowa Cluster WBD web site at http://www-\npw.physics.uiowa.edu/cluster/ and through the documentation section of \nthe Cluster Science Archive (CSA) (https://www.cosmos.esa.int/web/csa/documentation). Details on \nCluster WBD Interpretation Issues and Caveats can be found at http://www-\npw.physics.uiowa.edu/cluster/  by clicking on the links next to the Caution symbol \nin the listing on the left side of the web site.  These documents are also available \nfrom the Documentation section of the CSA website.   For further details on \nthe Cluster WBD data products see Pickett, J.S., et al., \"Cluster Wideband \nData Products in the Cluster Active Archive\" in _The Cluster Active Archive_, \n2010, Springer-Verlag, pp 169-183, and the Cluster WBD User Guide \narchived at the CSA website in the Documentation section. ... \n\nCALIBRATION: ... The procedure used in computing the calibrated Electric \nField and Magnetic Field values found in this file can be obtained from the \nCluster WBD Calibration Report archived at the CSA website in the \nDocumentation section. Because the calibration was applied in the time \ndomain using simple equations the raw counts actually measured by the \nWBD instrument can be obtained by using these equations and solving for \n'Raw Counts', keeping in mind that this number is an Integer ranging from 0 \nto 255. Since DC offset is a real number, the resultant when solving for raw \ncounts will need to be converted to the nearest whole number.  A sample \nIDL routine for reverse calibrating to obtain 'Raw Counts' is provided in the \nWBD Calibration Report archived at the CSA. ... \n\nCONVERSION TO FREQUENCY DOMAIN: ... In order to convert the WBD data to the frequency \ndomain via an FFT, the following steps need to be carried out: 1) If Electric \nField, first divide calibrated data values by 1000 to get V/m; 2) Apply \nwindow of preference, if any (such as Hann, etc.); 3) Divide data values by \nsqrt(2) to get back to the rms domain; 4) perform FFT (see Bandwidth \nvariable notes for non-continuous modes and/or the WBD User Guide \narchived at the CSA); 5) divide by the noise bandwidth, which is equal to \nthe sampling frequency divided by the FFT size (see table below for \nappropriate sampling frequency); 6) multiply by the appropriate constant \nfor the window used, if any. These steps are more fully explained in the \nWBD Calibration Report archived at the CSA.... \n\n+--------------------------+ \n| Bandwidth | Sample Rate | \n|-----------|--------------| \n| 9.5 kHz | 27.443 kHz | \n| 19 kHz | 54.886 kHz | \n| 77 kHz | 219.544 kHz | \n+--------------------------+ \n\n\nCOORDINATE SYSTEM USED: ... One axis measurements made in the \nAntenna Coordinate System, i.e., if electric field measurement, it will either \nbe Ey or Ez, both of which are in the spin plane of the spacecraft, and if \nmagnetic field measurement, it will either be Bx, along the spin axis, or By, \nin spin plane.  The user of WBD data should refer to the WBD User Guide, \narchived at the CSA, Section 5.4.1 and Figure 5.3 for a description of the \nthree orientation angles provided in these files.  Since WBD measurements \nare made along one axis only, these three angles provide the only means for \norienting the WBD measurements with respect to a geocentric coordinate \nsystem and to the magnetic field direction ...",
+							"abstract": "The following description applies to the Wideband Data (WBD) Plasma \nWave Receivers on all four Cluster satellites, each satellite being uniquely identified \nby its number (1 through 4) or its given name (Rumba, Salsa, Samba, Tango, \nrespectively).  High time resolution calibrated waveform data sampled in one \nof 3 frequency bands in the range 0-577 kHz along one axis using either an \nelectric field antenna or a magnetic search coil sensor. The dataset also \nincludes instrument mode, data quality and the angles required to orient the \nmeasurement with respect to the magnetic field and to the GSE coordinate \nsystem. The AC electric field data are obtained by using one of the two 88m \nspin plane electric field antennas of the EFW (Electric Fields and Waves) \ninstrument as a sensor. The AC magnetic field data are obtained by using \none of the two search coil magnetometers (one in the spin plane, the other \nalong the spin axis) of the STAFF (Spatio-Temporal Analysis of Field \nFluctuations) instrument as a sensor. The WBD data are obtained in one of \nthree filter bandwidth modes: (1) 9.5 kHz, (2) 19 kHz, or (3) 77 kHz. The \nminimum frequency of each of these three frequency bands can be shifted \nup (converted) from the default 0 kHz base frequency by 125.454, 250.908 \nor 501.816 kHz. The time resolution of the data shown in the plots is \ndetermined from the WBD instrument mode. The highest time resolution \ndata (generally the 77 kHz bandwidth mode) are sampled at 4.6 \nmicroseconds in the time domain (~4.7 milliseconds in the frequency \ndomain using a standard 1024 point FFT). The lowest time resolution data \n(generally the 9.5 kHz bandwidth mode) are sampled at 36.5 microseconds \nin the time domain (~37.3 milliseconds in the frequency domain using a \nstandard 1024 point FFT). The availability of these files depends on times of \nDSN and Panska Ves ground station telemetry downlinks. A list of the status \nof the WBD instrument on each spacecraft, the telemetry time spans, \noperating modes and other details are available under Science Data \nAvailability on the University of Iowa Cluster WBD web site at http://www-\npw.physics.uiowa.edu/cluster/ and through the documentation section of \nthe Cluster Science Archive (CSA) (https://www.cosmos.esa.int/web/csa/documentation). Details on \nCluster WBD Interpretation Issues and Caveats can be found at http://www-\npw.physics.uiowa.edu/cluster/  by clicking on the links next to the Caution symbol \nin the listing on the left side of the web site.  These documents are also available \nfrom the Documentation section of the CSA website.   For further details on \nthe Cluster WBD data products see Pickett, J.S., et al., \"Cluster Wideband \nData Products in the Cluster Active Archive\" in _The Cluster Active Archive_, \n2010, Springer-Verlag, pp 169-183, and the Cluster WBD User Guide \narchived at the CSA website in the Documentation section. ... \n\nCALIBRATION: ... The procedure used in computing the calibrated Electric \nField and Magnetic Field values found in this file can be obtained from the \nCluster WBD Calibration Report archived at the CSA website in the \nDocumentation section. Because the calibration was applied in the time \ndomain using simple equations the raw counts actually measured by the \nWBD instrument can be obtained by using these equations and solving for \n'Raw Counts', keeping in mind that this number is an Integer ranging from 0 \nto 255. Since DC offset is a real number, the resultant when solving for raw \ncounts will need to be converted to the nearest whole number.  A sample \nIDL routine for reverse calibrating to obtain 'Raw Counts' is provided in the \nWBD Calibration Report archived at the CSA. ... \n\nCONVERSION TO FREQUENCY DOMAIN: ... In order to convert the WBD data to the frequency \ndomain via an FFT, the following steps need to be carried out: 1) If Electric \nField, first divide calibrated data values by 1000 to get V/m; 2) Apply \nwindow of preference, if any (such as Hann, etc.); 3) Divide data values by \nsqrt(2) to get back to the rms domain; 4) perform FFT (see Bandwidth \nvariable notes for non-continuous modes and/or the WBD User Guide \narchived at the CSA); 5) divide by the noise bandwidth, which is equal to \nthe sampling frequency divided by the FFT size (see table below for \nappropriate sampling frequency); 6) multiply by the appropriate constant \nfor the window used, if any. These steps are more fully explained in the \nWBD Calibration Report archived at the CSA.... \n\n+--------------------------+ \n| Bandwidth | Sample Rate | \n|-----------|--------------| \n| 9.5 kHz | 27.443 kHz | \n| 19 kHz | 54.886 kHz | \n| 77 kHz | 219.544 kHz | \n+--------------------------+ \n\n\nCOORDINATE SYSTEM USED: ... One axis measurements made in the \nAntenna Coordinate System, i.e., if electric field measurement, it will either \nbe Ey or Ez, both of which are in the spin plane of the spacecraft, and if \nmagnetic field measurement, it will either be Bx, along the spin axis, or By, \nin spin plane.  The user of WBD data should refer to the WBD User Guide, \narchived at the CSA, Section 5.4.1 and Figure 5.3 for a description of the \nthree orientation angles provided in these files.  Since WBD measurements \nare made along one axis only, these three angles provide the only means for \norienting the WBD measurements with respect to a geocentric coordinate \nsystem and to the magnetic field direction ...",
+							
+							"temporalCoverage": "2001-02-03T05:26:00Z/2016-06-28T15:30:00Z",
+					
+						"genre": "Waves.Passive",
+							"keywords": [  "Time Series", "Waveform", "AKR", "Auroral hiss", "Auroral Kilometric Radiation", "Chorus", "Continuum radiation", "Equatorial Noise", "Kilometric Continuum radiation", "Plasmaspheric Hiss", "Terrestrial Kilometric Radiation", "TKR", "Very Long Baseline Interferometry", "VLBI", "Langmuir Waves", "Type III Solar Bursts", "Electostatic Solitary Waves", "ESW", "Whistlers", "Ion Acoustic Waves", "Bernstein Waves", "Upper Hybrid Waves", "Lower Hybrid Waves" ],
+							"license": "https://cdla.io/permissive-1-0/",
+							
+						"audience":{
+							"@type": "Audience",
+							"audienceType": ["Space Physicist", "Space Community", "Data Scientists", "Machine Learning Users"]
+						}
+					}
+				</script><style>
+					/* http://spase-group.org/tools/xmlviewer */
+					/* v1.0 | 20160908 */
 
-* {
-   margin: 0;
-   padding: 0;
-   border: 0;
-   outline: 0;
-   font-size: 100%;
-   vertical-align: baseline;
-   background: transparent;
-}
+					*  {
+						margin: 0;
+						padding: 0;
+						border: 0;
+						outline: 0;
+						font-size: 100%;
+						vertical-align: baseline;
+						background: transparent;
+					}
 
-body {
-	background-color: #f0f0f0; // #eaf5e9; #277bc0; #d3d3f9;
-	color: black;
-	font-family: Verdana, Arial, sans-serif; 
-	font-size:12px; 
-	line-height: 1.2;
-}
- 
-h1,h2,h3,h4,h5,h6 {
-	margin-top: 10px;
-	margin-bottom: 10px;
-	font-weight:bold;
-}
+					body  {
+						background-color: #f0f0f0;
+						/* #eaf5e9; #277bc0; #d3d3f9;*/
+						color: black;
+						font-family: Verdana, Arial, sans-serif;
+						font-size:12px;
+						line-height: 1.2;
+					}
 
-h1 {
-	font-size: 140%;
-}
+					h1,h2,h3,h4,h5,h6  {
+						margin-top: 10px;
+						margin-bottom: 10px;
+						font-weight:bold;
+					}
 
-h2 {
-	font-size: 120%;
-}
+					h1  {
+						font-size: 140%;
+					}
 
-h3 {
-	font-size: 110%;
-	font-style: oblique;
-}
+					h2  {
+						font-size: 120%;
+					}
 
-p {
-	margin-bottom: 0.75ex;
-}
+					h3  {
+						font-size: 110%;
+						font-style: oblique;
+					}
 
-a:link,
-a:visited {
-   color: #277bc0;/* #339;*/
-   font-weight:bolder; 
-   text-decoration:none; 
-}
+					p  {
+						margin-bottom: 0.75ex;
+					}
 
-a:hover {
-   color: blue;
-   font-weight:bolder; 
-   text-decoration:underline; 
-}
+					a:link, a:visited  {
+						color: #277bc0;
+						/* #339
+						*/ font-weight:bolder;
+						text-decoration:none;
+					}
 
-ul {
-	list-style: square inside ;
-	margin-bottom: 0.75ex;
-}
+					a:hover  {
+						color: blue;
+						font-weight:bolder;
+						text-decoration:underline;
+					}
 
-table {
-   border: thin solid #666;
-	margin-top: 5px;
-	margin-bottom: 10px;
-}
+					ul  {
+						list-style: square inside ;
+						margin-bottom: 0.75ex;
+					}
 
-table.nested {
-	margin-left: 2em;
-}
+					table  {
+						border: thin solid #666;
+						margin-top: 5px;
+						margin-bottom: 10px;
+					}
 
-thead,tbody {
-   border: thin solid #666;
-}
+					table.nested  {
+						margin-left: 2em;
+					}
 
-td, th {
-   margin: 0;
-	padding: 2px 2px 2px 2px;
-}
+					thead,tbody  {
+						border: thin solid #666;
+					}
 
-th {
-	font-style: oblique;
-}
+					td, th  {
+						margin: 0;
+						padding: 2px 2px 2px 2px;
+					}
 
-h1.detail {
-}
+					th  {
+						font-style: oblique;
+					}
 
-.header {
-	width:100%;
-	padding: 1em 10px 1em 10px;
-	color: #fff;
-	background: #5e87b0;
-	font-weight: bold;
-	text-shadow: 0 /*{b-bar-shadow-x}*/ 1px /*{b-bar-shadow-y}*/ 1px /*{b-bar-shadow-radius}*/ #3e6790 /*{b-bar-shadow-color}*/;
-	text-align: center;
-	font-size: 16px;
-	display: block;
-	text-overflow: ellipsis;
-	overflow: hidden;
-	white-space: nowrap;
-	outline: 0 !important;
-}
+					h1.detail  {
+					}
 
-.highlight {
-            color: #FF0000; /* Red color */
-		}
+					.header  {
+						width:100%;
+						padding: 1em 10px 1em 10px;
+						color: #fff;
+						background: #5e87b0;
+						font-weight: bold;
+						text-shadow: 0 /* {
+						b-bar-shadow-x}
 
-.inset {
-	margin-left: 22%;
-}
+						*/ 1px /* {
+						b-bar-shadow-y}
 
-.page {
-	padding: 10px 3% 10px 3%;
-}
+						*/ 1px /* {
+						b-bar-shadow-radius}
 
-div.indent {
-    margin-left: 2em;
-}
+						*/ #3e6790 /* {
+						b-bar-shadow-color}
 
-div.term {
-	margin-top: 5px;
-	padding-left: 5px;
-	border-top: 1px solid #DDD;
-	font-weight: bold;
-}
+						*/;
+						text-align: center;
+						font-size: 16px;
+						display: block;
+						text-overflow: ellipsis;
+						overflow: hidden;
+						white-space: nowrap;
+						outline: 0 !important;
+					}
 
-div.definition {
-	margin-left: 5ex;
-}
+					.highlight  {
+						color: #FF0000;
+					/* Red color */ }
 
-div.value {
-	margin-left: 5ex;
-}
+					.inset  {
+						margin-left: 22%;
+					}
 
-div.product {
-	background-color: white;
-	border: thin solid #333;
-	padding: 10px 15px 10px 15px;
-	margin-top: 10px;
-}
+					.page  {
+						padding: 10px 3% 10px 3%;
+					}
 
-div.parameter {
-	margin-top: 10px;
-	padding: 5px 10px 10px 10px;
-	border: thin dotted #333;
-	background-color: #ebebeb;
-}
+					div.indent  {
+						margin-left: 2em;
+					}
 
-#toc {
-   border: thin solid #333;
-   background-color: #F5F5F5; 
-   padding: 10px 15px 10px 15px;
-   margin-left: 5%;
-   margin-right: 5%;
-   margin-bottom: 30px;
-}
+					div.term  {
+						margin-top: 5px;
+						padding-left: 5px;
+						border-top: 1px solid #DDD;
+						font-weight: bold;
+					}
 
-#toc ol, ul, li {
-	padding-left: 5ex;
-}
+					div.definition  {
+						margin-left: 5ex;
+					}
 
-#toc ol {
-	list-style-type: decimal;
-	list-style-position: inside; 
-}
+					div.value  {
+						margin-left: 5ex;
+					}
 
-#toc ul {
-	list-style-type: square;
-	list-style-position: inside; 
-}
+					div.product  {
+						background-color: white;
+						border: thin solid #333;
+						padding: 10px 15px 10px 15px;
+						margin-top: 10px;
+					}
 
-p.version {
-  float: right;
-  width: 100%;
-  margin-top: 5px;
-  text-align: right;
-  font-size: x-small;
-}
+					div.parameter  {
+						margin-top: 10px;
+						padding: 5px 10px 10px 10px;
+						border: thin dotted #333;
+						background-color: #ebebeb;
+					}
 
-p.right {
-  float: right;
-  text-align: right;
-}
+					#toc  {
+						border: thin solid #333;
+						background-color: #F5F5F5;
+						padding: 10px 15px 10px 15px;
+						margin-left: 5%;
+						margin-right: 5%;
+						margin-bottom: 30px;
+					}
 
-p.status {
-  float: right;
-  width: 100%;
-  margin-top: 5px;
-  text-align: right;
-  font-size: x-small;
-}
+					#toc ol, ul, li  {
+						padding-left: 5ex;
+					}
 
-.box-title {
-	font-size: 120%;
-	font-weight:bold;
-	text-align: center;
-	border-bottom: 1px solid #DDD;
-}
+					#toc ol  {
+						list-style-type: decimal;
+						list-style-position: inside;
+					}
 
-ul.list {
-	list-style-position: outside;
-	padding-left: 1.5em;
-}
+					#toc ul  {
+						list-style-type: square;
+						list-style-position: inside;
+					}
 
-li.list {
-	text-align: left;
-	padding-left: 0px;
-}
+					p.version  {
+						float: right;
+						width: 100%;
+						margin-top: 5px;
+						text-align: right;
+						font-size: x-small;
+					}
 
-.no-break {
-	white-space: nowrap;
-}
+					p.right  {
+						float: right;
+						text-align: right;
+					}
 
-p.author {
-	font-size: 120%;
-}
+					p.status  {
+						float: right;
+						width: 100%;
+						margin-top: 5px;
+						text-align: right;
+						font-size: x-small;
+					}
 
-p.unavailability {
-	font-size: 120%;
-}
+					.box-title  {
+						font-size: 120%;
+						font-weight:bold;
+						text-align: center;
+						border-bottom: 1px solid #DDD;
+					}
 
-div.brand {
-	width: 100%;
-	text-align: right;
-}
+					ul.list  {
+						list-style-position: outside;
+						padding-left: 1.5em;
+					}
 
-div.abstract {
-	display: table;
-	position: relative;
-	width: 100%;
-}
+					li.list  {
+						text-align: left;
+						padding-left: 0px;
+					}
 
-div.citation {
-}
+					.no-break  {
+						white-space: nowrap;
+					}
 
-div.access {
-	float: left;
-	width: 20%;
-	background-color: white;
-	border: thin solid #333;
-	padding: 5px 5px 5px 5px;
-	margin-right: 1em;
-}
+					p.author  {
+						font-size: 120%;
+					}
 
-a.xml-logo:link,
-a.xml-logo:visited {
-   background: #ff6600;
-   color: #ffffff;
-   font-weight:bolder; 
-   text-decoration:none; 
-   padding-left:2px;
-   padding-right:2px;
-}
-a.xml-logo:hover {
-   text-decoration:underline; 
-}
+					p.unavailability  {
+						font-size: 120%;
+					}
 
-	  </style></head><body><div><a id="top"/></div><div class="header"><div class="middle">spase-metadata.org</div></div><div class="page"><div class="spase"><div class="abstract"><div class="access"><p class="box-title">Data Access</p><ul class="list"><li class="list"><a target="_blank" href="ftp://cdaweb.gsfc.nasa.gov/pub/data/cluster/c4/wbd/">CDAWeb FTP access to Cluster WBD CDFs</a></li><li class="list"><a target="_blank" href="https://cdaweb.gsfc.nasa.gov/istp_public/">CDAWeb web access portal to Cluster WBD CDF data</a></li><li class="list"><a target="_blank" href="https://www.cosmos.esa.int/web/csa/">Access to Cluster WBD CEFs</a></li></ul></div><div class="citation inset"><h1><a name="spase://VWO/NumericalData/Cluster-Tango/WBD/PT0.0000046S">Cluster Tango Wideband (WBD) Data Plasma Wave Receiver/High Time Resolution Waveform Data</a></h1><p><div class="term">ResourceID</div><div class="definition">spase://VWO/NumericalData/Cluster-Tango/WBD/PT0.0000046S</div></p><p><div class="term">Description</div><div class="definition markdown"><p>The following description applies to the Wideband Data (WBD) Plasma<br>
+					div.brand  {
+						width: 100%;
+						text-align: right;
+					}
+
+					div.abstract  {
+						display: table;
+						position: relative;
+						width: 100%;
+					}
+
+					div.citation  {
+					}
+
+					div.access  {
+						float: left;
+						width: 20%;
+						background-color: white;
+						border: thin solid #333;
+						padding: 5px 5px 5px 5px;
+						margin-right: 1em;
+					}
+
+					a.xml-logo:link, a.xml-logo:visited  {
+						background: #ff6600;
+						color: #ffffff;
+						font-weight:bolder;
+						text-decoration:none;
+						padding-left:2px;
+						padding-right:2px;
+					}
+
+					a.xml-logo:hover  {
+						text-decoration:underline;
+					}
+
+				</style></head><body><div><a id="top"></a></div><div class="header"><div class="middle">spase-metadata.org</div></div><div class="page"><div class="spase"><div class="abstract"><div class="access"><p class="box-title">Data Access</p><ul class="list"><li class="list"><a target="_blank" href="ftp://cdaweb.gsfc.nasa.gov/pub/data/cluster/c4/wbd/">CDAWeb FTP access to Cluster WBD CDFs</a></li><li class="list"><a target="_blank" href="https://cdaweb.gsfc.nasa.gov/istp_public/">CDAWeb web access portal to Cluster WBD CDF data</a></li><li class="list"><a target="_blank" href="https://www.cosmos.esa.int/web/csa/">Access to Cluster WBD CEFs</a></li></ul></div><div class="citation inset"><h1><a name="spase://VWO/NumericalData/Cluster-Tango/WBD/PT0.0000046S">Cluster Tango Wideband (WBD) Data Plasma Wave Receiver/High Time Resolution Waveform Data</a></h1><p><div class="term">ResourceID</div><div class="definition">spase://VWO/NumericalData/Cluster-Tango/WBD/PT0.0000046S</div></p><p><div class="term">Description</div><div class="definition markdown"><p>The following description applies to the Wideband Data (WBD) Plasma<br>
 Wave Receivers on all four Cluster satellites, each satellite being uniquely identified<br>
 by its number (1 through 4) or its given name (Rumba, Salsa, Samba, Tango,<br>
 respectively).  High time resolution calibrated waveform data sampled in one<br>
@@ -300,10 +327,10 @@ standard 1024 point FFT). The availability of these files depends on times of<br
 DSN and Panska Ves ground station telemetry downlinks. A list of the status<br>
 of the WBD instrument on each spacecraft, the telemetry time spans,<br>
 operating modes and other details are available under Science Data<br>
-Availability on the University of Iowa Cluster WBD web site at <a href="http://www-&#10;pw.physics.uiowa.edu/cluster/">http://www-<br>
+Availability on the University of Iowa Cluster WBD web site at <a href="http://www-%0Apw.physics.uiowa.edu/cluster/">http://www-<br>
 pw.physics.uiowa.edu/cluster/</a> and through the documentation section of<br>
 the Cluster Science Archive (CSA) (<a href="https://www.cosmos.esa.int/web/csa/documentation">https://www.cosmos.esa.int/web/csa/documentation</a>). Details on<br>
-Cluster WBD Interpretation Issues and Caveats can be found at <a href="http://www-&#10;pw.physics.uiowa.edu/cluster/">http://www-<br>
+Cluster WBD Interpretation Issues and Caveats can be found at <a href="http://www-%0Apw.physics.uiowa.edu/cluster/">http://www-<br>
 pw.physics.uiowa.edu/cluster/</a>  by clicking on the links next to the Caution symbol<br>
 in the listing on the left side of the web site.  These documents are also available<br>
 from the Documentation section of the CSA website.   For further details on<br>
@@ -356,8 +383,8 @@ are made along one axis only, these three angles provide the only means for<br>
 orienting the WBD measurements with respect to a geocentric coordinate<br>
 system and to the magnetic field direction ...</p>
 </div></p></div></div><div><p class="right"><a target="_blank" href="PT0.0000046S.xml">View XML</a>
-				| <a target="_blank" href="PT0.0000046S.json">View JSON</a>
-                | <a target="_blank" href="https://spase-editor.heliocloud.org/?edit=https://spase-metadata.org/VWO/NumericalData/Cluster-Tango/WBD/PT0.0000046S.xml">Edit</a></p><h1 class="detail">Details</h1></div><div><div class="product"><p class="version">Version:2.2.8</p><h1>NumericalData</h1><div class="term">ResourceID</div><div class="definition">spase://VWO/NumericalData/Cluster-Tango/WBD/PT0.0000046S</div><div class="term">ResourceHeader</div><div class="definition"><div class="term">ResourceName</div><div class="definition">Cluster Tango Wideband (WBD) Data Plasma Wave Receiver/High Time Resolution Waveform Data</div><div class="term">AlternateName</div><div class="definition">Cluster 4 Wideband Data Plasma Wave Receiver/High Time Resolution Waveform Data</div><div class="term">AlternateName</div><div class="definition">C4_CE_Waveform_WBD_CDF</div><div class="term">AlternateName</div><div class="definition">C4_CP_Waveform_WBD</div><div class="term">AlternateName</div><div class="definition">C4_WAVEFORM_WBD</div><div class="term">ReleaseDate</div><div class="definition">2017-09-13 17:00:00Z</div><div class="term">Description</div><div class="definition markdown"><p>The following description applies to the Wideband Data (WBD) Plasma<br>
+					| <a target="_blank" href="PT0.0000046S.json">View JSON</a>
+					| <a target="_blank" href="https://spase-editor.heliocloud.org/?edit=https://spase-metadata.org/VWO/NumericalData/Cluster-Tango/WBD/PT0.0000046S.xml">Edit</a></p><h1 class="detail">Details</h1></div><div><div class="product"><p class="version">Version:2.2.8</p><h1>NumericalData</h1><div class="term">ResourceID</div><div class="definition">spase://VWO/NumericalData/Cluster-Tango/WBD/PT0.0000046S</div><div class="term">ResourceHeader</div><div class="definition"><div class="term">ResourceName</div><div class="definition">Cluster Tango Wideband (WBD) Data Plasma Wave Receiver/High Time Resolution Waveform Data</div><div class="term">AlternateName</div><div class="definition">Cluster 4 Wideband Data Plasma Wave Receiver/High Time Resolution Waveform Data</div><div class="term">AlternateName</div><div class="definition">C4_CE_Waveform_WBD_CDF</div><div class="term">AlternateName</div><div class="definition">C4_CP_Waveform_WBD</div><div class="term">AlternateName</div><div class="definition">C4_WAVEFORM_WBD</div><div class="term">ReleaseDate</div><div class="definition">2017-09-13 17:00:00Z</div><div class="term">Description</div><div class="definition markdown"><p>The following description applies to the Wideband Data (WBD) Plasma<br>
 Wave Receivers on all four Cluster satellites, each satellite being uniquely identified<br>
 by its number (1 through 4) or its given name (Rumba, Salsa, Samba, Tango,<br>
 respectively).  High time resolution calibrated waveform data sampled in one<br>
@@ -385,10 +412,10 @@ standard 1024 point FFT). The availability of these files depends on times of<br
 DSN and Panska Ves ground station telemetry downlinks. A list of the status<br>
 of the WBD instrument on each spacecraft, the telemetry time spans,<br>
 operating modes and other details are available under Science Data<br>
-Availability on the University of Iowa Cluster WBD web site at <a href="http://www-&#10;pw.physics.uiowa.edu/cluster/">http://www-<br>
+Availability on the University of Iowa Cluster WBD web site at <a href="http://www-%0Apw.physics.uiowa.edu/cluster/">http://www-<br>
 pw.physics.uiowa.edu/cluster/</a> and through the documentation section of<br>
 the Cluster Science Archive (CSA) (<a href="https://www.cosmos.esa.int/web/csa/documentation">https://www.cosmos.esa.int/web/csa/documentation</a>). Details on<br>
-Cluster WBD Interpretation Issues and Caveats can be found at <a href="http://www-&#10;pw.physics.uiowa.edu/cluster/">http://www-<br>
+Cluster WBD Interpretation Issues and Caveats can be found at <a href="http://www-%0Apw.physics.uiowa.edu/cluster/">http://www-<br>
 pw.physics.uiowa.edu/cluster/</a>  by clicking on the links next to the Caution symbol<br>
 in the listing on the left side of the web site.  These documents are also available<br>
 from the Documentation section of the CSA website.   For further details on<br>
@@ -444,7 +471,7 @@ system and to the magnetic field direction ...</p>
 acknowledge Jolene S. Pickett, PI and Donald A. Gurnett, Co-I University of 
 Iowa and the Coordinated Data Analysis Web (CDAWeb) at the NASA 
 Goddard Space Flight Center, or the Cluster Science Archive, as appropriate, 
-as the source of the data in any publication.</div><div class="term">Contacts</div><dd><table class="nested" cellspacing="0"><thead><tr><th/><th class="center">Role</th><th class="center">Person</th><th class="center">StartDate</th><th class="center">StopDate</th><th class="center">Note</th></tr></thead><tbody><tr><td>1.</td><td>PrincipalInvestigator<br/>TechnicalContact</td><td><a target="_blank" href="https://spase-metadata.org/SMWG/Person/Jolene.S.Pickett">spase://SMWG/Person/Jolene.S.Pickett</a></td><td/><td/><td/></tr><tr><td>2.</td><td>CoInvestigator<br/>FormerPI</td><td><a target="_blank" href="https://spase-metadata.org/SMWG/Person/Donald.A.Gurnett">spase://SMWG/Person/Donald.A.Gurnett</a></td><td/><td/><td/></tr></tbody></table></dd><div class="term">InformationURL</div><div class="definition"><div class="term">Name</div><div class="definition">Cluster WBD Instrument Page</div><div class="term">URL</div><div class="definition"><a target="_blank" href="http://www-pw.physics.uiowa.edu/cluster/">http://www-pw.physics.uiowa.edu/cluster/</a></div><div class="term">Description</div><div class="definition markdown"><p>Cluster WBD Instrument page maintained by the University of<br>
+as the source of the data in any publication.</div><div class="term">Contacts</div><dd><table class="nested" cellspacing="0"><thead><tr><th></th><th class="center">Role</th><th class="center">Person</th><th class="center">StartDate</th><th class="center">StopDate</th><th class="center">Note</th></tr></thead><tbody><tr><td>1.</td><td>PrincipalInvestigator<br>TechnicalContact</td><td><a target="_blank" href="https://spase-metadata.org/SMWG/Person/Jolene.S.Pickett">spase://SMWG/Person/Jolene.S.Pickett</a></td><td></td><td></td><td></td></tr><tr><td>2.</td><td>CoInvestigator<br>FormerPI</td><td><a target="_blank" href="https://spase-metadata.org/SMWG/Person/Donald.A.Gurnett">spase://SMWG/Person/Donald.A.Gurnett</a></td><td></td><td></td><td></td></tr></tbody></table></dd><div class="term">InformationURL</div><div class="definition"><div class="term">Name</div><div class="definition">Cluster WBD Instrument Page</div><div class="term">URL</div><div class="definition"><a target="_blank" href="http://www-pw.physics.uiowa.edu/cluster/">http://www-pw.physics.uiowa.edu/cluster/</a></div><div class="term">Description</div><div class="definition markdown"><p>Cluster WBD Instrument page maintained by the University of<br>
 Iowa with links to instrument descriptions and team members, publications,<br>
 lists of coordinated observing times, science data availability catalogs, data,<br>
 data interpretation and caveat descriptions as well as data analysis<br>
@@ -453,7 +480,7 @@ tools.</p>
 observing times, science data availability catalogs, WBD User Guide, WBD<br>
 Calibration Report, WBD Interface Control Document, and data<br>
 interpretation and caveat descriptions.</p>
-</div><div class="term">Language</div><div class="definition">en</div></div><div class="term">PriorIDs</div><div class="definition"/><div class="definition">spase://VWO/NumericalData/Cluster-Tango/WBD/Cluster_4_Waveform_WBD</div></div><div class="term">AccessInformation</div><div class="definition"><div class="term">RepositoryID</div><div class="definition"><a href="https://spase-metadata.org/SMWG/Repository/NASA/GSFC/SPDF/CDAWeb.html">spase://SMWG/Repository/NASA/GSFC/SPDF/CDAWeb</a></div><div class="term">Availability</div><div class="definition">Online</div><div class="term">AccessRights</div><div class="definition">Open</div><div class="term">AccessURL</div><div class="definition"><div class="term">Name</div><div class="definition">CDAWeb FTP access to Cluster WBD CDFs</div><div class="term">URL</div><div class="definition"><a target="_blank" href="ftp://cdaweb.gsfc.nasa.gov/pub/data/cluster/c4/wbd/">ftp://cdaweb.gsfc.nasa.gov/pub/data/cluster/c4/wbd/</a></div><div class="term">Description</div><div class="definition markdown"><p>FTP access to repository of Cluster 4 WBD CDFs at NASA<br>
+</div><div class="term">Language</div><div class="definition">en</div></div><div class="term">PriorIDs</div><div class="definition"></div><div class="definition">spase://VWO/NumericalData/Cluster-Tango/WBD/Cluster_4_Waveform_WBD</div></div><div class="term">AccessInformation</div><div class="definition"><div class="term">RepositoryID</div><div class="definition"><a href="https://spase-metadata.org/SMWG/Repository/NASA/GSFC/SPDF/CDAWeb.html">spase://SMWG/Repository/NASA/GSFC/SPDF/CDAWeb</a></div><div class="term">Availability</div><div class="definition">Online</div><div class="term">AccessRights</div><div class="definition">Open</div><div class="term">AccessURL</div><div class="definition"><div class="term">Name</div><div class="definition">CDAWeb FTP access to Cluster WBD CDFs</div><div class="term">URL</div><div class="definition"><a target="_blank" href="ftp://cdaweb.gsfc.nasa.gov/pub/data/cluster/c4/wbd/">ftp://cdaweb.gsfc.nasa.gov/pub/data/cluster/c4/wbd/</a></div><div class="term">Description</div><div class="definition markdown"><p>FTP access to repository of Cluster 4 WBD CDFs at NASA<br>
 CDAWeb.Name of the data resource: C4_WAVEFORM_WBD</p>
 </div><div class="term">Language</div><div class="definition">en</div></div><div class="term">AccessURL</div><div class="definition"><div class="term">Name</div><div class="definition">CDAWeb web access portal to Cluster WBD CDF data</div><div class="term">URL</div><div class="definition"><a target="_blank" href="https://cdaweb.gsfc.nasa.gov/istp_public/">https://cdaweb.gsfc.nasa.gov/istp_public/</a></div><div class="term">ProductKey</div><div class="definition">C4_WAVEFORM_WBD</div><div class="term">Description</div><div class="definition markdown"><p>Repository of Cluster 4 WBD data in CDF format at NASA CDAWeb,<br>
 accessible via web interface. Name of the data resource:<br>

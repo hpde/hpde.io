@@ -1,278 +1,301 @@
-<html xmlns="http://www.w3.org/1999/xhtml" xmlns:xs="http://www.w3.org/2001/XMLSchema"><head><meta charset="utf-8"/><title>SPASE Resource Description</title><script type="application/ld+json">{
-		"@context": "https://schema.org/",
-		"@type" :"Dataset",
-		"name": "JUICE - RADEM - cruise - Raw Science Product",
-     
- 		"description": "Science RAW data from RADEM (JUICE)\n      \nRADEM data is stored in two .cdf file types with corresponding labels (.lbx): sc - science and hk - housekeeping\n\n\nThe hk files have operational information including the RADEM's operation mode. Science data is only acquired when RADEM_MODE \nis in Normal mode. However, flight calibrations are also made in this Normal mode - refer to the caveats section for more information.\n\n\nThe sc files contain the measurements made by the detectors integrated in time (default is 60s - check INTEGRATION_TIME \nvariable in the files). In the data_raw, detector observations are split into eight ELECTRONS bins (EDH), eight PROTONS bins \n(PDH), two HEAVY_IONS bins (HIDH), 31 directionality detector bins (DDH), and 12 CUSTOM bins (mix of EDH and PDH - check the EAICD). The sensitivity of each bin \ndepends on the configuration (see the EAICD for more information).\n\n\n* Configuration 1\n\nIn this configuration all detectors work in single coincidence. The main objective was to maximize its sensitivity to cosmic rays to test all sensors. This means that all \ndetectors are measuring electrons, protons and heavy ions at the same time. However, they are more sensitive to protons and to heavy ions than to electrons. Moreover, proton \nfluxes are typically much higher than that of heavy ions so the response to protons should dominate even with large contamination from electrons and heavy ions.\n\n\n* Configuration 2\n\nThe PDH was changed to multiple coincidence. \n\nThe CUSTOM channels are now being used. \n\nThe thresholds of all detectors with the exception of the second HIDH were changed significantly. \n\nPROTONS variable are well separated in energy (see EAICD) with almost no contamination from either electrons or heavy ions.\n\nELECTRONS variable measure electrons above a certain energy (see EAICD or metadata). The first bin is contaminated by low energy protons (~7.8 MeV). All bins are contaminated by \nhigh energy protons (&gt;~ 45-70 MeV).\n\nDirectionality detector bins measure electrons above 0.3 MeV (0º, and 22.5º zenith sensors), 0.35 MeV (45º zenith sensors), and 0.5 MeV (67.5º sensors). All bins are contaminated by high energy \nprotons (&gt;~ 40-50 MeV).\n\nHEAVY_IONS bin 2 measures ions with energies between 30.9-90 MeV/nucleon and above 100 MeV/nucleon.\n\nCUSTOM channels measure a variety of particles and energies (check EAICD)",
-		"abstract": "Science RAW data from RADEM (JUICE)\n      \nRADEM data is stored in two .cdf file types with corresponding labels (.lbx): sc - science and hk - housekeeping\n\n\nThe hk files have operational information including the RADEM's operation mode. Science data is only acquired when RADEM_MODE \nis in Normal mode. However, flight calibrations are also made in this Normal mode - refer to the caveats section for more information.\n\n\nThe sc files contain the measurements made by the detectors integrated in time (default is 60s - check INTEGRATION_TIME \nvariable in the files). In the data_raw, detector observations are split into eight ELECTRONS bins (EDH), eight PROTONS bins \n(PDH), two HEAVY_IONS bins (HIDH), 31 directionality detector bins (DDH), and 12 CUSTOM bins (mix of EDH and PDH - check the EAICD). The sensitivity of each bin \ndepends on the configuration (see the EAICD for more information).\n\n\n* Configuration 1\n\nIn this configuration all detectors work in single coincidence. The main objective was to maximize its sensitivity to cosmic rays to test all sensors. This means that all \ndetectors are measuring electrons, protons and heavy ions at the same time. However, they are more sensitive to protons and to heavy ions than to electrons. Moreover, proton \nfluxes are typically much higher than that of heavy ions so the response to protons should dominate even with large contamination from electrons and heavy ions.\n\n\n* Configuration 2\n\nThe PDH was changed to multiple coincidence. \n\nThe CUSTOM channels are now being used. \n\nThe thresholds of all detectors with the exception of the second HIDH were changed significantly. \n\nPROTONS variable are well separated in energy (see EAICD) with almost no contamination from either electrons or heavy ions.\n\nELECTRONS variable measure electrons above a certain energy (see EAICD or metadata). The first bin is contaminated by low energy protons (~7.8 MeV). All bins are contaminated by \nhigh energy protons (&gt;~ 45-70 MeV).\n\nDirectionality detector bins measure electrons above 0.3 MeV (0º, and 22.5º zenith sensors), 0.35 MeV (45º zenith sensors), and 0.5 MeV (67.5º sensors). All bins are contaminated by high energy \nprotons (&gt;~ 40-50 MeV).\n\nHEAVY_IONS bin 2 measures ions with energies between 30.9-90 MeV/nucleon and above 100 MeV/nucleon.\n\nCUSTOM channels measure a variety of particles and energies (check EAICD)",
-		"temporalCoverage": "1990.10.06  2009.30.06",
-		"keywords": [  ],
-		"license": "https://cdla.io/permissive-1-0/",
-        "audience":{
-            "@type": "Audience",
-            "audienceType": ["Space Physicist", "Space Community", "Data Scientists", "Machine Learning Users"]
-        }
-	  };
-	  </script><style>
-/* http://spase-group.org/tools/xmlviewer */
-/* v1.0 | 20160908 */
+<!DOCTYPE html>
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>SPASE Resource Description</title><script type="application/ld+json">{
+					"@context": "https://schema.org/",
+					"@type" :"Dataset",
+					"name": "JUICE - RADEM - cruise - Raw Science Product",
+					
+						"dateModified": "2025-10-12",
+					
+						"identifier": "spase://CNES/NumericalData/CDPP-AMDA/Juice/RADEM/juice-radem-rawsc.cruise",
+					
+						"creditText": "",
+							"description": "Science RAW data from RADEM (JUICE)\n      \nRADEM data is stored in two .cdf file types with corresponding labels (.lbx): sc - science and hk - housekeeping\n\n\nThe hk files have operational information including the RADEM's operation mode. Science data is only acquired when RADEM_MODE \nis in Normal mode. However, flight calibrations are also made in this Normal mode - refer to the caveats section for more information.\n\n\nThe sc files contain the measurements made by the detectors integrated in time (default is 60s - check INTEGRATION_TIME \nvariable in the files). In the data_raw, detector observations are split into eight ELECTRONS bins (EDH), eight PROTONS bins \n(PDH), two HEAVY_IONS bins (HIDH), 31 directionality detector bins (DDH), and 12 CUSTOM bins (mix of EDH and PDH - check the EAICD). The sensitivity of each bin \ndepends on the configuration (see the EAICD for more information).\n\n\n* Configuration 1\n\nIn this configuration all detectors work in single coincidence. The main objective was to maximize its sensitivity to cosmic rays to test all sensors. This means that all \ndetectors are measuring electrons, protons and heavy ions at the same time. However, they are more sensitive to protons and to heavy ions than to electrons. Moreover, proton \nfluxes are typically much higher than that of heavy ions so the response to protons should dominate even with large contamination from electrons and heavy ions.\n\n\n* Configuration 2\n\nThe PDH was changed to multiple coincidence. \n\nThe CUSTOM channels are now being used. \n\nThe thresholds of all detectors with the exception of the second HIDH were changed significantly. \n\nPROTONS variable are well separated in energy (see EAICD) with almost no contamination from either electrons or heavy ions.\n\nELECTRONS variable measure electrons above a certain energy (see EAICD or metadata). The first bin is contaminated by low energy protons (~7.8 MeV). All bins are contaminated by \nhigh energy protons (>~ 45-70 MeV).\n\nDirectionality detector bins measure electrons above 0.3 MeV (0º, and 22.5º zenith sensors), 0.35 MeV (45º zenith sensors), and 0.5 MeV (67.5º sensors). All bins are contaminated by high energy \nprotons (>~ 40-50 MeV).\n\nHEAVY_IONS bin 2 measures ions with energies between 30.9-90 MeV/nucleon and above 100 MeV/nucleon.\n\nCUSTOM channels measure a variety of particles and energies (check EAICD)",
+							"abstract": "Science RAW data from RADEM (JUICE)\n      \nRADEM data is stored in two .cdf file types with corresponding labels (.lbx): sc - science and hk - housekeeping\n\n\nThe hk files have operational information including the RADEM's operation mode. Science data is only acquired when RADEM_MODE \nis in Normal mode. However, flight calibrations are also made in this Normal mode - refer to the caveats section for more information.\n\n\nThe sc files contain the measurements made by the detectors integrated in time (default is 60s - check INTEGRATION_TIME \nvariable in the files). In the data_raw, detector observations are split into eight ELECTRONS bins (EDH), eight PROTONS bins \n(PDH), two HEAVY_IONS bins (HIDH), 31 directionality detector bins (DDH), and 12 CUSTOM bins (mix of EDH and PDH - check the EAICD). The sensitivity of each bin \ndepends on the configuration (see the EAICD for more information).\n\n\n* Configuration 1\n\nIn this configuration all detectors work in single coincidence. The main objective was to maximize its sensitivity to cosmic rays to test all sensors. This means that all \ndetectors are measuring electrons, protons and heavy ions at the same time. However, they are more sensitive to protons and to heavy ions than to electrons. Moreover, proton \nfluxes are typically much higher than that of heavy ions so the response to protons should dominate even with large contamination from electrons and heavy ions.\n\n\n* Configuration 2\n\nThe PDH was changed to multiple coincidence. \n\nThe CUSTOM channels are now being used. \n\nThe thresholds of all detectors with the exception of the second HIDH were changed significantly. \n\nPROTONS variable are well separated in energy (see EAICD) with almost no contamination from either electrons or heavy ions.\n\nELECTRONS variable measure electrons above a certain energy (see EAICD or metadata). The first bin is contaminated by low energy protons (~7.8 MeV). All bins are contaminated by \nhigh energy protons (>~ 45-70 MeV).\n\nDirectionality detector bins measure electrons above 0.3 MeV (0º, and 22.5º zenith sensors), 0.35 MeV (45º zenith sensors), and 0.5 MeV (67.5º sensors). All bins are contaminated by high energy \nprotons (>~ 40-50 MeV).\n\nHEAVY_IONS bin 2 measures ions with energies between 30.9-90 MeV/nucleon and above 100 MeV/nucleon.\n\nCUSTOM channels measure a variety of particles and energies (check EAICD)",
+							
+							"temporalCoverage": "2023-08-31T18:53:55Z/2025-10-11T18:45:30Z",
+					
+						"genre": "EnergeticParticles",
+							"keywords": [  ],
+							"license": "https://cdla.io/permissive-1-0/",
+							
+						"audience":{
+							"@type": "Audience",
+							"audienceType": ["Space Physicist", "Space Community", "Data Scientists", "Machine Learning Users"]
+						}
+					}
+				</script><style>
+					/* http://spase-group.org/tools/xmlviewer */
+					/* v1.0 | 20160908 */
 
-* {
-   margin: 0;
-   padding: 0;
-   border: 0;
-   outline: 0;
-   font-size: 100%;
-   vertical-align: baseline;
-   background: transparent;
-}
+					*  {
+						margin: 0;
+						padding: 0;
+						border: 0;
+						outline: 0;
+						font-size: 100%;
+						vertical-align: baseline;
+						background: transparent;
+					}
 
-body {
-	background-color: #f0f0f0; // #eaf5e9; #277bc0; #d3d3f9;
-	color: black;
-	font-family: Verdana, Arial, sans-serif; 
-	font-size:12px; 
-	line-height: 1.2;
-}
- 
-h1,h2,h3,h4,h5,h6 {
-	margin-top: 10px;
-	margin-bottom: 10px;
-	font-weight:bold;
-}
+					body  {
+						background-color: #f0f0f0;
+						/* #eaf5e9; #277bc0; #d3d3f9;*/
+						color: black;
+						font-family: Verdana, Arial, sans-serif;
+						font-size:12px;
+						line-height: 1.2;
+					}
 
-h1 {
-	font-size: 140%;
-}
+					h1,h2,h3,h4,h5,h6  {
+						margin-top: 10px;
+						margin-bottom: 10px;
+						font-weight:bold;
+					}
 
-h2 {
-	font-size: 120%;
-}
+					h1  {
+						font-size: 140%;
+					}
 
-h3 {
-	font-size: 110%;
-	font-style: oblique;
-}
+					h2  {
+						font-size: 120%;
+					}
 
-p {
-	margin-bottom: 0.75ex;
-}
+					h3  {
+						font-size: 110%;
+						font-style: oblique;
+					}
 
-a:link,
-a:visited {
-   color: #277bc0;/* #339;*/
-   font-weight:bolder; 
-   text-decoration:none; 
-}
+					p  {
+						margin-bottom: 0.75ex;
+					}
 
-a:hover {
-   color: blue;
-   font-weight:bolder; 
-   text-decoration:underline; 
-}
+					a:link, a:visited  {
+						color: #277bc0;
+						/* #339
+						*/ font-weight:bolder;
+						text-decoration:none;
+					}
 
-ul {
-	list-style: square inside ;
-	margin-bottom: 0.75ex;
-}
+					a:hover  {
+						color: blue;
+						font-weight:bolder;
+						text-decoration:underline;
+					}
 
-table {
-   border: thin solid #666;
-	margin-top: 5px;
-	margin-bottom: 10px;
-}
+					ul  {
+						list-style: square inside ;
+						margin-bottom: 0.75ex;
+					}
 
-table.nested {
-	margin-left: 2em;
-}
+					table  {
+						border: thin solid #666;
+						margin-top: 5px;
+						margin-bottom: 10px;
+					}
 
-thead,tbody {
-   border: thin solid #666;
-}
+					table.nested  {
+						margin-left: 2em;
+					}
 
-td, th {
-   margin: 0;
-	padding: 2px 2px 2px 2px;
-}
+					thead,tbody  {
+						border: thin solid #666;
+					}
 
-th {
-	font-style: oblique;
-}
+					td, th  {
+						margin: 0;
+						padding: 2px 2px 2px 2px;
+					}
 
-h1.detail {
-}
+					th  {
+						font-style: oblique;
+					}
 
-.header {
-	width:100%;
-	padding: 1em 10px 1em 10px;
-	color: #fff;
-	background: #5e87b0;
-	font-weight: bold;
-	text-shadow: 0 /*{b-bar-shadow-x}*/ 1px /*{b-bar-shadow-y}*/ 1px /*{b-bar-shadow-radius}*/ #3e6790 /*{b-bar-shadow-color}*/;
-	text-align: center;
-	font-size: 16px;
-	display: block;
-	text-overflow: ellipsis;
-	overflow: hidden;
-	white-space: nowrap;
-	outline: 0 !important;
-}
+					h1.detail  {
+					}
 
-.highlight {
-            color: #FF0000; /* Red color */
-		}
+					.header  {
+						width:100%;
+						padding: 1em 10px 1em 10px;
+						color: #fff;
+						background: #5e87b0;
+						font-weight: bold;
+						text-shadow: 0 /* {
+						b-bar-shadow-x}
 
-.inset {
-	margin-left: 22%;
-}
+						*/ 1px /* {
+						b-bar-shadow-y}
 
-.page {
-	padding: 10px 3% 10px 3%;
-}
+						*/ 1px /* {
+						b-bar-shadow-radius}
 
-div.indent {
-    margin-left: 2em;
-}
+						*/ #3e6790 /* {
+						b-bar-shadow-color}
 
-div.term {
-	margin-top: 5px;
-	padding-left: 5px;
-	border-top: 1px solid #DDD;
-	font-weight: bold;
-}
+						*/;
+						text-align: center;
+						font-size: 16px;
+						display: block;
+						text-overflow: ellipsis;
+						overflow: hidden;
+						white-space: nowrap;
+						outline: 0 !important;
+					}
 
-div.definition {
-	margin-left: 5ex;
-}
+					.highlight  {
+						color: #FF0000;
+					/* Red color */ }
 
-div.value {
-	margin-left: 5ex;
-}
+					.inset  {
+						margin-left: 22%;
+					}
 
-div.product {
-	background-color: white;
-	border: thin solid #333;
-	padding: 10px 15px 10px 15px;
-	margin-top: 10px;
-}
+					.page  {
+						padding: 10px 3% 10px 3%;
+					}
 
-div.parameter {
-	margin-top: 10px;
-	padding: 5px 10px 10px 10px;
-	border: thin dotted #333;
-	background-color: #ebebeb;
-}
+					div.indent  {
+						margin-left: 2em;
+					}
 
-#toc {
-   border: thin solid #333;
-   background-color: #F5F5F5; 
-   padding: 10px 15px 10px 15px;
-   margin-left: 5%;
-   margin-right: 5%;
-   margin-bottom: 30px;
-}
+					div.term  {
+						margin-top: 5px;
+						padding-left: 5px;
+						border-top: 1px solid #DDD;
+						font-weight: bold;
+					}
 
-#toc ol, ul, li {
-	padding-left: 5ex;
-}
+					div.definition  {
+						margin-left: 5ex;
+					}
 
-#toc ol {
-	list-style-type: decimal;
-	list-style-position: inside; 
-}
+					div.value  {
+						margin-left: 5ex;
+					}
 
-#toc ul {
-	list-style-type: square;
-	list-style-position: inside; 
-}
+					div.product  {
+						background-color: white;
+						border: thin solid #333;
+						padding: 10px 15px 10px 15px;
+						margin-top: 10px;
+					}
 
-p.version {
-  float: right;
-  width: 100%;
-  margin-top: 5px;
-  text-align: right;
-  font-size: x-small;
-}
+					div.parameter  {
+						margin-top: 10px;
+						padding: 5px 10px 10px 10px;
+						border: thin dotted #333;
+						background-color: #ebebeb;
+					}
 
-p.right {
-  float: right;
-  text-align: right;
-}
+					#toc  {
+						border: thin solid #333;
+						background-color: #F5F5F5;
+						padding: 10px 15px 10px 15px;
+						margin-left: 5%;
+						margin-right: 5%;
+						margin-bottom: 30px;
+					}
 
-p.status {
-  float: right;
-  width: 100%;
-  margin-top: 5px;
-  text-align: right;
-  font-size: x-small;
-}
+					#toc ol, ul, li  {
+						padding-left: 5ex;
+					}
 
-.box-title {
-	font-size: 120%;
-	font-weight:bold;
-	text-align: center;
-	border-bottom: 1px solid #DDD;
-}
+					#toc ol  {
+						list-style-type: decimal;
+						list-style-position: inside;
+					}
 
-ul.list {
-	list-style-position: outside;
-	padding-left: 1.5em;
-}
+					#toc ul  {
+						list-style-type: square;
+						list-style-position: inside;
+					}
 
-li.list {
-	text-align: left;
-	padding-left: 0px;
-}
+					p.version  {
+						float: right;
+						width: 100%;
+						margin-top: 5px;
+						text-align: right;
+						font-size: x-small;
+					}
 
-.no-break {
-	white-space: nowrap;
-}
+					p.right  {
+						float: right;
+						text-align: right;
+					}
 
-p.author {
-	font-size: 120%;
-}
+					p.status  {
+						float: right;
+						width: 100%;
+						margin-top: 5px;
+						text-align: right;
+						font-size: x-small;
+					}
 
-p.unavailability {
-	font-size: 120%;
-}
+					.box-title  {
+						font-size: 120%;
+						font-weight:bold;
+						text-align: center;
+						border-bottom: 1px solid #DDD;
+					}
 
-div.brand {
-	width: 100%;
-	text-align: right;
-}
+					ul.list  {
+						list-style-position: outside;
+						padding-left: 1.5em;
+					}
 
-div.abstract {
-	display: table;
-	position: relative;
-	width: 100%;
-}
+					li.list  {
+						text-align: left;
+						padding-left: 0px;
+					}
 
-div.citation {
-}
+					.no-break  {
+						white-space: nowrap;
+					}
 
-div.access {
-	float: left;
-	width: 20%;
-	background-color: white;
-	border: thin solid #333;
-	padding: 5px 5px 5px 5px;
-	margin-right: 1em;
-}
+					p.author  {
+						font-size: 120%;
+					}
 
-a.xml-logo:link,
-a.xml-logo:visited {
-   background: #ff6600;
-   color: #ffffff;
-   font-weight:bolder; 
-   text-decoration:none; 
-   padding-left:2px;
-   padding-right:2px;
-}
-a.xml-logo:hover {
-   text-decoration:underline; 
-}
+					p.unavailability  {
+						font-size: 120%;
+					}
 
-	  </style></head><body><div><a id="top"/></div><div class="header"><div class="middle">spase-metadata.org</div></div><div class="page"><div class="spase"><div class="abstract"><div class="access"><p class="box-title">Data Access</p><ul class="list"><li class="list"><a target="_blank" href="https://amda.irap.omp.eu/service/hapi">HAPI: CDPP/AMDA HAPI Server</a></li><li class="list"><a target="_blank" href="https://amda.cdpp.eu">CDPP/AMDA Web application</a></li></ul></div><div class="citation inset"><h1><a name="spase://CNES/NumericalData/CDPP-AMDA/Juice/RADEM/juice-radem-rawsc.cruise">JUICE - RADEM - cruise - Raw Science Product</a></h1><p><div class="term">ResourceID</div><div class="definition">spase://CNES/NumericalData/CDPP-AMDA/Juice/RADEM/juice-radem-rawsc.cruise</div></p><p><div class="term">Description</div><div class="definition markdown"><p>Science RAW data from RADEM (JUICE)</p>
+					div.brand  {
+						width: 100%;
+						text-align: right;
+					}
+
+					div.abstract  {
+						display: table;
+						position: relative;
+						width: 100%;
+					}
+
+					div.citation  {
+					}
+
+					div.access  {
+						float: left;
+						width: 20%;
+						background-color: white;
+						border: thin solid #333;
+						padding: 5px 5px 5px 5px;
+						margin-right: 1em;
+					}
+
+					a.xml-logo:link, a.xml-logo:visited  {
+						background: #ff6600;
+						color: #ffffff;
+						font-weight:bolder;
+						text-decoration:none;
+						padding-left:2px;
+						padding-right:2px;
+					}
+
+					a.xml-logo:hover  {
+						text-decoration:underline;
+					}
+
+				</style></head><body><div><a id="top"></a></div><div class="header"><div class="middle">spase-metadata.org</div></div><div class="page"><div class="spase"><div class="abstract"><div class="access"><p class="box-title">Data Access</p><ul class="list"><li class="list"><a target="_blank" href="https://amda.irap.omp.eu/service/hapi">HAPI: CDPP/AMDA HAPI Server</a></li><li class="list"><a target="_blank" href="https://amda.cdpp.eu">CDPP/AMDA Web application</a></li></ul></div><div class="citation inset"><h1><a name="spase://CNES/NumericalData/CDPP-AMDA/Juice/RADEM/juice-radem-rawsc.cruise">JUICE - RADEM - cruise - Raw Science Product</a></h1><p><div class="term">ResourceID</div><div class="definition">spase://CNES/NumericalData/CDPP-AMDA/Juice/RADEM/juice-radem-rawsc.cruise</div></p><p><div class="term">Description</div><div class="definition markdown"><p>Science RAW data from RADEM (JUICE)</p>
 <p>RADEM data is stored in two .cdf file types with corresponding labels (.lbx): sc - science and hk - housekeeping</p>
 <p>The hk files have operational information including the RADEM's operation mode. Science data is only acquired when RADEM_MODE<br>
 is in Normal mode. However, flight calibrations are also made in this Normal mode - refer to the caveats section for more information.</p>
@@ -300,8 +323,8 @@ protons (&gt;~ 40-50 MeV).</p>
 <p>HEAVY_IONS bin 2 measures ions with energies between 30.9-90 MeV/nucleon and above 100 MeV/nucleon.</p>
 <p>CUSTOM channels measure a variety of particles and energies (check EAICD)</p>
 </div></p></div></div><div><p class="right"><a target="_blank" href="juice-radem-rawsc.cruise.xml">View XML</a>
-				| <a target="_blank" href="juice-radem-rawsc.cruise.json">View JSON</a>
-                | <a target="_blank" href="https://spase-editor.heliocloud.org/?edit=https://spase-metadata.org/CNES/NumericalData/CDPP-AMDA/Juice/RADEM/juice-radem-rawsc.cruise.xml">Edit</a></p><h1 class="detail">Details</h1></div><div><div class="product"><p class="version">Version:2.4.1</p><h1>NumericalData</h1><div class="term">ResourceID</div><div class="definition">spase://CNES/NumericalData/CDPP-AMDA/Juice/RADEM/juice-radem-rawsc.cruise</div><div class="term">ResourceHeader</div><div class="definition"><div class="term">ResourceName</div><div class="definition">JUICE - RADEM - cruise - Raw Science Product</div><div class="term">ReleaseDate</div><div class="definition">2025-10-12 20:36:13Z</div><div class="term">Description</div><div class="definition markdown"><p>Science RAW data from RADEM (JUICE)</p>
+					| <a target="_blank" href="juice-radem-rawsc.cruise.json">View JSON</a>
+					| <a target="_blank" href="https://spase-editor.heliocloud.org/?edit=https://spase-metadata.org/CNES/NumericalData/CDPP-AMDA/Juice/RADEM/juice-radem-rawsc.cruise.xml">Edit</a></p><h1 class="detail">Details</h1></div><div><div class="product"><p class="version">Version:2.4.1</p><h1>NumericalData</h1><div class="term">ResourceID</div><div class="definition">spase://CNES/NumericalData/CDPP-AMDA/Juice/RADEM/juice-radem-rawsc.cruise</div><div class="term">ResourceHeader</div><div class="definition"><div class="term">ResourceName</div><div class="definition">JUICE - RADEM - cruise - Raw Science Product</div><div class="term">ReleaseDate</div><div class="definition">2025-10-12 20:36:13Z</div><div class="term">Description</div><div class="definition markdown"><p>Science RAW data from RADEM (JUICE)</p>
 <p>RADEM data is stored in two .cdf file types with corresponding labels (.lbx): sc - science and hk - housekeeping</p>
 <p>The hk files have operational information including the RADEM's operation mode. Science data is only acquired when RADEM_MODE<br>
 is in Normal mode. However, flight calibrations are also made in this Normal mode - refer to the caveats section for more information.</p>
@@ -328,7 +351,7 @@ high energy protons (&gt;~ 45-70 MeV).</p>
 protons (&gt;~ 40-50 MeV).</p>
 <p>HEAVY_IONS bin 2 measures ions with energies between 30.9-90 MeV/nucleon and above 100 MeV/nucleon.</p>
 <p>CUSTOM channels measure a variety of particles and energies (check EAICD)</p>
-</div><div class="term">Contacts</div><dd><table class="nested" cellspacing="0"><thead><tr><th/><th class="center">Role</th><th class="center">Person</th><th class="center">StartDate</th><th class="center">StopDate</th><th class="center">Note</th></tr></thead><tbody><tr><td>1.</td><td>PrincipalInvestigator</td><td><a target="_blank" href="https://spase-metadata.org/CNES/Person/CDPP-AMDA/Wojciech.Hajdas">spase://CNES/Person/CDPP-AMDA/Wojciech.Hajdas</a></td><td/><td/><td/></tr></tbody></table></dd><div class="term">InformationURL</div><div class="definition"><div class="term">Name</div><div class="definition">PSA/ESA server</div><div class="term">URL</div><div class="definition"><a target="_blank" href="https://psa.esa.int/psa">https://psa.esa.int/psa</a></div><div class="term">Description</div><div class="definition markdown"><p>All RADEM data is publicly available in the PSA/ESA server.</p>
+</div><div class="term">Contacts</div><dd><table class="nested" cellspacing="0"><thead><tr><th></th><th class="center">Role</th><th class="center">Person</th><th class="center">StartDate</th><th class="center">StopDate</th><th class="center">Note</th></tr></thead><tbody><tr><td>1.</td><td>PrincipalInvestigator</td><td><a target="_blank" href="https://spase-metadata.org/CNES/Person/CDPP-AMDA/Wojciech.Hajdas">spase://CNES/Person/CDPP-AMDA/Wojciech.Hajdas</a></td><td></td><td></td><td></td></tr></tbody></table></dd><div class="term">InformationURL</div><div class="definition"><div class="term">Name</div><div class="definition">PSA/ESA server</div><div class="term">URL</div><div class="definition"><a target="_blank" href="https://psa.esa.int/psa">https://psa.esa.int/psa</a></div><div class="term">Description</div><div class="definition markdown"><p>All RADEM data is publicly available in the PSA/ESA server.</p>
 </div></div><div class="term">InformationURL</div><div class="definition"><div class="term">Name</div><div class="definition">RADEM EAICD</div><div class="term">URL</div><div class="definition"><a target="_blank" href="https://archives.esac.esa.int/psa/repo/esa/psa/juice_radem/document/2025-07-28/eaicd/1.0/JUICE_RADEM_EAICD__1.0.pdf">https://archives.esac.esa.int/psa/repo/esa/psa/juice_radem/document/2025-07-28/eaicd/1.0/JUICE_RADEM_EAICD__1.0.pdf</a></div><div class="term">Description</div><div class="definition markdown"><p>JUICE RADEM Experiment to Archive Interface Control Document (RADEM EAICD)</p>
 </div></div><div class="term">Association</div><div class="definition"><div class="term">AssociationID</div><div class="definition"><a href="https://spase-metadata.org/.html">juice-radem-cruise</a></div><div class="term">AssociationType</div><div class="definition">PartOf</div><div class="term">Note</div><div class="definition">cruise </div></div></div><div class="term">AccessInformation</div><div class="definition"><div class="term">RepositoryID</div><div class="definition"><a href="https://spase-metadata.org/SMWG/Repository/CDPP/AMDA.html">spase://SMWG/Repository/CDPP/AMDA</a></div><div class="term">Availability</div><div class="definition">Online</div><div class="term">AccessRights</div><div class="definition">Open</div><div class="term">AccessURL</div><div class="definition"><div class="term">Name</div><div class="definition">CDPP/AMDA HAPI Server</div><div class="term">URL</div><div class="definition"><a target="_blank" href="https://amda.irap.omp.eu/service/hapi">https://amda.irap.omp.eu/service/hapi</a></div><div class="term">Style</div><div class="definition">HAPI</div><div class="term">ProductKey</div><div class="definition">juice-radem-rawsc.cruise</div><div class="term">Description</div><div class="definition markdown"><p>Web Service to this product using the HAPI interface.</p>
 </div></div><div class="term">Format</div><div class="definition">CSV</div><div class="term">Acknowledgement</div><div class="definition">Thank you for acknowledging the use of AMDA in publications with wording like "Data analysis was performed with the AMDA science analysis system provided by the Centre de Données de la Physique des Plasmas (CDPP) supported by CNRS, CNES, Observatoire de Paris and Université Paul Sabatier, Toulouse". See the Rules of the road at https://amda.cdpp.eu/help/policy.html . Please acknowledge the Data Providers.</div></div><div class="term">AccessInformation</div><div class="definition"><div class="term">RepositoryID</div><div class="definition"><a href="https://spase-metadata.org/SMWG/Repository/CDPP/AMDA.html">spase://SMWG/Repository/CDPP/AMDA</a></div><div class="term">Availability</div><div class="definition">Online</div><div class="term">AccessRights</div><div class="definition">Open</div><div class="term">AccessURL</div><div class="definition"><div class="term">Name</div><div class="definition">CDPP/AMDA Web application</div><div class="term">URL</div><div class="definition"><a target="_blank" href="https://amda.cdpp.eu">https://amda.cdpp.eu</a></div><div class="term">Description</div><div class="definition markdown"><p>Access to Data via CDPP/AMDA Web application.</p>
