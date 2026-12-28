@@ -307,23 +307,24 @@
 </div><div class="term">Cadence</div><div class="definition">PT1S</div><div class="term">CoordinateSystem</div><div class="definition"><div class="term">CoordinateRepresentation</div><div class="definition">Spherical</div><div class="term">CoordinateSystemName</div><div class="definition">ECEF</div></div><div class="term">Structure</div><div class="definition"><div class="term">Size</div><div class="definition">3</div><div class="term">Element</div><div class="definition"><div class="term">Name</div><div class="definition">Radius</div><div class="term">Qualifier</div><div class="definition">Component.I</div><div class="term">Index</div><div class="definition">1</div><div class="term">ParameterKey</div><div class="definition">r</div><div class="term">Units</div><div class="definition">km</div></div><div class="term">Element</div><div class="definition"><div class="term">Name</div><div class="definition">Theta</div><div class="term">Qualifier</div><div class="definition">Component.J</div><div class="term">Index</div><div class="definition">2</div><div class="term">ParameterKey</div><div class="definition">theta</div><div class="term">Units</div><div class="definition">degrees</div></div><div class="term">Element</div><div class="definition"><div class="term">Name</div><div class="definition">Phi</div><div class="term">Qualifier</div><div class="definition">Component.K</div><div class="term">Index</div><div class="definition">3</div><div class="term">ParameterKey</div><div class="definition">Phi</div><div class="term">Units</div><div class="definition">degrees</div></div></div><div class="term">Support</div><div class="definition"><div class="term">SupportQuantity</div><div class="definition">Positional</div></div></div><div class="parameter">Parameter #3</div><div class="definition"><div class="term">Name</div><div class="definition">Information and quality flag relating to position.</div><div class="term">ParameterKey</div><div class="definition">Qpos</div><div class="term">Description</div><div class="definition markdown"><p>The bits have the following interpretation (bit 1 is least significant bit - LSB): 0 = poor quality, 1 = Good quality (below 25 m spatial).</p>
 </div><div class="term">Cadence</div><div class="definition">PT1S</div><div class="term">Units</div><div class="definition">unitless</div><div class="term">Support</div><div class="definition"><div class="term">SupportQuantity</div><div class="definition">Other</div></div></div><div class="parameter">Parameter #4</div><div class="definition"><div class="term">Name</div><div class="definition">Magnetic Field Magnitude</div><div class="term">ParameterKey</div><div class="definition">F</div><div class="term">Description</div><div class="definition markdown"><p>SAC-C Mag-F Magnitude data.</p>
 </div><div class="term">Cadence</div><div class="definition">PT1S</div><div class="term">Units</div><div class="definition">nT</div><div class="term">Field</div><div class="definition"><div class="term">Qualifier</div><div class="definition">Magnitude</div><div class="term">FieldQuantity</div><div class="definition">Magnetic</div></div></div><div class="parameter">Parameter #5</div><div class="definition"><div class="term">Name</div><div class="definition">Information and quality flag relating to F (scalar magnetic measurement).</div><div class="term">ParameterKey</div><div class="definition">Qf</div><div class="term">Description</div><div class="definition markdown"><p>Information and quality flag relating to F (scalar magnetic measurement). The bits of this CDF_UINT2 has the following interpretation (bit 1 is least significant bit - LSB):</p>
-<pre><code>1.  Frequency calibration: 0 = not applied (poor), 1 = applied (good).
-2.  Has occasional time shifts: 0 = yes (poor), 1 = no (good).
-3.  Spacecraft disturbance: 0 = ignored, 1 = compensated.
-4.  Scalar magnetometer temperature information: 0 = unavailable, 1 = available.
-5.  Not currently used = 0.
-6.  Not currently used = 0.
-7.  Not currently used = 0.
-8.  Scalar derived from: 0 = Scalar magnetometer, 1 = Vector magnetometer.
-9.  General vector data quality: 0 = poor, 1 = good.
-10. Vector magnetometer sample rate: 0 = 25 Hz, 1 = 100 Hz.
-11. Vector magnetometer temperature information: 0 = unavailable, 1 = available.
-12. Not currently used = 0.
-13. Torquer coils: 0 = on, 1 = off.
-14. Torquer coils disturbance: 0 = &amp;gt;1nT, 1 = &amp;lt;1nT.
-15. Scalar magnetometer power: 0 = on, 1 = off.
-16. Not currently used = 0. 
-</code></pre>
+<ol>
+<li>Frequency calibration: 0 = not applied (poor), 1 = applied (good).</li>
+<li>Has occasional time shifts: 0 = yes (poor), 1 = no (good).</li>
+<li>Spacecraft disturbance: 0 = ignored, 1 = compensated.</li>
+<li>Scalar magnetometer temperature information: 0 = unavailable, 1 = available.</li>
+<li>Not currently used = 0.</li>
+<li>Not currently used = 0.</li>
+<li>Not currently used = 0.</li>
+<li>Scalar derived from: 0 = Scalar magnetometer, 1 = Vector magnetometer.</li>
+<li>General vector data quality: 0 = poor, 1 = good.</li>
+<li>Vector magnetometer sample rate: 0 = 25 Hz, 1 = 100 Hz.</li>
+<li>Vector magnetometer temperature information: 0 = unavailable, 1 = available.</li>
+<li>Not currently used = 0.</li>
+<li>Torquer coils: 0 = on, 1 = off.</li>
+<li>Torquer coils disturbance: 0 = &gt;1nT, 1 = &lt;1nT.</li>
+<li>Scalar magnetometer power: 0 = on, 1 = off.</li>
+<li>Not currently used = 0.</li>
+</ol>
 <p>If bit 8 is set to 0 (Scalar magnetometer), one can rely on the bits 1-7. If bit 8 is is set to 1 (Vector magnetometer), one can rely on bits 9-16. Further information may be included in this field.<br>
 Example: QF = 12928 = 011001010000000b: Scalar derived from Vector magnetometer, scalar magnetometer on, torquer coils off (=&gt;no disturbance), poor attitude, vector magnetometer temperature information unavailable, 100 Hz poor quality CSC data.<br>
 Example: To quickly identify Ovh samples (bit 8) do: if QF/28-1 is even then from Ovh.</p>
